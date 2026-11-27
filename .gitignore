@@ -1,0 +1,5 @@
+node_modules/
+jobs/*/out/render.mp4
+jobs/*/out/final*.mp4
+jobs/*/renders/
+.DS_Store

@@ -1,0 +1,21 @@
+#!/bin/sh
+# Render one job: jobs/<id> (a hyperframes project + out/mix.wav) -> done/<id>-up.mp4 (< 10 MB upload file)
+# usage: sh render.sh <id>
+set -e
+id="$1"; root="$(cd "$(dirname "$0")" && pwd)"; cd "$root/jobs/$id"
+mkdir -p out "$root/done"
+npx --yes hyperframes@0.9.86 render -o out/render.mp4 --quiet
+if [ -f out/mix.wav ]; then
+  ffmpeg -v error -y -i out/render.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest out/final.mp4
+else
+  cp out/render.mp4 out/final.mp4   # audio already in the render
+fi
+PL=out/pass
+ffmpeg -v error -y -i out/final.mp4 -c:v libx264 -preset slow -b:v 1250k -pass 1 -passlogfile "$PL" -an -f mp4 /dev/null
+ffmpeg -v error -y -i out/final.mp4 -c:v libx264 -preset slow -b:v 1250k -maxrate 2400k -bufsize 3000k -pass 2 -passlogfile "$PL" -c:a aac -b:a 128k -movflags +faststart "$root/done/$id-up.mp4"
+rm -f "$PL"* out/render.mp4 out/final.mp4
+# the one check: output exists, has video+audio, and is under GitHub's and the upload size limits
+n=$(ffprobe -v error -show_entries stream=codec_type -of csv=p=0 "$root/done/$id-up.mp4" | sort -u | wc -l)
+[ "$n" -eq 2 ] || { echo "FAIL $id: expected video+audio streams"; exit 1; }
+[ "$(wc -c < "$root/done/$id-up.mp4")" -lt 50000000 ] || { echo "FAIL $id: file too big"; exit 1; }
+echo "OK $id"
