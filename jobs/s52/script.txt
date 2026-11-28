@@ -1,0 +1,8 @@
+L1 | NASA crashed a three-billion-dollar spacecraft into Saturn. On purpose.
+L2 | Cassini had circled Saturn for thirteen years. It was almost out of fuel.
+L3 | But it had found something on a little moon called Enceladus. Water, shooting into space.
+L4 | An ocean under the ice. A place where life might exist.
+L5 | If Cassini ran dry and drifted, it could one day hit that moon... and bring Earth germs with it.
+L6 | So NASA aimed it straight at Saturn.
+L7 | September 15th, 2017. It sent data until the very last second, then burned up like a meteor.
+L8 | Cassini gave its life... to keep one tiny ocean clean.
