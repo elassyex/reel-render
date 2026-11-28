@@ -1,0 +1,8 @@
+L1 | A Mars lander went missing for eleven years. Then someone found it in a photo.
+L2 | Christmas Day, 2003. Britain's Beagle 2 was meant to land on Mars and call home.
+L3 | It never called. Everyone assumed it had crashed.
+L4 | Eleven years later, NASA's Mars camera spotted a tiny shiny dot.
+L5 | It was Beagle 2. In one piece. It had landed safely.
+L6 | But two of its solar panels never opened... and they blocked its antenna.
+L7 | It was sitting there the whole time... unable to say a word.
+L8 | Its first signal was going to be a tune by the band Blur. Nobody ever heard it.
