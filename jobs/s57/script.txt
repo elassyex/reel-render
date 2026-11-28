@@ -1,0 +1,8 @@
+L1 | A comet hit Jupiter and left a scar bigger than Earth.
+L2 | July 1994. For the first time, humans watched two worlds collide.
+L3 | Jupiter's gravity had already ripped the comet Shoemaker-Levy 9 into twenty-one pieces.
+L4 | For six days, they slammed into the planet. One after another.
+L5 | The biggest piece hit with the energy of six million megatons of TNT.
+L6 | It left a dark spot wider than our entire planet.
+L7 | Hubble watched it all. And we realised Jupiter takes hits that would end us.
+L8 | Some scientists call it Earth's bodyguard. Its gravity grabs comets before they reach us.
