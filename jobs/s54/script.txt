@@ -1,0 +1,8 @@
+L1 | The man who discovered Pluto finally got there. Eighty-five years later.
+L2 | In 1930, a farm boy named Clyde Tombaugh found Pluto by comparing two photos.
+L3 | He died in 1997. Nobody had ever visited Pluto.
+L4 | So NASA put a little of his ashes on the New Horizons spacecraft.
+L5 | It launched in 2006. Nine and a half years. Nearly five billion kilometres.
+L6 | July 2015, it flew past Pluto. And Clyde flew with it.
+L7 | The photos showed something nobody expected. A giant heart on Pluto's surface.
+L8 | And his ashes are still flying, out of the solar system, forever.
