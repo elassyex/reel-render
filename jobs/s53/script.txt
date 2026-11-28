@@ -1,0 +1,8 @@
+L1 | A robot landed on a comet... and bounced a kilometre back into space.
+L2 | November 2014. After ten years chasing a comet, Rosetta dropped a lander called Philae.
+L3 | Its harpoons were meant to fire and pin it down. They didn't.
+L4 | Comet gravity is so weak, Philae floated up for two hours.
+L5 | It came down, bounced again, and stopped in the shadow of a cliff.
+L6 | No sunlight. Its batteries died in less than three days.
+L7 | Seven months later, it woke up and called home... then went silent forever.
+L8 | In 2016, Rosetta finally spotted it. Jammed in a crack, on its side.
