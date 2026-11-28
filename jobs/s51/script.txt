@@ -1,0 +1,8 @@
+L1 | A robot on Mars sang Happy Birthday to itself. All alone.
+L2 | August 5th, 2013. One year since Curiosity landed on Mars.
+L3 | Engineers sent it a strange command. Shake the tiny chemistry lab inside you.
+L4 | The lab vibrated at different notes... and played Happy Birthday.
+L5 | Millions of kilometres from anyone who could hear it.
+L6 | No party. No crowd. Just red dust and a rover humming to itself.
+L7 | It only did it once. The song used power, and gave no science back.
+L8 | So every birthday since, Curiosity spends it in total silence.
