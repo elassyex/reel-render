@@ -1,0 +1,8 @@
+L1 | NASA dropped a probe into Jupiter. It lasted fifty-eight minutes.
+L2 | December 7th, 1995. After six years of travel, Galileo let go of a small probe.
+L3 | It hit Jupiter's air at about 170,000 kilometres an hour.
+L4 | Its shield faced heat hotter than the surface of the Sun. Then a parachute opened.
+L5 | It sank, sending data, until the pressure crushed it. Then it melted. Then it turned to vapour.
+L6 | Deeper file: it found Jupiter oddly dry. It had dropped into a rare desert spot. Like studying Earth by landing in the Sahara.
+L7 | Eight years later, the mother ship Galileo followed it down, on purpose.
+L8 | Fifty-eight minutes. Still the only time we've touched Jupiter's air.
