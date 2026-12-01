@@ -1,0 +1,8 @@
+L1 | A spaceship docked at the space station this week. It's named after someone who's gone.
+L2 | It's a Cygnus cargo ship. Each one is named S.S., plus a person being honoured.
+L3 | Kalpana Chawla. Sally Ride. John Glenn. Neil Armstrong.
+L4 | Each one hauls food, experiments and spare parts up to the astronauts.
+L5 | Then, before it leaves, they fill it with trash. Yes. The honour ends with garbage.
+L6 | It undocks, and burns up over the ocean, on purpose.
+L7 | Deeper file: Cygnus means swan. It's the constellation that flies along the Milky Way.
+L8 | A tribute that flies once, then falls like a shooting star.
