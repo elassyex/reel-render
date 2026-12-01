@@ -1,0 +1,8 @@
+L1 | A NASA lander reached Mars... and switched its engines off forty metres too early.
+L2 | December 3rd, 1999. Mars Polar Lander was coming down near the south pole.
+L3 | Its legs had sensors. When they touched the ground, the engines would stop.
+L4 | But when the legs unfolded in the air, they jolted. The sensors felt that bump.
+L5 | The software believed it. It thought: we've landed. Nailed it.
+L6 | Engines off. Around forty metres above Mars. It fell the rest of the way.
+L7 | Deeper file: two tiny probes rode along, Deep Space 2. They vanished the same day. Never heard from.
+L8 | A hundred and sixty-five million dollars, undone by one bump it believed.
