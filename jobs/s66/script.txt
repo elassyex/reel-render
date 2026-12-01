@@ -1,0 +1,8 @@
+L1 | The first humans to fly to the Moon had a problem. One of them got sick.
+L2 | December 1968. Apollo 8. Frank Borman, Jim Lovell and Bill Anders.
+L3 | A few hours out, Borman woke up awful. He vomited. Then diarrhoea. In zero gravity.
+L4 | Lovell and Anders spent a long while chasing floating blobs around the cabin with paper towels.
+L5 | They told Houston on a private tape, not the live channel. Nobody needed to hear that.
+L6 | Borman blamed a sleeping pill. Others suspected a stomach bug.
+L7 | Deeper file: he was fine in time to read from Genesis on Christmas Eve, to maybe a billion people.
+L8 | History remembers Earthrise. The crew remembers the paper towels.
