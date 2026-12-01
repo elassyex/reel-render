@@ -35,6 +35,10 @@ UNDER = {}
 CARDS = {}
 
 
+def BS(txt, cls):
+    return f' style="font-size:{int(84*13/len(txt))}px"' if cls == 'b-yel' and len(txt) > 13 else ''
+
+
 def fmt(x):
     return f"{x:.2f}".rstrip("0").rstrip(".")
 
@@ -130,7 +134,7 @@ def scene_html(i, sid):
     for q, (txt, cls, a, b) in enumerate(BOARDS.get(sid, [])):
         t0 = tt(i, a); t1 = d if b is None else tt(i, b)
         if i == len(SCENES) - 1: t1 = min(t1, d - LOOP - 0.3)  # s43: no board on the loop frame
-        extra += f'\n    <div id="{n}-board{q}" class="clip board {cls}" data-start="{fmt(t0)}" data-duration="{fmt(t1 - t0)}" data-track-index="{6 + q}"><span id="{n}-board{q}-t"{(f" style=\\"font-size:{int(84*13/len(txt))}px\\"" if cls == "b-yel" and len(txt) > 13 else "")}>{txt}</span></div>'
+        extra += f'\n    <div id="{n}-board{q}" class="clip board {cls}" data-start="{fmt(t0)}" data-duration="{fmt(t1 - t0)}" data-track-index="{6 + q}"><span id="{n}-board{q}-t"{BS(txt, cls)}>{txt}</span></div>'
         if t0 > 0:
             js.append(f'tl.fromTo("#{n}-board{q}-t", {{scale:1.15, opacity:0}}, {{scale:1, opacity:1, duration:0.12, ease:"power3.out"}}, {fmt(t0)});')
     return f'''<template>
