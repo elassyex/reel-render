@@ -25,17 +25,17 @@
     .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
   </style>
   <div id="root" data-composition-id="l2" data-width="1080" data-height="1920">
-    <div id="l2-0" class="clip layer shot" data-start="0" data-duration="3.78" data-track-index="1"><div id="l2-0-img" class="layer" style="transform-origin:540px 900px"><img src="assets/img/p21.jpg" alt="" /></div></div>
-    <div id="l2-1" class="clip layer shot" data-start="3.78" data-duration="2.28" data-track-index="2"><div id="l2-1-img" class="layer" style="transform-origin:540px 900px"><img src="assets/img/p00.jpg" alt="" /></div></div>
+    <div id="l2-0" class="clip layer shot" data-start="0" data-duration="3.9" data-track-index="1"><div id="l2-0-img" class="layer" style="transform-origin:540px 900px"><img src="assets/img/p21.jpg" alt="" /></div></div>
+    <div id="l2-1" class="clip layer shot" data-start="3.9" data-duration="2.18" data-track-index="2"><div id="l2-1-img" class="layer" style="transform-origin:540px 900px"><img src="assets/img/p00.jpg" alt="" /></div></div>
     <div id="l2-vig" class="vig"></div>
-    <img class="clip tag" src="assets/img/tag_p21.png" alt="" data-start="0" data-duration="3.78" data-track-index="5" />
-    <img class="clip tag" src="assets/img/tag_p00.png" alt="" data-start="3.78" data-duration="2.28" data-track-index="5" />
-    <div id="l2-board0" class="clip board b-red" data-start="0.02" data-duration="6.04" data-track-index="6"><span id="l2-board0-t">ARECIBO · 53 YRS</span></div>
+    <img class="clip tag" src="assets/img/tag_p21.png" alt="" data-start="0" data-duration="3.9" data-track-index="5" />
+    <img class="clip tag" src="assets/img/tag_p00.png" alt="" data-start="3.9" data-duration="2.18" data-track-index="5" />
+    <div id="l2-board0" class="clip board b-red" data-start="0.02" data-duration="6.06" data-track-index="6"><span id="l2-board0-t">ARECIBO · 53 YRS</span></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#l2-0-img", {scale:1.0}, {...{scale:1.1}, duration: 3.78, ease: "none"}, 0);
-    tl.fromTo("#l2-1-img", {scale:1.12}, {...{scale:1.0}, duration: 2.28, ease: "none"}, 3.78);
+    tl.fromTo("#l2-0-img", {scale:1.0}, {...{scale:1.1}, duration: 3.9, ease: "none"}, 0);
+    tl.fromTo("#l2-1-img", {scale:1.12}, {...{scale:1.0}, duration: 2.18, ease: "none"}, 3.9);
     tl.fromTo("#l2-board0-t", {scale:1.15, opacity:0}, {scale:1, opacity:1, duration:0.12, ease:"power3.out"}, 0.02);
     window.__timelines["l2"] = tl;
   </script>

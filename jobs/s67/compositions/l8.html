@@ -25,19 +25,19 @@
     .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
   </style>
   <div id="root" data-composition-id="l8" data-width="1080" data-height="1920">
-    <div id="l8-0" class="clip layer shot" data-start="0" data-duration="3.11" data-track-index="1"><div id="l8-0-img" class="layer" style="transform-origin:540px 900px"><img src="assets/img/p25.jpg" alt="" /></div></div>
-    <div id="l8-1" class="clip layer shot" data-start="3.11" data-duration="2.23" data-track-index="2"><div id="l8-1-img" class="layer" style="transform-origin:540px 960px"><img src="assets/img/f0.jpg" alt="" /></div></div>
+    <div id="l8-0" class="clip layer shot" data-start="0" data-duration="3.06" data-track-index="1"><div id="l8-0-img" class="layer" style="transform-origin:540px 900px"><img src="assets/img/p25.jpg" alt="" /></div></div>
+    <div id="l8-1" class="clip layer shot" data-start="3.06" data-duration="2.28" data-track-index="2"><div id="l8-1-img" class="layer" style="transform-origin:540px 960px"><img src="assets/img/f0.jpg" alt="" /></div></div>
     <div id="l8-vig" class="vig"></div>
-    <img class="clip tag" src="assets/img/tag_p25.png" alt="" data-start="0" data-duration="3.11" data-track-index="5" />
+    <img class="clip tag" src="assets/img/tag_p25.png" alt="" data-start="0" data-duration="3.06" data-track-index="5" />
     <img id="last-badge" class="clip badge" src="assets/img/badge.png" alt="" data-start="4.89" data-duration="0.45" data-track-index="5" />
-    <div id="l8-board0" class="clip board b-yel" data-start="2.21" data-duration="2.38" data-track-index="6"><span id="l8-board0-t" style="font-size:68px">STILL TRAVELLING</span></div>
+    <div id="l8-board0" class="clip board b-yel" data-start="2.1" data-duration="2.49" data-track-index="6"><span id="l8-board0-t" style="font-size:68px">STILL TRAVELLING</span></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#l8-0-img", {scale:1.0}, {...{scale:1.1}, duration: 3.11, ease: "none"}, 0);
-    tl.fromTo("#l8-1-img", {scale:1.0}, {...{scale:1.0}, duration: 2.23, ease: "none"}, 3.11);
+    tl.fromTo("#l8-0-img", {scale:1.0}, {...{scale:1.1}, duration: 3.06, ease: "none"}, 0);
+    tl.fromTo("#l8-1-img", {scale:1.0}, {...{scale:1.0}, duration: 2.28, ease: "none"}, 3.06);
     tl.fromTo("#last-badge", {opacity:0}, {opacity:1, duration:0.2, ease:"none"}, 4.89);
-    tl.fromTo("#l8-board0-t", {scale:1.15, opacity:0}, {scale:1, opacity:1, duration:0.12, ease:"power3.out"}, 2.21);
+    tl.fromTo("#l8-board0-t", {scale:1.15, opacity:0}, {scale:1, opacity:1, duration:0.12, ease:"power3.out"}, 2.1);
     window.__timelines["l8"] = tl;
   </script>
 </template>
