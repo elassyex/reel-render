@@ -25,18 +25,18 @@
     .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
   </style>
   <div id="root" data-composition-id="l1" data-width="1080" data-height="1920">
-    <div id="l1-0" class="clip layer shot" data-start="0" data-duration="2.16" data-track-index="1"><div id="l1-0-img" class="layer" style="transform-origin:540px 960px"><img src="assets/img/p24.jpg" alt="" /></div></div>
-    <div id="l1-1" class="clip layer shot" data-start="2.16" data-duration="2.81" data-track-index="2"><div id="l1-1-img" class="layer" style="transform-origin:540px 900px"><img src="assets/img/p20.jpg" alt="" /></div></div>
+    <div id="l1-0" class="clip layer shot" data-start="0" data-duration="2.1" data-track-index="1"><div id="l1-0-img" class="layer" style="transform-origin:540px 960px"><img src="assets/img/p24.jpg" alt="" /></div></div>
+    <div id="l1-1" class="clip layer shot" data-start="2.1" data-duration="2.79" data-track-index="2"><div id="l1-1-img" class="layer" style="transform-origin:540px 900px"><img src="assets/img/p20.jpg" alt="" /></div></div>
     <div id="l1-vig" class="vig"></div>
-    <img class="clip tag" src="assets/img/tag_p20.png" alt="" data-start="2.16" data-duration="2.81" data-track-index="5" />
-    <img id="s1-badge" class="clip badge" src="assets/img/badge.png" alt="" data-start="0" data-duration="4.97" data-track-index="4" />
-    <div id="l1-board0" class="clip board b-yel" data-start="1.75" data-duration="3.21" data-track-index="6"><span id="l1-board0-t">900 TONS</span></div>
+    <img class="clip tag" src="assets/img/tag_p20.png" alt="" data-start="2.1" data-duration="2.79" data-track-index="5" />
+    <img id="s1-badge" class="clip badge" src="assets/img/badge.png" alt="" data-start="0" data-duration="4.89" data-track-index="4" />
+    <div id="l1-board0" class="clip board b-yel" data-start="1.69" data-duration="3.2" data-track-index="6"><span id="l1-board0-t">900 TONS</span></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#l1-0-img", {scale:1.0}, {...{scale:1.06}, duration: 2.16, ease: "none"}, 0);
-    tl.fromTo("#l1-1-img", {scale:1.12}, {...{scale:1.0}, duration: 2.81, ease: "none"}, 2.16);
-    tl.fromTo("#l1-board0-t", {scale:1.15, opacity:0}, {scale:1, opacity:1, duration:0.12, ease:"power3.out"}, 1.75);
+    tl.fromTo("#l1-0-img", {scale:1.0}, {...{scale:1.06}, duration: 2.1, ease: "none"}, 0);
+    tl.fromTo("#l1-1-img", {scale:1.12}, {...{scale:1.0}, duration: 2.79, ease: "none"}, 2.1);
+    tl.fromTo("#l1-board0-t", {scale:1.15, opacity:0}, {scale:1, opacity:1, duration:0.12, ease:"power3.out"}, 1.69);
     window.__timelines["l1"] = tl;
   </script>
 </template>

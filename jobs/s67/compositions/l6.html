@@ -25,18 +25,18 @@
     .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
   </style>
   <div id="root" data-composition-id="l6" data-width="1080" data-height="1920">
-    <div id="l6-0" class="clip layer shot" data-start="0" data-duration="2.52" data-track-index="1"><div id="l6-0-img" class="layer" style="transform-origin:540px 900px"><img src="assets/img/p21.jpg" alt="" /></div></div>
-    <div id="l6-1" class="clip layer shot" data-start="2.52" data-duration="2.71" data-track-index="2"><div id="l6-1-img" class="layer" style="transform-origin:540px 900px"><img src="assets/img/p00.jpg" alt="" /></div></div>
+    <div id="l6-0" class="clip layer shot" data-start="0" data-duration="2.71" data-track-index="1"><div id="l6-0-img" class="layer" style="transform-origin:540px 900px"><img src="assets/img/p21.jpg" alt="" /></div></div>
+    <div id="l6-1" class="clip layer shot" data-start="2.71" data-duration="2.6" data-track-index="2"><div id="l6-1-img" class="layer" style="transform-origin:540px 900px"><img src="assets/img/p00.jpg" alt="" /></div></div>
     <div id="l6-vig" class="vig"></div>
-    <img class="clip tag" src="assets/img/tag_p21.png" alt="" data-start="0" data-duration="2.52" data-track-index="5" />
-    <img class="clip tag" src="assets/img/tag_p00.png" alt="" data-start="2.52" data-duration="2.71" data-track-index="5" />
-    <div id="l6-board0" class="clip board b-red" data-start="0.11" data-duration="5.12" data-track-index="6"><span id="l6-board0-t">DEC 1, 2020</span></div>
+    <img class="clip tag" src="assets/img/tag_p21.png" alt="" data-start="0" data-duration="2.71" data-track-index="5" />
+    <img class="clip tag" src="assets/img/tag_p00.png" alt="" data-start="2.71" data-duration="2.6" data-track-index="5" />
+    <div id="l6-board0" class="clip board b-red" data-start="0.16" data-duration="5.15" data-track-index="6"><span id="l6-board0-t">DEC 1, 2020</span></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#l6-0-img", {scale:1.0}, {...{scale:1.1}, duration: 2.52, ease: "none"}, 0);
-    tl.fromTo("#l6-1-img", {scale:1.12}, {...{scale:1.0}, duration: 2.71, ease: "none"}, 2.52);
-    tl.fromTo("#l6-board0-t", {scale:1.15, opacity:0}, {scale:1, opacity:1, duration:0.12, ease:"power3.out"}, 0.11);
+    tl.fromTo("#l6-0-img", {scale:1.0}, {...{scale:1.1}, duration: 2.71, ease: "none"}, 0);
+    tl.fromTo("#l6-1-img", {scale:1.12}, {...{scale:1.0}, duration: 2.6, ease: "none"}, 2.71);
+    tl.fromTo("#l6-board0-t", {scale:1.15, opacity:0}, {scale:1, opacity:1, duration:0.12, ease:"power3.out"}, 0.16);
     window.__timelines["l6"] = tl;
   </script>
 </template>
