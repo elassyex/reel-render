@@ -1,0 +1,8 @@
+L1 | NASA built a toilet for the space station. It cost twenty-three million dollars.
+L2 | In space, nothing falls. Not water. Not food. And definitely not... anything else.
+L3 | So space toilets use air. Fans suck everything away. Aim matters. A lot.
+L4 | Astronauts even train with a camera under a practice toilet, to learn their position.
+L5 | The new titanium toilet launched in 2020. Twenty-three million.
+L6 | And the urine doesn't go to waste. The station turns most of it back into drinking water.
+L7 | Deeper file: astronaut Don Pettit put it best: yesterday's coffee becomes tomorrow's coffee.
+L8 | Twenty-three million dollars... so you can drink your coffee twice.
