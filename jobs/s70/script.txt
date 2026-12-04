@@ -1,0 +1,8 @@
+L1 | NASA's biggest telescope had 344 ways to fail. Any one would have killed it.
+L2 | Christmas morning, 2021. The James Webb Space Telescope launched on a European rocket.
+L3 | It was too big for any rocket. So it was folded up like origami.
+L4 | Its sunshield, as big as a tennis court, had to unfold all by itself. In space.
+L5 | 344 single points of failure. If even one went wrong, ten billion dollars, gone.
+L6 | Every single one worked.
+L7 | Deeper file: its gold mirrors hold only about 48 grams of gold. Less than a golf ball.
+L8 | Ten billion dollars, wrapped in a gold coating lighter than a golf ball.
