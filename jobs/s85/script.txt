@@ -1,0 +1,8 @@
+L1 | NASA hid a secret message on its Mars parachute. The internet cracked it in hours.
+L2 | February 2021. Perseverance dropped toward Mars under a huge red and white parachute.
+L3 | The pattern looked random. It wasn't.
+L4 | The red and white stripes spelled letters in binary code. A computer language.
+L5 | Within hours, people online decoded it: Dare mighty things.
+L6 | That's the motto of NASA's Jet Propulsion Lab.
+L7 | Deeper file: the outer ring hides the GPS coordinates of the lab itself.
+L8 | A secret written across the sky of Mars... and solved by strangers on Earth in an afternoon.
