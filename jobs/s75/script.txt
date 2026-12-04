@@ -1,0 +1,8 @@
+L1 | The first woman in space wasn't a pilot. She worked in a textile factory.
+L2 | Valentina Tereshkova. Her hobby? Jumping out of planes.
+L3 | The Soviets picked her from hundreds of parachutists. She was twenty-six.
+L4 | June 1963. She flew alone, on Vostok 6. Her call sign: Seagull.
+L5 | She stayed up almost three days. Forty-eight orbits.
+L6 | That was more time in space than every American astronaut up to then. Combined.
+L7 | Deeper file: she still had to parachute out at the end. The capsule didn't land with her in it.
+L8 | She went to work in a factory... and came home as the first woman in space.
