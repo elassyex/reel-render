@@ -1,0 +1,8 @@
+L1 | A Mars rover was supposed to work for ninety days. It drove for six years. Backwards.
+L2 | January 2004. NASA's Spirit landed on Mars.
+L3 | In 2006, one of its six wheels broke. So the team drove it backwards, dragging the dead wheel.
+L4 | That dragging wheel dug up something white. Almost pure silica. A sign Mars once had hot springs.
+L5 | Then, in 2009, it got stuck in soft sand.
+L6 | People online started a campaign: Free Spirit. The team spent months trying.
+L7 | Deeper file: it never got out. NASA turned it into a stationary science station instead.
+L8 | Stuck, broken and driving backwards... and it still made a discovery.
