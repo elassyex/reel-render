@@ -1,0 +1,8 @@
+L1 | The first spacecraft to visit another planet only exists because its twin was killed by a missing hyphen.
+L2 | 1962. Mariner 1 launched toward Venus. Four minutes later, it was blown up on purpose.
+L3 | A tiny mark was missing from its guidance code. The rocket started steering like it was drunk.
+L4 | Arthur C. Clarke called it the most expensive hyphen in history.
+L5 | So NASA launched the backup. Mariner 2.
+L6 | On December 14th, it flew past Venus. The first visit to any planet. Ever.
+L7 | Deeper file: it found the surface was over 400 degrees. Not a jungle planet. An oven.
+L8 | One missing dash lost a rocket. The next one found a hell.
