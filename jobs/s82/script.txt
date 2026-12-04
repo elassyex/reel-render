@@ -1,0 +1,8 @@
+L1 | A Soviet probe landed on Venus and survived two hours in a place that melts lead.
+L2 | March 1982. Venera 13 dropped through clouds of acid onto Venus.
+L3 | On the ground, it was almost 460 degrees. Pressure, nearly ninety times Earth's.
+L4 | Engineers expected it to last thirty-two minutes.
+L5 | It lasted a hundred and twenty-seven.
+L6 | It took the first colour photos from the surface of another planet... and recorded the sound of Venus.
+L7 | Deeper file: it also drilled a soil sample, and pulled it inside to study. On Venus. While cooking.
+L8 | Two hours in hell, and it still sent home postcards.
