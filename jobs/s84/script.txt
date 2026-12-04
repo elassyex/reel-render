@@ -1,0 +1,8 @@
+L1 | The first aircraft to fly on another planet carried a piece of the first aircraft ever.
+L2 | NASA's Ingenuity was a tiny helicopter that rode to Mars under the Perseverance rover.
+L3 | Mars air is about one percent as thick as ours. Flying there is like flying at three times the height of Everest.
+L4 | April 19th, 2021. It lifted off, hovered for thirty-nine seconds, and landed.
+L5 | Tucked under its solar panel was a scrap of cloth the size of a postage stamp.
+L6 | Fabric from the wing of the Wright brothers' Flyer. 1903.
+L7 | Deeper file: it was planned for five flights. It flew seventy-two.
+L8 | From Kitty Hawk to Mars... in one hundred and eighteen years.
