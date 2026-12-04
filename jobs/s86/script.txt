@@ -1,0 +1,8 @@
+L1 | There's a car in orbit around the Sun. And on its screen, it says: don't panic.
+L2 | February 2018. SpaceX tested its giant Falcon Heavy rocket. It needed something heavy to carry.
+L3 | So Elon Musk launched his own cherry red Tesla Roadster. With a dummy in a spacesuit at the wheel. Starman.
+L4 | The car radio played David Bowie, on repeat.
+L5 | On the dashboard screen: Don't Panic. A joke from The Hitchhiker's Guide to the Galaxy.
+L6 | In the glovebox, a copy of the book itself.
+L7 | Deeper file: there's a tiny toy car on the dashboard with a tiny Starman inside. A car inside a car, in space.
+L8 | Somewhere past Mars, a convertible is still cruising. Top down, forever.
