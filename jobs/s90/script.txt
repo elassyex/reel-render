@@ -1,0 +1,8 @@
+L1 | Hubble stared at an empty patch of sky for ten days.
+L2 | December 1995. Astronomers called it a gamble on pure darkness.
+L3 | The patch was tiny. Like a tennis ball, a hundred meters away.
+L4 | But here's the part nobody tells you. It wasn't empty.
+L5 | Three hundred forty-two exposures revealed thousands of galaxies.
+L6 | Not stars. Galaxies. Each one with billions of suns.
+L7 | Some of that light had been travelling for billions of years.
+L8 | Pick any dark spot in the sky. It's full. Ten days of nothing proved it.
