@@ -1,0 +1,63 @@
+<template>
+  <style>
+    @font-face { font-family: "SF Arabic"; src: url("assets/fonts/SFArabic.ttf"); font-weight: 100 1000; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0A0F0C; }
+    .layer { position: absolute; inset: 0; }
+    .shot img { position: absolute; left: 0; top: -7px; width: 1080px; height: 1935px; object-fit: cover; }
+    .stamp { position: absolute; left: 0; right: 0; top: 470px; display: flex; justify-content: center; }
+    .stamp span { display: inline-flex; align-items: center; gap: 22px; font-family: "SF Arabic"; font-weight: 900; font-size: 70px; color: #fff; white-space: nowrap;
+      background: rgba(10,15,12,.9); padding: 6px 36px 16px; border-radius: 8px; border-right: 12px solid #2BFF88; box-shadow: 0 10px 40px rgba(0,0,0,.6), 0 0 34px rgba(43,255,136,.25); direction: rtl; }
+    .dot { width: 22px; height: 22px; border-radius: 50%; background: #2BFF88; box-shadow: 0 0 16px #2BFF88; margin-top: 10px; flex: none; }
+    .ecg { position: absolute; left: 0; top: 860px; width: 1080px; height: 200px; }
+    .ecg path { fill: none; stroke: #2BFF88; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 10px #2BFF88) drop-shadow(0 0 24px rgba(43,255,136,.6)); }
+    .card { position: absolute; left: 70px; right: 70px; top: 470px; direction: rtl; font-family: "SF Arabic"; background: rgba(10,15,12,.92);
+      border: 2px solid rgba(43,255,136,.55); border-radius: 18px; padding: 34px 44px 30px; box-shadow: 0 20px 60px rgba(0,0,0,.7), 0 0 40px rgba(43,255,136,.18); }
+    .card-h { font-weight: 900; font-size: 58px; color: #2BFF88; margin-bottom: 18px; display: flex; align-items: center; gap: 18px; }
+    .row { display: flex; justify-content: space-between; font-size: 46px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.12); }
+    .row b { color: rgba(255,255,255,.6); font-weight: 700; } .row span { color: #fff; font-weight: 900; }
+    .circ { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .btl { position: absolute; width: 520px; height: 300px; filter: drop-shadow(0 18px 22px rgba(0,0,0,.65)); }
+    .tag { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; }
+    .tag span { display: inline-flex; align-items: center; gap: 16px; font-family: "SF Arabic"; font-weight: 800; font-size: 46px; color: #fff; white-space: nowrap; direction: rtl;
+      background: rgba(10,15,12,.86); padding: 4px 28px 12px; border-radius: 8px; border: 2px dashed rgba(255,255,255,.55); }
+    .circ path { fill: none; stroke: #FF2D2D; stroke-width: 11; stroke-linecap: round; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
+    .hook { position: absolute; right: 120px; top: 1480px; direction: rtl; }
+    .hook-badge { display: inline-block; font-family: "SF Arabic"; font-weight: 900; font-size: 58px; line-height: 1.15; color: #111;
+      background: #FFD400; padding: 6px 30px 18px; border-radius: 12px 6px 14px 8px; transform: rotate(3deg); box-shadow: 6px 10px 0 rgba(0,0,0,.55); white-space: nowrap; direction: rtl; }
+    .count { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .count span { font-family: "SF Arabic"; font-weight: 900; font-size: 520px; color: #fff; -webkit-text-stroke: 14px #0A0F0C; paint-order: stroke fill;
+      text-shadow: 0 0 60px #2BFF88, 0 0 120px rgba(43,255,136,.6); margin-top: -120px; }
+    .flash { position: absolute; inset: 0; background: #fff; }
+    .race { position: absolute; left: 0; top: 1560px; width: 1080px; height: 260px; overflow: visible; }
+    .race path { fill: none; stroke: #FF3B3B; stroke-width: 8; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 10px #FF3B3B) drop-shadow(0 0 22px rgba(255,59,59,.55)); }
+    .ecg path.flatp { stroke: #FF2D2D; filter: drop-shadow(0 0 10px #FF2D2D) drop-shadow(0 0 24px rgba(255,45,45,.6)); }
+    .sb { position: absolute; left: 90px; right: 90px; top: 500px; direction: rtl; font-family: "SF Arabic"; background: rgba(10,15,12,.9);
+      border: 2px solid rgba(43,255,136,.55); border-radius: 22px; padding: 26px 44px 34px; box-shadow: 0 20px 60px rgba(0,0,0,.7), 0 0 40px rgba(43,255,136,.2); }
+    .sb-teams { display: flex; justify-content: space-between; font-size: 50px; font-weight: 800; color: rgba(255,255,255,.78); }
+    .sb-stage { position: relative; height: 400px; }
+    .sb-st { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+    .sb-score { display: flex; align-items: center; gap: 70px; font-size: 270px; font-weight: 900; line-height: 1.05; color: #fff; text-shadow: 0 0 40px #2BFF88, 0 0 90px rgba(43,255,136,.45); }
+    .sb-dash { color: #2BFF88; font-size: 160px; }
+    .sb-min { display: inline-flex; align-items: center; gap: 16px; font-size: 54px; font-weight: 900; color: #111; background: #FFD400; padding: 2px 30px 12px; border-radius: 10px; }
+    .sb-min .dot { background: #E0201B; box-shadow: 0 0 12px #E0201B; }
+    .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1080" data-height="1920">
+    <div id="s7-shake" class="layer"><div id="s7-cam" class="layer"><div id="s7-punch" class="layer">
+      <div id="s7-a" class="clip layer shot" data-start="0" data-duration="1.74" data-track-index="1"><img id="s7-a-img" src="assets/img/s7a.jpg" alt="" /></div>
+      <div id="s7-b" class="clip layer shot" data-start="1.74" data-duration="1.3" data-track-index="2"><img id="s7-b-img" src="assets/img/s7b.jpg" alt="" /></div>
+    </div></div></div>
+    <div id="s7-vig" class="vig"></div>
+    <div id="s7-ecg" class="clip" data-start="0" data-duration="0.62" data-track-index="6"><svg class="ecg" viewBox="0 0 1080 200"><path id="s7-ecg-p" d="M0 100 L330 100 L362 90 L392 100 L438 100 L462 18 L492 186 L518 100 L560 100 L598 84 L646 100 L1080 100" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000" /></svg></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s7-a-img", {scale:1.04}, {scale:1.12, duration: 1.79, ease: "none"}, 0);
+    tl.fromTo("#s7-b-img", {scale:1.14}, {scale:1.04, duration: 1.3, ease: "none"}, 1.74);
+    tl.fromTo("#s7-punch", {scale:1.08}, {scale:1, duration:0.3, ease:"power3.out", immediateRender:false}, 1.74);
+    tl.fromTo("#s7-cam", {xPercent:28, filter:"blur(18px)"}, {xPercent:0, filter:"blur(0px)", duration:0.28, ease:"power3.out"}, 0);
+    tl.to("#s7-ecg-p", {strokeDashoffset:0, duration:0.34, ease:"power1.in"}, 0);
+    tl.to("#s7-ecg-p", {opacity:0, duration:0.22}, 0.38);
+    window.__timelines["s7"] = tl;
+  </script>
+</template>
