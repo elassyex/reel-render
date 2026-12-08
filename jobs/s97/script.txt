@@ -1,0 +1,8 @@
+L1 | NASA sent two spiders to space to see if they could still weave.
+L2 | Skylab, 1973. The idea came from a seventeen-year-old student, Judith Miles.
+L3 | Their names were Arabella and Anita.
+L4 | But here's the part nobody tells you. At first, they couldn't do it.
+L5 | Without gravity, Arabella spun messy, broken webs.
+L6 | Then she learned. Within days, her webs looked almost normal.
+L7 | Just finer. The silk was thinner than on Earth.
+L8 | A spider learned to weave in zero gravity, in a few days.
