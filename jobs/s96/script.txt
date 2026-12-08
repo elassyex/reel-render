@@ -1,0 +1,8 @@
+L1 | An astronaut dropped a hammer and a feather on the Moon.
+L2 | August 1971. Dave Scott, Apollo 15, live on TV.
+L3 | On Earth, the feather loses. Air holds it back.
+L4 | But here's the part nobody tells you. It was a falcon feather.
+L5 | Their lunar module was called Falcon.
+L6 | He let go. Both hit the dust at the exact same moment.
+L7 | Galileo predicted it, almost four hundred years earlier.
+L8 | Mister Galileo was correct. And the feather is still up there.
