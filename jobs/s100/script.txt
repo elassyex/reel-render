@@ -1,0 +1,8 @@
+L1 | The first rover on Mars was named by a twelve-year-old girl.
+L2 | 1995. NASA asked students to pick a heroine and write about her.
+L3 | Valerie Ambroise, from Connecticut, chose Sojourner Truth.
+L4 | But here's the part nobody tells you. Sojourner Truth was born enslaved.
+L5 | She escaped, and spent her life fighting for freedom and women's rights.
+L6 | In 1997, a rover the size of a microwave rolled onto Mars with her name.
+L7 | Sojourner means traveler. It drove where no wheels had ever been.
+L8 | A kid's homework is parked on Mars right now.
