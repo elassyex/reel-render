@@ -1,0 +1,8 @@
+L1 | Three LEGO figures are orbiting Jupiter right now.
+L2 | They flew on NASA's Juno probe, launched in 2011.
+L3 | Jupiter holds a lightning bolt. Juno holds a magnifying glass.
+L4 | But here's the part nobody tells you. They aren't plastic.
+L5 | Plastic wouldn't survive the trip. So they're made of aluminum.
+L6 | The third one is Galileo, with his telescope. He found Jupiter's big moons.
+L7 | Juno reached Jupiter in 2016, after five years in space.
+L8 | Three toys at Jupiter, and Galileo finally got a closer look.
