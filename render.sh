@@ -6,7 +6,7 @@ id="$1"; root="$(cd "$(dirname "$0")" && pwd)"; cd "$root/jobs/$id"
 mkdir -p out "$root/done"
 if [ -f render.py ]; then   # History: python/cv2 render over clips (keyframe clips rebuilt here if a script exists)
   python3 -m pip install -q opencv-python-headless numpy 2>/dev/null || python3 -m pip install -q --break-system-packages opencv-python-headless numpy
-  for g in kfanim.py mk_clips.py; do [ -f "$g" ] && python3 "$g"; done
+  for g in kfanim.py mk_clips.py; do if [ -f "$g" ]; then python3 "$g"; fi; done
   python3 render.py out/final.mp4
 else
 npx --yes hyperframes@0.9.86 render -o out/render.mp4 --quiet
