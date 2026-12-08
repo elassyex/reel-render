@@ -1,0 +1,3033 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | DOTPROD = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "medium",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 1024,
+			"head": 16,
+			"layer": 24
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1024,
+			"head": 16,
+			"layer": 24
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/mac/.cache/hyperframes/whisper/models/ggml-medium.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,020"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 20
+			},
+			"text": "",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50363,
+					"p": 0.998119,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,020",
+				"to": "00:00:00,350"
+			},
+			"offsets": {
+				"from": 20,
+				"to": 350
+			},
+			"text": " 20",
+			"tokens": [
+				{
+					"text": " 20",
+					"timestamps": {
+						"from": "00:00:00,020",
+						"to": "00:00:00,350"
+					},
+					"offsets": {
+						"from": 20,
+						"to": 350
+					},
+					"id": 1160,
+					"p": 0.285569,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,350",
+				"to": "00:00:00,630"
+			},
+			"offsets": {
+				"from": 350,
+				"to": 630
+			},
+			"text": " years",
+			"tokens": [
+				{
+					"text": " years",
+					"timestamps": {
+						"from": "00:00:00,350",
+						"to": "00:00:00,630"
+					},
+					"offsets": {
+						"from": 350,
+						"to": 630
+					},
+					"id": 812,
+					"p": 0.995433,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,630",
+				"to": "00:00:00,990"
+			},
+			"offsets": {
+				"from": 630,
+				"to": 990
+			},
+			"text": " Soviet",
+			"tokens": [
+				{
+					"text": " Soviet",
+					"timestamps": {
+						"from": "00:00:00,630",
+						"to": "00:00:00,990"
+					},
+					"offsets": {
+						"from": 630,
+						"to": 990
+					},
+					"id": 7570,
+					"p": 0.225246,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,990",
+				"to": "00:00:01,560"
+			},
+			"offsets": {
+				"from": 990,
+				"to": 1560
+			},
+			"text": " cosmonauts",
+			"tokens": [
+				{
+					"text": " cos",
+					"timestamps": {
+						"from": "00:00:00,990",
+						"to": "00:00:01,160"
+					},
+					"offsets": {
+						"from": 990,
+						"to": 1160
+					},
+					"id": 8615,
+					"p": 0.979354,
+					"t_dtw": -1
+				},
+				{
+					"text": "mon",
+					"timestamps": {
+						"from": "00:00:01,160",
+						"to": "00:00:01,320"
+					},
+					"offsets": {
+						"from": 1160,
+						"to": 1320
+					},
+					"id": 2144,
+					"p": 0.995323,
+					"t_dtw": -1
+				},
+				{
+					"text": "auts",
+					"timestamps": {
+						"from": "00:00:01,320",
+						"to": "00:00:01,560"
+					},
+					"offsets": {
+						"from": 1320,
+						"to": 1560
+					},
+					"id": 17712,
+					"p": 0.997244,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,560",
+				"to": "00:00:01,800"
+			},
+			"offsets": {
+				"from": 1560,
+				"to": 1800
+			},
+			"text": " flew",
+			"tokens": [
+				{
+					"text": " flew",
+					"timestamps": {
+						"from": "00:00:01,560",
+						"to": "00:00:01,690"
+					},
+					"offsets": {
+						"from": 1560,
+						"to": 1690
+					},
+					"id": 13112,
+					"p": 0.99923,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,800",
+				"to": "00:00:01,900"
+			},
+			"offsets": {
+				"from": 1800,
+				"to": 1900
+			},
+			"text": " to",
+			"tokens": [
+				{
+					"text": " to",
+					"timestamps": {
+						"from": "00:00:01,800",
+						"to": "00:00:01,900"
+					},
+					"offsets": {
+						"from": 1800,
+						"to": 1900
+					},
+					"id": 284,
+					"p": 0.998426,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,900",
+				"to": "00:00:02,240"
+			},
+			"offsets": {
+				"from": 1900,
+				"to": 2240
+			},
+			"text": " space",
+			"tokens": [
+				{
+					"text": " space",
+					"timestamps": {
+						"from": "00:00:01,900",
+						"to": "00:00:02,240"
+					},
+					"offsets": {
+						"from": 1900,
+						"to": 2240
+					},
+					"id": 2272,
+					"p": 0.991588,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,240",
+				"to": "00:00:02,430"
+			},
+			"offsets": {
+				"from": 2240,
+				"to": 2430
+			},
+			"text": " with",
+			"tokens": [
+				{
+					"text": " with",
+					"timestamps": {
+						"from": "00:00:02,240",
+						"to": "00:00:02,430"
+					},
+					"offsets": {
+						"from": 2240,
+						"to": 2430
+					},
+					"id": 351,
+					"p": 0.98565,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,430",
+				"to": "00:00:02,480"
+			},
+			"offsets": {
+				"from": 2430,
+				"to": 2480
+			},
+			"text": " a",
+			"tokens": [
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:02,430",
+						"to": "00:00:02,480"
+					},
+					"offsets": {
+						"from": 2430,
+						"to": 2480
+					},
+					"id": 257,
+					"p": 0.999112,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,480",
+				"to": "00:00:03,700"
+			},
+			"offsets": {
+				"from": 2480,
+				"to": 3700
+			},
+			"text": " gun.",
+			"tokens": [
+				{
+					"text": " gun",
+					"timestamps": {
+						"from": "00:00:02,480",
+						"to": "00:00:02,800"
+					},
+					"offsets": {
+						"from": 2480,
+						"to": 2800
+					},
+					"id": 2485,
+					"p": 0.986777,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:03,680",
+						"to": "00:00:03,700"
+					},
+					"offsets": {
+						"from": 3680,
+						"to": 3700
+					},
+					"id": 13,
+					"p": 0.839599,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,700",
+				"to": "00:00:03,820"
+			},
+			"offsets": {
+				"from": 3700,
+				"to": 3820
+			},
+			"text": " It",
+			"tokens": [
+				{
+					"text": " It",
+					"timestamps": {
+						"from": "00:00:03,700",
+						"to": "00:00:03,820"
+					},
+					"offsets": {
+						"from": 3700,
+						"to": 3820
+					},
+					"id": 632,
+					"p": 0.877364,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,820",
+				"to": "00:00:04,240"
+			},
+			"offsets": {
+				"from": 3820,
+				"to": 4240
+			},
+			"text": " started",
+			"tokens": [
+				{
+					"text": " started",
+					"timestamps": {
+						"from": "00:00:03,820",
+						"to": "00:00:04,240"
+					},
+					"offsets": {
+						"from": 3820,
+						"to": 4240
+					},
+					"id": 2067,
+					"p": 0.996576,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,240",
+				"to": "00:00:04,360"
+			},
+			"offsets": {
+				"from": 4240,
+				"to": 4360
+			},
+			"text": " in",
+			"tokens": [
+				{
+					"text": " in",
+					"timestamps": {
+						"from": "00:00:04,240",
+						"to": "00:00:04,360"
+					},
+					"offsets": {
+						"from": 4240,
+						"to": 4360
+					},
+					"id": 287,
+					"p": 0.999028,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,360",
+				"to": "00:00:05,270"
+			},
+			"offsets": {
+				"from": 4360,
+				"to": 5270
+			},
+			"text": " 1965.",
+			"tokens": [
+				{
+					"text": " 1965",
+					"timestamps": {
+						"from": "00:00:04,360",
+						"to": "00:00:04,990"
+					},
+					"offsets": {
+						"from": 4360,
+						"to": 4990
+					},
+					"id": 17672,
+					"p": 0.99582,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:05,080",
+						"to": "00:00:05,270"
+					},
+					"offsets": {
+						"from": 5080,
+						"to": 5270
+					},
+					"id": 13,
+					"p": 0.911282,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,270",
+				"to": "00:00:06,580"
+			},
+			"offsets": {
+				"from": 5270,
+				"to": 6580
+			},
+			"text": " Alexei",
+			"tokens": [
+				{
+					"text": " Alex",
+					"timestamps": {
+						"from": "00:00:05,270",
+						"to": "00:00:05,440"
+					},
+					"offsets": {
+						"from": 5270,
+						"to": 5440
+					},
+					"id": 4422,
+					"p": 0.758528,
+					"t_dtw": -1
+				},
+				{
+					"text": "ei",
+					"timestamps": {
+						"from": "00:00:06,280",
+						"to": "00:00:06,560"
+					},
+					"offsets": {
+						"from": 6280,
+						"to": 6560
+					},
+					"id": 20295,
+					"p": 0.966116,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,580",
+				"to": "00:00:07,130"
+			},
+			"offsets": {
+				"from": 6580,
+				"to": 7130
+			},
+			"text": " Leonov's",
+			"tokens": [
+				{
+					"text": " Leon",
+					"timestamps": {
+						"from": "00:00:06,580",
+						"to": "00:00:06,840"
+					},
+					"offsets": {
+						"from": 6580,
+						"to": 6840
+					},
+					"id": 10592,
+					"p": 0.513243,
+					"t_dtw": -1
+				},
+				{
+					"text": "ov",
+					"timestamps": {
+						"from": "00:00:06,840",
+						"to": "00:00:06,970"
+					},
+					"offsets": {
+						"from": 6840,
+						"to": 6970
+					},
+					"id": 709,
+					"p": 0.914759,
+					"t_dtw": -1
+				},
+				{
+					"text": "'s",
+					"timestamps": {
+						"from": "00:00:06,970",
+						"to": "00:00:07,080"
+					},
+					"offsets": {
+						"from": 6970,
+						"to": 7080
+					},
+					"id": 338,
+					"p": 0.970184,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,130",
+				"to": "00:00:07,520"
+			},
+			"offsets": {
+				"from": 7130,
+				"to": 7520
+			},
+			"text": " capsule",
+			"tokens": [
+				{
+					"text": " capsule",
+					"timestamps": {
+						"from": "00:00:07,130",
+						"to": "00:00:07,520"
+					},
+					"offsets": {
+						"from": 7130,
+						"to": 7520
+					},
+					"id": 27855,
+					"p": 0.854092,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_376]",
+					"timestamps": {
+						"from": "00:00:07,520",
+						"to": "00:00:07,520"
+					},
+					"offsets": {
+						"from": 7520,
+						"to": 7520
+					},
+					"id": 50739,
+					"p": 0.555535,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,520",
+				"to": "00:00:07,930"
+			},
+			"offsets": {
+				"from": 7520,
+				"to": 7930
+			},
+			"text": " landed",
+			"tokens": [
+				{
+					"text": " landed",
+					"timestamps": {
+						"from": "00:00:07,540",
+						"to": "00:00:07,930"
+					},
+					"offsets": {
+						"from": 7540,
+						"to": 7930
+					},
+					"id": 11406,
+					"p": 0.999756,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,930",
+				"to": "00:00:08,120"
+			},
+			"offsets": {
+				"from": 7930,
+				"to": 8120
+			},
+			"text": " far",
+			"tokens": [
+				{
+					"text": " far",
+					"timestamps": {
+						"from": "00:00:07,930",
+						"to": "00:00:08,110"
+					},
+					"offsets": {
+						"from": 7930,
+						"to": 8110
+					},
+					"id": 1290,
+					"p": 0.998136,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,120",
+				"to": "00:00:08,430"
+			},
+			"offsets": {
+				"from": 8120,
+				"to": 8430
+			},
+			"text": " off",
+			"tokens": [
+				{
+					"text": " off",
+					"timestamps": {
+						"from": "00:00:08,120",
+						"to": "00:00:08,260"
+					},
+					"offsets": {
+						"from": 8120,
+						"to": 8260
+					},
+					"id": 572,
+					"p": 0.993369,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,430",
+				"to": "00:00:08,790"
+			},
+			"offsets": {
+				"from": 8430,
+				"to": 8790
+			},
+			"text": " target",
+			"tokens": [
+				{
+					"text": " target",
+					"timestamps": {
+						"from": "00:00:08,430",
+						"to": "00:00:08,740"
+					},
+					"offsets": {
+						"from": 8430,
+						"to": 8740
+					},
+					"id": 2496,
+					"p": 0.965646,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,790",
+				"to": "00:00:08,870"
+			},
+			"offsets": {
+				"from": 8790,
+				"to": 8870
+			},
+			"text": " in",
+			"tokens": [
+				{
+					"text": " in",
+					"timestamps": {
+						"from": "00:00:08,790",
+						"to": "00:00:08,870"
+					},
+					"offsets": {
+						"from": 8790,
+						"to": 8870
+					},
+					"id": 287,
+					"p": 0.93594,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,870",
+				"to": "00:00:08,970"
+			},
+			"offsets": {
+				"from": 8870,
+				"to": 8970
+			},
+			"text": " a",
+			"tokens": [
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:08,870",
+						"to": "00:00:08,930"
+					},
+					"offsets": {
+						"from": 8870,
+						"to": 8930
+					},
+					"id": 257,
+					"p": 0.999195,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,970",
+				"to": "00:00:09,320"
+			},
+			"offsets": {
+				"from": 8970,
+				"to": 9320
+			},
+			"text": " snowy",
+			"tokens": [
+				{
+					"text": " snowy",
+					"timestamps": {
+						"from": "00:00:08,970",
+						"to": "00:00:09,210"
+					},
+					"offsets": {
+						"from": 8970,
+						"to": 9210
+					},
+					"id": 46742,
+					"p": 0.999089,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,320",
+				"to": "00:00:09,890"
+			},
+			"offsets": {
+				"from": 9320,
+				"to": 9890
+			},
+			"text": " forest.",
+			"tokens": [
+				{
+					"text": " forest",
+					"timestamps": {
+						"from": "00:00:09,320",
+						"to": "00:00:09,690"
+					},
+					"offsets": {
+						"from": 9320,
+						"to": 9690
+					},
+					"id": 8222,
+					"p": 0.998807,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:09,690",
+						"to": "00:00:09,860"
+					},
+					"offsets": {
+						"from": 9690,
+						"to": 9860
+					},
+					"id": 13,
+					"p": 0.95507,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,890",
+				"to": "00:00:10,230"
+			},
+			"offsets": {
+				"from": 9890,
+				"to": 10230
+			},
+			"text": " Bears",
+			"tokens": [
+				{
+					"text": " Bears",
+					"timestamps": {
+						"from": "00:00:09,890",
+						"to": "00:00:10,230"
+					},
+					"offsets": {
+						"from": 9890,
+						"to": 10230
+					},
+					"id": 15682,
+					"p": 0.991815,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,230",
+				"to": "00:00:10,840"
+			},
+			"offsets": {
+				"from": 10230,
+				"to": 10840
+			},
+			"text": " and",
+			"tokens": [
+				{
+					"text": " and",
+					"timestamps": {
+						"from": "00:00:10,230",
+						"to": "00:00:10,320"
+					},
+					"offsets": {
+						"from": 10230,
+						"to": 10320
+					},
+					"id": 290,
+					"p": 0.999275,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,840",
+				"to": "00:00:11,180"
+			},
+			"offsets": {
+				"from": 10840,
+				"to": 11180
+			},
+			"text": " wolves",
+			"tokens": [
+				{
+					"text": " wolves",
+					"timestamps": {
+						"from": "00:00:10,840",
+						"to": "00:00:10,840"
+					},
+					"offsets": {
+						"from": 10840,
+						"to": 10840
+					},
+					"id": 23214,
+					"p": 0.980757,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,180",
+				"to": "00:00:11,200"
+			},
+			"offsets": {
+				"from": 11180,
+				"to": 11200
+			},
+			"text": " lived",
+			"tokens": [
+				{
+					"text": " lived",
+					"timestamps": {
+						"from": "00:00:11,180",
+						"to": "00:00:11,180"
+					},
+					"offsets": {
+						"from": 11180,
+						"to": 11180
+					},
+					"id": 5615,
+					"p": 0.994879,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,200",
+				"to": "00:00:11,840"
+			},
+			"offsets": {
+				"from": 11200,
+				"to": 11840
+			},
+			"text": " there.",
+			"tokens": [
+				{
+					"text": " there",
+					"timestamps": {
+						"from": "00:00:11,200",
+						"to": "00:00:11,520"
+					},
+					"offsets": {
+						"from": 11200,
+						"to": 11520
+					},
+					"id": 612,
+					"p": 0.998235,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:11,520",
+						"to": "00:00:11,840"
+					},
+					"offsets": {
+						"from": 11520,
+						"to": 11840
+					},
+					"id": 13,
+					"p": 0.897404,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,840",
+				"to": "00:00:12,220"
+			},
+			"offsets": {
+				"from": 11840,
+				"to": 12220
+			},
+			"text": " The",
+			"tokens": [
+				{
+					"text": " The",
+					"timestamps": {
+						"from": "00:00:11,840",
+						"to": "00:00:12,220"
+					},
+					"offsets": {
+						"from": 11840,
+						"to": 12220
+					},
+					"id": 383,
+					"p": 0.979679,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,220",
+				"to": "00:00:12,730"
+			},
+			"offsets": {
+				"from": 12220,
+				"to": 12730
+			},
+			"text": " crew",
+			"tokens": [
+				{
+					"text": " crew",
+					"timestamps": {
+						"from": "00:00:12,220",
+						"to": "00:00:12,730"
+					},
+					"offsets": {
+						"from": 12220,
+						"to": 12730
+					},
+					"id": 5462,
+					"p": 0.999165,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,730",
+				"to": "00:00:13,330"
+			},
+			"offsets": {
+				"from": 12730,
+				"to": 13330
+			},
+			"text": " had",
+			"tokens": [
+				{
+					"text": " had",
+					"timestamps": {
+						"from": "00:00:12,730",
+						"to": "00:00:12,850"
+					},
+					"offsets": {
+						"from": 12730,
+						"to": 12850
+					},
+					"id": 550,
+					"p": 0.993441,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,330",
+				"to": "00:00:13,680"
+			},
+			"offsets": {
+				"from": 13330,
+				"to": 13680
+			},
+			"text": " one",
+			"tokens": [
+				{
+					"text": " one",
+					"timestamps": {
+						"from": "00:00:13,330",
+						"to": "00:00:13,330"
+					},
+					"offsets": {
+						"from": 13330,
+						"to": 13330
+					},
+					"id": 530,
+					"p": 0.974581,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,680",
+				"to": "00:00:13,800"
+			},
+			"offsets": {
+				"from": 13680,
+				"to": 13800
+			},
+			"text": " small",
+			"tokens": [
+				{
+					"text": " small",
+					"timestamps": {
+						"from": "00:00:13,680",
+						"to": "00:00:13,680"
+					},
+					"offsets": {
+						"from": 13680,
+						"to": 13680
+					},
+					"id": 1402,
+					"p": 0.994545,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,800",
+				"to": "00:00:14,080"
+			},
+			"offsets": {
+				"from": 13800,
+				"to": 14080
+			},
+			"text": " pistol.",
+			"tokens": [
+				{
+					"text": " pistol",
+					"timestamps": {
+						"from": "00:00:13,800",
+						"to": "00:00:14,070"
+					},
+					"offsets": {
+						"from": 13800,
+						"to": 14070
+					},
+					"id": 16790,
+					"p": 0.727087,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:14,080",
+						"to": "00:00:14,080"
+					},
+					"offsets": {
+						"from": 14080,
+						"to": 14080
+					},
+					"id": 13,
+					"p": 0.837096,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_704]",
+					"timestamps": {
+						"from": "00:00:14,080",
+						"to": "00:00:14,080"
+					},
+					"offsets": {
+						"from": 14080,
+						"to": 14080
+					},
+					"id": 51067,
+					"p": 0.889503,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,800",
+				"to": "00:00:14,800"
+			},
+			"offsets": {
+				"from": 14800,
+				"to": 14800
+			},
+			"text": " But",
+			"tokens": [
+				{
+					"text": " But",
+					"timestamps": {
+						"from": "00:00:14,800",
+						"to": "00:00:14,800"
+					},
+					"offsets": {
+						"from": 14800,
+						"to": 14800
+					},
+					"id": 887,
+					"p": 0.979918,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,800",
+				"to": "00:00:14,820"
+			},
+			"offsets": {
+				"from": 14800,
+				"to": 14820
+			},
+			"text": " here's",
+			"tokens": [
+				{
+					"text": " here",
+					"timestamps": {
+						"from": "00:00:14,800",
+						"to": "00:00:14,800"
+					},
+					"offsets": {
+						"from": 14800,
+						"to": 14800
+					},
+					"id": 994,
+					"p": 0.995095,
+					"t_dtw": -1
+				},
+				{
+					"text": "'s",
+					"timestamps": {
+						"from": "00:00:14,800",
+						"to": "00:00:14,800"
+					},
+					"offsets": {
+						"from": 14800,
+						"to": 14800
+					},
+					"id": 338,
+					"p": 0.997261,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,820",
+				"to": "00:00:14,980"
+			},
+			"offsets": {
+				"from": 14820,
+				"to": 14980
+			},
+			"text": " the",
+			"tokens": [
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:14,820",
+						"to": "00:00:14,940"
+					},
+					"offsets": {
+						"from": 14820,
+						"to": 14940
+					},
+					"id": 262,
+					"p": 0.999802,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,980",
+				"to": "00:00:15,240"
+			},
+			"offsets": {
+				"from": 14980,
+				"to": 15240
+			},
+			"text": " part",
+			"tokens": [
+				{
+					"text": " part",
+					"timestamps": {
+						"from": "00:00:14,980",
+						"to": "00:00:15,240"
+					},
+					"offsets": {
+						"from": 14980,
+						"to": 15240
+					},
+					"id": 636,
+					"p": 0.999737,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,240",
+				"to": "00:00:15,730"
+			},
+			"offsets": {
+				"from": 15240,
+				"to": 15730
+			},
+			"text": " nobody",
+			"tokens": [
+				{
+					"text": " nobody",
+					"timestamps": {
+						"from": "00:00:15,240",
+						"to": "00:00:15,530"
+					},
+					"offsets": {
+						"from": 15240,
+						"to": 15530
+					},
+					"id": 8168,
+					"p": 0.997166,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,730",
+				"to": "00:00:16,070"
+			},
+			"offsets": {
+				"from": 15730,
+				"to": 16070
+			},
+			"text": " tells",
+			"tokens": [
+				{
+					"text": " tells",
+					"timestamps": {
+						"from": "00:00:15,730",
+						"to": "00:00:16,010"
+					},
+					"offsets": {
+						"from": 15730,
+						"to": 16010
+					},
+					"id": 4952,
+					"p": 0.999295,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,070",
+				"to": "00:00:16,490"
+			},
+			"offsets": {
+				"from": 16070,
+				"to": 16490
+			},
+			"text": " you.",
+			"tokens": [
+				{
+					"text": " you",
+					"timestamps": {
+						"from": "00:00:16,070",
+						"to": "00:00:16,270"
+					},
+					"offsets": {
+						"from": 16070,
+						"to": 16270
+					},
+					"id": 345,
+					"p": 0.998891,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:16,270",
+						"to": "00:00:16,490"
+					},
+					"offsets": {
+						"from": 16270,
+						"to": 16490
+					},
+					"id": 13,
+					"p": 0.838632,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,490",
+				"to": "00:00:16,780"
+			},
+			"offsets": {
+				"from": 16490,
+				"to": 16780
+			},
+			"text": " They",
+			"tokens": [
+				{
+					"text": " They",
+					"timestamps": {
+						"from": "00:00:16,490",
+						"to": "00:00:16,780"
+					},
+					"offsets": {
+						"from": 16490,
+						"to": 16780
+					},
+					"id": 1119,
+					"p": 0.982823,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,780",
+				"to": "00:00:17,180"
+			},
+			"offsets": {
+				"from": 16780,
+				"to": 17180
+			},
+			"text": " spent",
+			"tokens": [
+				{
+					"text": " spent",
+					"timestamps": {
+						"from": "00:00:16,780",
+						"to": "00:00:17,140"
+					},
+					"offsets": {
+						"from": 16780,
+						"to": 17140
+					},
+					"id": 3377,
+					"p": 0.999214,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,180",
+				"to": "00:00:17,370"
+			},
+			"offsets": {
+				"from": 17180,
+				"to": 17370
+			},
+			"text": " two",
+			"tokens": [
+				{
+					"text": " two",
+					"timestamps": {
+						"from": "00:00:17,180",
+						"to": "00:00:17,360"
+					},
+					"offsets": {
+						"from": 17180,
+						"to": 17360
+					},
+					"id": 734,
+					"p": 0.984827,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,370",
+				"to": "00:00:18,400"
+			},
+			"offsets": {
+				"from": 17370,
+				"to": 18400
+			},
+			"text": " freezing",
+			"tokens": [
+				{
+					"text": " freezing",
+					"timestamps": {
+						"from": "00:00:17,370",
+						"to": "00:00:17,600"
+					},
+					"offsets": {
+						"from": 17370,
+						"to": 17600
+					},
+					"id": 20884,
+					"p": 0.996516,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,400",
+				"to": "00:00:18,480"
+			},
+			"offsets": {
+				"from": 18400,
+				"to": 18480
+			},
+			"text": " nights",
+			"tokens": [
+				{
+					"text": " nights",
+					"timestamps": {
+						"from": "00:00:18,400",
+						"to": "00:00:18,400"
+					},
+					"offsets": {
+						"from": 18400,
+						"to": 18400
+					},
+					"id": 12513,
+					"p": 0.997649,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,480",
+				"to": "00:00:18,620"
+			},
+			"offsets": {
+				"from": 18480,
+				"to": 18620
+			},
+			"text": " out",
+			"tokens": [
+				{
+					"text": " out",
+					"timestamps": {
+						"from": "00:00:18,480",
+						"to": "00:00:18,620"
+					},
+					"offsets": {
+						"from": 18480,
+						"to": 18620
+					},
+					"id": 503,
+					"p": 0.99763,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,620",
+				"to": "00:00:19,550"
+			},
+			"offsets": {
+				"from": 18620,
+				"to": 19550
+			},
+			"text": " there.",
+			"tokens": [
+				{
+					"text": " there",
+					"timestamps": {
+						"from": "00:00:18,620",
+						"to": "00:00:19,040"
+					},
+					"offsets": {
+						"from": 18620,
+						"to": 19040
+					},
+					"id": 612,
+					"p": 0.995744,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:19,040",
+						"to": "00:00:19,550"
+					},
+					"offsets": {
+						"from": 19040,
+						"to": 19550
+					},
+					"id": 13,
+					"p": 0.753339,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,550",
+				"to": "00:00:19,920"
+			},
+			"offsets": {
+				"from": 19550,
+				"to": 19920
+			},
+			"text": " So",
+			"tokens": [
+				{
+					"text": " So",
+					"timestamps": {
+						"from": "00:00:19,550",
+						"to": "00:00:19,920"
+					},
+					"offsets": {
+						"from": 19550,
+						"to": 19920
+					},
+					"id": 1406,
+					"p": 0.519343,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,920",
+				"to": "00:00:20,560"
+			},
+			"offsets": {
+				"from": 19920,
+				"to": 20560
+			},
+			"text": " Leonov",
+			"tokens": [
+				{
+					"text": " Leon",
+					"timestamps": {
+						"from": "00:00:19,920",
+						"to": "00:00:20,130"
+					},
+					"offsets": {
+						"from": 19920,
+						"to": 20130
+					},
+					"id": 10592,
+					"p": 0.965816,
+					"t_dtw": -1
+				},
+				{
+					"text": "ov",
+					"timestamps": {
+						"from": "00:00:20,140",
+						"to": "00:00:20,250"
+					},
+					"offsets": {
+						"from": 20140,
+						"to": 20250
+					},
+					"id": 709,
+					"p": 0.997733,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,560",
+				"to": "00:00:20,560"
+			},
+			"offsets": {
+				"from": 20560,
+				"to": 20560
+			},
+			"text": " pushed",
+			"tokens": [
+				{
+					"text": " pushed",
+					"timestamps": {
+						"from": "00:00:20,560",
+						"to": "00:00:20,560"
+					},
+					"offsets": {
+						"from": 20560,
+						"to": 20560
+					},
+					"id": 7121,
+					"p": 0.960166,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_1028]",
+					"timestamps": {
+						"from": "00:00:20,560",
+						"to": "00:00:20,560"
+					},
+					"offsets": {
+						"from": 20560,
+						"to": 20560
+					},
+					"id": 51391,
+					"p": 0.865492,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,560",
+				"to": "00:00:20,780"
+			},
+			"offsets": {
+				"from": 20560,
+				"to": 20780
+			},
+			"text": " for",
+			"tokens": [
+				{
+					"text": " for",
+					"timestamps": {
+						"from": "00:00:20,580",
+						"to": "00:00:20,780"
+					},
+					"offsets": {
+						"from": 20580,
+						"to": 20780
+					},
+					"id": 329,
+					"p": 0.99955,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,780",
+				"to": "00:00:20,850"
+			},
+			"offsets": {
+				"from": 20780,
+				"to": 20850
+			},
+			"text": " a",
+			"tokens": [
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:20,780",
+						"to": "00:00:20,830"
+					},
+					"offsets": {
+						"from": 20780,
+						"to": 20830
+					},
+					"id": 257,
+					"p": 0.999638,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,850",
+				"to": "00:00:21,150"
+			},
+			"offsets": {
+				"from": 20850,
+				"to": 21150
+			},
+			"text": " real",
+			"tokens": [
+				{
+					"text": " real",
+					"timestamps": {
+						"from": "00:00:20,850",
+						"to": "00:00:21,130"
+					},
+					"offsets": {
+						"from": 20850,
+						"to": 21130
+					},
+					"id": 1103,
+					"p": 0.998323,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:21,150",
+				"to": "00:00:21,730"
+			},
+			"offsets": {
+				"from": 21150,
+				"to": 21730
+			},
+			"text": " survival",
+			"tokens": [
+				{
+					"text": " survival",
+					"timestamps": {
+						"from": "00:00:21,150",
+						"to": "00:00:21,730"
+					},
+					"offsets": {
+						"from": 21150,
+						"to": 21730
+					},
+					"id": 9441,
+					"p": 0.998485,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:21,730",
+				"to": "00:00:22,390"
+			},
+			"offsets": {
+				"from": 21730,
+				"to": 22390
+			},
+			"text": " weapon.",
+			"tokens": [
+				{
+					"text": " weapon",
+					"timestamps": {
+						"from": "00:00:21,730",
+						"to": "00:00:22,160"
+					},
+					"offsets": {
+						"from": 21730,
+						"to": 22160
+					},
+					"id": 4282,
+					"p": 0.999596,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:22,170",
+						"to": "00:00:22,390"
+					},
+					"offsets": {
+						"from": 22170,
+						"to": 22390
+					},
+					"id": 13,
+					"p": 0.846972,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,390",
+				"to": "00:00:22,600"
+			},
+			"offsets": {
+				"from": 22390,
+				"to": 22600
+			},
+			"text": " The",
+			"tokens": [
+				{
+					"text": " The",
+					"timestamps": {
+						"from": "00:00:22,390",
+						"to": "00:00:22,600"
+					},
+					"offsets": {
+						"from": 22390,
+						"to": 22600
+					},
+					"id": 383,
+					"p": 0.987554,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,600",
+				"to": "00:00:23,770"
+			},
+			"offsets": {
+				"from": 22600,
+				"to": 23770
+			},
+			"text": " TP-82,",
+			"tokens": [
+				{
+					"text": " TP",
+					"timestamps": {
+						"from": "00:00:22,600",
+						"to": "00:00:22,750"
+					},
+					"offsets": {
+						"from": 22600,
+						"to": 22750
+					},
+					"id": 24525,
+					"p": 0.899357,
+					"t_dtw": -1
+				},
+				{
+					"text": "-",
+					"timestamps": {
+						"from": "00:00:22,750",
+						"to": "00:00:22,820"
+					},
+					"offsets": {
+						"from": 22750,
+						"to": 22820
+					},
+					"id": 12,
+					"p": 0.735287,
+					"t_dtw": -1
+				},
+				{
+					"text": "82",
+					"timestamps": {
+						"from": "00:00:22,820",
+						"to": "00:00:23,260"
+					},
+					"offsets": {
+						"from": 22820,
+						"to": 23260
+					},
+					"id": 6469,
+					"p": 0.990639,
+					"t_dtw": -1
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:23,260",
+						"to": "00:00:23,360"
+					},
+					"offsets": {
+						"from": 23260,
+						"to": 23360
+					},
+					"id": 11,
+					"p": 0.696653,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,770",
+				"to": "00:00:24,240"
+			},
+			"offsets": {
+				"from": 23770,
+				"to": 24240
+			},
+			"text": " three",
+			"tokens": [
+				{
+					"text": " three",
+					"timestamps": {
+						"from": "00:00:23,770",
+						"to": "00:00:23,770"
+					},
+					"offsets": {
+						"from": 23770,
+						"to": 23770
+					},
+					"id": 1115,
+					"p": 0.864046,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,240",
+				"to": "00:00:24,280"
+			},
+			"offsets": {
+				"from": 24240,
+				"to": 24280
+			},
+			"text": " barrels",
+			"tokens": [
+				{
+					"text": " barrels",
+					"timestamps": {
+						"from": "00:00:24,240",
+						"to": "00:00:24,280"
+					},
+					"offsets": {
+						"from": 24240,
+						"to": 24280
+					},
+					"id": 17907,
+					"p": 0.996614,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,280",
+				"to": "00:00:24,500"
+			},
+			"offsets": {
+				"from": 24280,
+				"to": 24500
+			},
+			"text": " and",
+			"tokens": [
+				{
+					"text": " and",
+					"timestamps": {
+						"from": "00:00:24,280",
+						"to": "00:00:24,500"
+					},
+					"offsets": {
+						"from": 24280,
+						"to": 24500
+					},
+					"id": 290,
+					"p": 0.647595,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,500",
+				"to": "00:00:24,570"
+			},
+			"offsets": {
+				"from": 24500,
+				"to": 24570
+			},
+			"text": " a",
+			"tokens": [
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:24,500",
+						"to": "00:00:24,570"
+					},
+					"offsets": {
+						"from": 24500,
+						"to": 24570
+					},
+					"id": 257,
+					"p": 0.991446,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,570",
+				"to": "00:00:24,940"
+			},
+			"offsets": {
+				"from": 24570,
+				"to": 24940
+			},
+			"text": " stock",
+			"tokens": [
+				{
+					"text": " stock",
+					"timestamps": {
+						"from": "00:00:24,570",
+						"to": "00:00:24,940"
+					},
+					"offsets": {
+						"from": 24570,
+						"to": 24940
+					},
+					"id": 4283,
+					"p": 0.99731,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,940",
+				"to": "00:00:25,230"
+			},
+			"offsets": {
+				"from": 24940,
+				"to": 25230
+			},
+			"text": " that",
+			"tokens": [
+				{
+					"text": " that",
+					"timestamps": {
+						"from": "00:00:24,940",
+						"to": "00:00:25,230"
+					},
+					"offsets": {
+						"from": 24940,
+						"to": 25230
+					},
+					"id": 326,
+					"p": 0.998456,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,230",
+				"to": "00:00:25,640"
+			},
+			"offsets": {
+				"from": 25230,
+				"to": 25640
+			},
+			"text": " turns",
+			"tokens": [
+				{
+					"text": " turns",
+					"timestamps": {
+						"from": "00:00:25,230",
+						"to": "00:00:25,550"
+					},
+					"offsets": {
+						"from": 25230,
+						"to": 25550
+					},
+					"id": 4962,
+					"p": 0.999283,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,640",
+				"to": "00:00:25,880"
+			},
+			"offsets": {
+				"from": 25640,
+				"to": 25880
+			},
+			"text": " into",
+			"tokens": [
+				{
+					"text": " into",
+					"timestamps": {
+						"from": "00:00:25,640",
+						"to": "00:00:25,880"
+					},
+					"offsets": {
+						"from": 25640,
+						"to": 25880
+					},
+					"id": 656,
+					"p": 0.999138,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,880",
+				"to": "00:00:25,960"
+			},
+			"offsets": {
+				"from": 25880,
+				"to": 25960
+			},
+			"text": " a",
+			"tokens": [
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:25,880",
+						"to": "00:00:25,960"
+					},
+					"offsets": {
+						"from": 25880,
+						"to": 25960
+					},
+					"id": 257,
+					"p": 0.999306,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,960",
+				"to": "00:00:26,560"
+			},
+			"offsets": {
+				"from": 25960,
+				"to": 26560
+			},
+			"text": " machete.",
+			"tokens": [
+				{
+					"text": " m",
+					"timestamps": {
+						"from": "00:00:25,960",
+						"to": "00:00:26,010"
+					},
+					"offsets": {
+						"from": 25960,
+						"to": 26010
+					},
+					"id": 285,
+					"p": 0.992463,
+					"t_dtw": -1
+				},
+				{
+					"text": "ache",
+					"timestamps": {
+						"from": "00:00:26,010",
+						"to": "00:00:26,050"
+					},
+					"offsets": {
+						"from": 26010,
+						"to": 26050
+					},
+					"id": 4891,
+					"p": 0.999685,
+					"t_dtw": -1
+				},
+				{
+					"text": "te",
+					"timestamps": {
+						"from": "00:00:26,320",
+						"to": "00:00:26,560"
+					},
+					"offsets": {
+						"from": 26320,
+						"to": 26560
+					},
+					"id": 660,
+					"p": 0.999441,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:26,560",
+						"to": "00:00:26,560"
+					},
+					"offsets": {
+						"from": 26560,
+						"to": 26560
+					},
+					"id": 13,
+					"p": 0.974488,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_1328]",
+					"timestamps": {
+						"from": "00:00:26,560",
+						"to": "00:00:26,560"
+					},
+					"offsets": {
+						"from": 26560,
+						"to": 26560
+					},
+					"id": 51691,
+					"p": 0.748476,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,360",
+				"to": "00:00:27,380"
+			},
+			"offsets": {
+				"from": 27360,
+				"to": 27380
+			},
+			"text": "",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:27,360",
+						"to": "00:00:27,360"
+					},
+					"offsets": {
+						"from": 27360,
+						"to": 27360
+					},
+					"id": 50363,
+					"p": 0.999989,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,380",
+				"to": "00:00:27,610"
+			},
+			"offsets": {
+				"from": 27380,
+				"to": 27610
+			},
+			"text": " From",
+			"tokens": [
+				{
+					"text": " From",
+					"timestamps": {
+						"from": "00:00:27,380",
+						"to": "00:00:27,610"
+					},
+					"offsets": {
+						"from": 27380,
+						"to": 27610
+					},
+					"id": 3574,
+					"p": 0.993324,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,610",
+				"to": "00:00:28,380"
+			},
+			"offsets": {
+				"from": 27610,
+				"to": 28380
+			},
+			"text": " 1986",
+			"tokens": [
+				{
+					"text": " 1986",
+					"timestamps": {
+						"from": "00:00:27,610",
+						"to": "00:00:28,380"
+					},
+					"offsets": {
+						"from": 27610,
+						"to": 28380
+					},
+					"id": 12113,
+					"p": 0.999355,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,380",
+				"to": "00:00:28,500"
+			},
+			"offsets": {
+				"from": 28380,
+				"to": 28500
+			},
+			"text": " it",
+			"tokens": [
+				{
+					"text": " it",
+					"timestamps": {
+						"from": "00:00:28,380",
+						"to": "00:00:28,500"
+					},
+					"offsets": {
+						"from": 28380,
+						"to": 28500
+					},
+					"id": 340,
+					"p": 0.948368,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,500",
+				"to": "00:00:28,740"
+			},
+			"offsets": {
+				"from": 28500,
+				"to": 28740
+			},
+			"text": " rode",
+			"tokens": [
+				{
+					"text": " rode",
+					"timestamps": {
+						"from": "00:00:28,500",
+						"to": "00:00:28,740"
+					},
+					"offsets": {
+						"from": 28500,
+						"to": 28740
+					},
+					"id": 22075,
+					"p": 0.984033,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,740",
+				"to": "00:00:28,870"
+			},
+			"offsets": {
+				"from": 28740,
+				"to": 28870
+			},
+			"text": " in",
+			"tokens": [
+				{
+					"text": " in",
+					"timestamps": {
+						"from": "00:00:28,740",
+						"to": "00:00:28,870"
+					},
+					"offsets": {
+						"from": 28740,
+						"to": 28870
+					},
+					"id": 287,
+					"p": 0.996995,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,870",
+				"to": "00:00:29,180"
+			},
+			"offsets": {
+				"from": 28870,
+				"to": 29180
+			},
+			"text": " Soyuz",
+			"tokens": [
+				{
+					"text": " Soy",
+					"timestamps": {
+						"from": "00:00:28,870",
+						"to": "00:00:29,050"
+					},
+					"offsets": {
+						"from": 28870,
+						"to": 29050
+					},
+					"id": 30022,
+					"p": 0.683814,
+					"t_dtw": -1
+				},
+				{
+					"text": "uz",
+					"timestamps": {
+						"from": "00:00:29,160",
+						"to": "00:00:29,180"
+					},
+					"offsets": {
+						"from": 29160,
+						"to": 29180
+					},
+					"id": 10277,
+					"p": 0.990908,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:29,180",
+				"to": "00:00:29,740"
+			},
+			"offsets": {
+				"from": 29180,
+				"to": 29740
+			},
+			"text": " survival",
+			"tokens": [
+				{
+					"text": " survival",
+					"timestamps": {
+						"from": "00:00:29,180",
+						"to": "00:00:29,680"
+					},
+					"offsets": {
+						"from": 29180,
+						"to": 29680
+					},
+					"id": 9441,
+					"p": 0.862091,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:29,740",
+				"to": "00:00:29,940"
+			},
+			"offsets": {
+				"from": 29740,
+				"to": 29940
+			},
+			"text": " kits",
+			"tokens": [
+				{
+					"text": " kits",
+					"timestamps": {
+						"from": "00:00:29,740",
+						"to": "00:00:29,940"
+					},
+					"offsets": {
+						"from": 29740,
+						"to": 29940
+					},
+					"id": 19183,
+					"p": 0.995699,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:29,940",
+				"to": "00:00:31,030"
+			},
+			"offsets": {
+				"from": 29940,
+				"to": 31030
+			},
+			"text": " until",
+			"tokens": [
+				{
+					"text": " until",
+					"timestamps": {
+						"from": "00:00:29,940",
+						"to": "00:00:30,160"
+					},
+					"offsets": {
+						"from": 29940,
+						"to": 30160
+					},
+					"id": 1566,
+					"p": 0.804265,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,030",
+				"to": "00:00:31,280"
+			},
+			"offsets": {
+				"from": 31030,
+				"to": 31280
+			},
+			"text": " 2006.",
+			"tokens": [
+				{
+					"text": " 2006",
+					"timestamps": {
+						"from": "00:00:31,030",
+						"to": "00:00:31,030"
+					},
+					"offsets": {
+						"from": 31030,
+						"to": 31030
+					},
+					"id": 4793,
+					"p": 0.996065,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:31,040",
+						"to": "00:00:31,280"
+					},
+					"offsets": {
+						"from": 31040,
+						"to": 31280
+					},
+					"id": 13,
+					"p": 0.976068,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,280",
+				"to": "00:00:31,910"
+			},
+			"offsets": {
+				"from": 31280,
+				"to": 31910
+			},
+			"text": " 20",
+			"tokens": [
+				{
+					"text": " 20",
+					"timestamps": {
+						"from": "00:00:31,280",
+						"to": "00:00:31,860"
+					},
+					"offsets": {
+						"from": 31280,
+						"to": 31860
+					},
+					"id": 1160,
+					"p": 0.474925,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,910",
+				"to": "00:00:32,440"
+			},
+			"offsets": {
+				"from": 31910,
+				"to": 32440
+			},
+			"text": " years",
+			"tokens": [
+				{
+					"text": " years",
+					"timestamps": {
+						"from": "00:00:31,910",
+						"to": "00:00:32,350"
+					},
+					"offsets": {
+						"from": 31910,
+						"to": 32350
+					},
+					"id": 812,
+					"p": 0.994841,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:32,440",
+				"to": "00:00:32,590"
+			},
+			"offsets": {
+				"from": 32440,
+				"to": 32590
+			},
+			"text": " of",
+			"tokens": [
+				{
+					"text": " of",
+					"timestamps": {
+						"from": "00:00:32,440",
+						"to": "00:00:32,590"
+					},
+					"offsets": {
+						"from": 32440,
+						"to": 32590
+					},
+					"id": 286,
+					"p": 0.994135,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:32,590",
+				"to": "00:00:33,640"
+			},
+			"offsets": {
+				"from": 32590,
+				"to": 33640
+			},
+			"text": " spaceflights",
+			"tokens": [
+				{
+					"text": " space",
+					"timestamps": {
+						"from": "00:00:32,590",
+						"to": "00:00:32,770"
+					},
+					"offsets": {
+						"from": 32590,
+						"to": 32770
+					},
+					"id": 2272,
+					"p": 0.993489,
+					"t_dtw": -1
+				},
+				{
+					"text": "fl",
+					"timestamps": {
+						"from": "00:00:33,120",
+						"to": "00:00:33,230"
+					},
+					"offsets": {
+						"from": 33120,
+						"to": 33230
+					},
+					"id": 2704,
+					"p": 0.797732,
+					"t_dtw": -1
+				},
+				{
+					"text": "ights",
+					"timestamps": {
+						"from": "00:00:33,520",
+						"to": "00:00:33,520"
+					},
+					"offsets": {
+						"from": 33520,
+						"to": 33520
+					},
+					"id": 2337,
+					"p": 0.999826,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,640",
+				"to": "00:00:33,680"
+			},
+			"offsets": {
+				"from": 33640,
+				"to": 33680
+			},
+			"text": " with",
+			"tokens": [
+				{
+					"text": " with",
+					"timestamps": {
+						"from": "00:00:33,640",
+						"to": "00:00:33,680"
+					},
+					"offsets": {
+						"from": 33640,
+						"to": 33680
+					},
+					"id": 351,
+					"p": 0.854321,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_316]",
+					"timestamps": {
+						"from": "00:00:33,680",
+						"to": "00:00:33,680"
+					},
+					"offsets": {
+						"from": 33680,
+						"to": 33680
+					},
+					"id": 50679,
+					"p": 0.31624,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,680",
+				"to": "00:00:33,720"
+			},
+			"offsets": {
+				"from": 33680,
+				"to": 33720
+			},
+			"text": " a",
+			"tokens": [
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:33,700",
+						"to": "00:00:33,720"
+					},
+					"offsets": {
+						"from": 33700,
+						"to": 33720
+					},
+					"id": 257,
+					"p": 0.992509,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,720",
+				"to": "00:00:34,250"
+			},
+			"offsets": {
+				"from": 33720,
+				"to": 34250
+			},
+			"text": " three-barrel",
+			"tokens": [
+				{
+					"text": " three",
+					"timestamps": {
+						"from": "00:00:33,720",
+						"to": "00:00:33,950"
+					},
+					"offsets": {
+						"from": 33720,
+						"to": 33950
+					},
+					"id": 1115,
+					"p": 0.980602,
+					"t_dtw": -1
+				},
+				{
+					"text": "-",
+					"timestamps": {
+						"from": "00:00:33,950",
+						"to": "00:00:33,980"
+					},
+					"offsets": {
+						"from": 33950,
+						"to": 33980
+					},
+					"id": 12,
+					"p": 0.633615,
+					"t_dtw": -1
+				},
+				{
+					"text": "bar",
+					"timestamps": {
+						"from": "00:00:33,990",
+						"to": "00:00:34,120"
+					},
+					"offsets": {
+						"from": 33990,
+						"to": 34120
+					},
+					"id": 5657,
+					"p": 0.991707,
+					"t_dtw": -1
+				},
+				{
+					"text": "rel",
+					"timestamps": {
+						"from": "00:00:34,120",
+						"to": "00:00:34,250"
+					},
+					"offsets": {
+						"from": 34120,
+						"to": 34250
+					},
+					"id": 2411,
+					"p": 0.980006,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:34,250",
+				"to": "00:00:34,390"
+			},
+			"offsets": {
+				"from": 34250,
+				"to": 34390
+			},
+			"text": " gun",
+			"tokens": [
+				{
+					"text": " gun",
+					"timestamps": {
+						"from": "00:00:34,250",
+						"to": "00:00:34,390"
+					},
+					"offsets": {
+						"from": 34250,
+						"to": 34390
+					},
+					"id": 2485,
+					"p": 0.998277,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:34,390",
+				"to": "00:00:34,590"
+			},
+			"offsets": {
+				"from": 34390,
+				"to": 34590
+			},
+			"text": " in",
+			"tokens": [
+				{
+					"text": " in",
+					"timestamps": {
+						"from": "00:00:34,390",
+						"to": "00:00:34,430"
+					},
+					"offsets": {
+						"from": 34390,
+						"to": 34430
+					},
+					"id": 287,
+					"p": 0.998666,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:34,590",
+				"to": "00:00:34,620"
+			},
+			"offsets": {
+				"from": 34590,
+				"to": 34620
+			},
+			"text": " the",
+			"tokens": [
+				{
+					"text": " the",
+					"timestamps": {
+						"from": "00:00:34,590",
+						"to": "00:00:34,620"
+					},
+					"offsets": {
+						"from": 34590,
+						"to": 34620
+					},
+					"id": 262,
+					"p": 0.999783,
+					"t_dtw": -1
+				}
+			]
+		},
+		{
+			"timestamps": {
+				"from": "00:00:34,620",
+				"to": "00:00:35,440"
+			},
+			"offsets": {
+				"from": 34620,
+				"to": 35440
+			},
+			"text": " kit.",
+			"tokens": [
+				{
+					"text": " kit",
+					"timestamps": {
+						"from": "00:00:34,620",
+						"to": "00:00:34,800"
+					},
+					"offsets": {
+						"from": 34620,
+						"to": 34800
+					},
+					"id": 6220,
+					"p": 0.998708,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:34,800",
+						"to": "00:00:35,360"
+					},
+					"offsets": {
+						"from": 34800,
+						"to": 35360
+					},
+					"id": 13,
+					"p": 0.944674,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_404]",
+					"timestamps": {
+						"from": "00:00:35,440",
+						"to": "00:00:35,440"
+					},
+					"offsets": {
+						"from": 35440,
+						"to": 35440
+					},
+					"id": 50767,
+					"p": 0.0272244,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}
