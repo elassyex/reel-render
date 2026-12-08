@@ -1,0 +1,8 @@
+L1 | NASA lost Voyager 2 because of a two-degree mistake.
+L2 | July 2023. A routine command turned its antenna slightly away from Earth.
+L3 | Twelve billion miles away, it went silent.
+L4 | But here's the part nobody tells you. NASA shouted.
+L5 | They blasted their strongest signal, from a giant dish in Australia.
+L6 | The message took eighteen hours to get there.
+L7 | It heard them. It turned back. Voyager 2 was alive.
+L8 | Lost by two degrees. Saved by one shout across twelve billion miles.
