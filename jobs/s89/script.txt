@@ -1,0 +1,8 @@
+L1 | Carl Sagan once made NASA check if there's life on Earth.
+L2 | December 1990. The Galileo probe, flying to Jupiter, swung right past us.
+L3 | Sagan's idea: scan Earth like an alien would. No cheating.
+L4 | But here's the part nobody tells you. It worked.
+L5 | Galileo found oxygen everywhere, and methane that shouldn't survive next to it.
+L6 | A green pigment soaking up red light. Plants.
+L7 | And radio signals pulsing in patterns nature never makes. Us.
+L8 | Three signs of life. Earth passed its first alien test.
