@@ -1,0 +1,8 @@
+L1 | Two astronauts packed for eight days. They came home after two hundred eighty-six.
+L2 | June 2024. Butch Wilmore and Suni Williams flew Boeing's new Starliner to the space station.
+L3 | On the way, thrusters failed and helium leaked.
+L4 | But here's the part nobody tells you. Their ship went home without them.
+L5 | NASA sent Starliner back empty. It landed fine.
+L6 | The two stayed on, running experiments and doing spacewalks.
+L7 | In March 2025, a SpaceX capsule finally brought them home.
+L8 | Nine months in space. On an eight-day ticket.
