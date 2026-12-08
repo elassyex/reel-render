@@ -1,0 +1,197 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | DOTPROD = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/mac/.cache/hyperframes/whisper/models/ggml-small.bin",
+		"language": "ar",
+		"translate": false
+	},
+	"result": {
+		"language": "ar"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:05,520"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 5520
+			},
+			"text": " راجل عاش ستة وسبعين يوم على طوف مطاط أقصر منه في نص المحيط"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,120",
+				"to": "00:00:09,000"
+			},
+			"offsets": {
+				"from": 6120,
+				"to": 9000
+			},
+			"text": " اسمه ستيفن كالهن سنة 82"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,480",
+				"to": "00:00:12,000"
+			},
+			"offsets": {
+				"from": 9480,
+				"to": 12000
+			},
+			"text": " مركبه الصغيرة غريقت في الأطلانتي بالليل"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,480",
+				"to": "00:00:15,920"
+			},
+			"offsets": {
+				"from": 12480,
+				"to": 15920
+			},
+			"text": " نطع على الطوف ومعه شوية أكل وشوية مية"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,400",
+				"to": "00:00:19,240"
+			},
+			"offsets": {
+				"from": 16400,
+				"to": 19240
+			},
+			"text": " استاد السمك بحربة وشرب مية المطر"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,440",
+				"to": "00:00:22,160"
+			},
+			"offsets": {
+				"from": 19440,
+				"to": 22160
+			},
+			"text": " وتلع مية حلوة من مية البحر بالشمس"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,640",
+				"to": "00:00:27,640"
+			},
+			"offsets": {
+				"from": 22640,
+				"to": 27640
+			},
+			"text": " والأغرب بقى إن التسع مراكب عدد جنبه وما حدش فيهم شافه"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,200",
+				"to": "00:00:29,960"
+			},
+			"offsets": {
+				"from": 28200,
+				"to": 29960
+			},
+			"text": " وفي يوم الطوفت خرم"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,280",
+				"to": "00:00:34,240"
+			},
+			"offsets": {
+				"from": 30280,
+				"to": 34240
+			},
+			"text": " وأعد أيام ينفخه ويرقعه بإيده عشان ما يغرأش"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:34,760",
+				"to": "00:00:36,400"
+			},
+			"offsets": {
+				"from": 34760,
+				"to": 36400
+			},
+			"text": " وفي اليوم الخامس والسبعين"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,720",
+				"to": "00:00:39,240"
+			},
+			"offsets": {
+				"from": 36720,
+				"to": 39240
+			},
+			"text": " صيادين شافوا طيور بتلف في فوق الطوف"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:39,560",
+				"to": "00:00:41,040"
+			},
+			"offsets": {
+				"from": 39560,
+				"to": 41040
+			},
+			"text": " فقربوا ولقوا"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:41,480",
+				"to": "00:00:43,240"
+			},
+			"offsets": {
+				"from": 41480,
+				"to": 43240
+			},
+			"text": " كان خصران تلت وزنه"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:43,720",
+				"to": "00:00:45,920"
+			},
+			"offsets": {
+				"from": 43720,
+				"to": 45920
+			},
+			"text": " وبعدها ساعد في فلم \"Live of Bay\""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:46,440",
+				"to": "00:00:49,760"
+			},
+			"offsets": {
+				"from": 46440,
+				"to": 49760
+			},
+			"text": " 76 يوم على طوف مطاط"
+		}
+	]
+}
