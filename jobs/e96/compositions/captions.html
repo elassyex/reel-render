@@ -1,0 +1,65 @@
+<template>
+  <style>
+    @font-face { font-family: "SF Arabic"; src: url("assets/fonts/SFArabic.ttf"); font-weight: 100 1000; }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 70px; right: 150px; top: 1060px; height: 260px; display: flex; align-items: center; justify-content: center; }
+    .cap-in { direction: rtl; text-align: center; font-family: "SF Arabic"; font-weight: 900; font-size: 78px; line-height: 1.2; color: #fff;
+      -webkit-text-stroke: 11px #000; paint-order: stroke fill; text-shadow: 0 6px 24px rgba(0,0,0,.7); }
+    .cap-in .hot { color: #FFD400; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-0" class="clip cap" data-start="0" data-duration="1.08" data-track-index="1"><div id="cap-0-in" class="cap-in"><span class="">ريال</span> <span class="hot">بيتيس</span> <span class="">لابس</span></div></div>
+    <div id="cap-1" class="clip cap" data-start="1.08" data-duration="1.72" data-track-index="1"><div id="cap-1-in" class="cap-in"><span class="">ألوان</span> <span class="">سلتيك</span> <span class="hot">الإسكتلندي…</span></div></div>
+    <div id="cap-2" class="clip cap" data-start="2.8" data-duration="0.55" data-track-index="1"><div id="cap-2-in" class="cap-in"><span class="">من</span> <span class="hot">أكتر</span></div></div>
+    <div id="cap-3" class="clip cap" data-start="3.35" data-duration="2.17" data-track-index="1"><div id="cap-3-in" class="cap-in"><span class="">من</span> <span class="">١١٠</span> <span class="hot">سنة!</span></div></div>
+    <div id="cap-4" class="clip cap" data-start="5.59" data-duration="1.63" data-track-index="1"><div id="cap-4-in" class="cap-in"><span class="">مانويل</span> <span class="">راموس</span> <span class="hot">أسينسيو…</span></div></div>
+    <div id="cap-5" class="clip cap" data-start="7.22" data-duration="1.74" data-track-index="1"><div id="cap-5-in" class="cap-in"><span class="">واحد</span> <span class="">من</span> <span class="">مؤسسي</span> <span class="hot">بيتيس.</span></div></div>
+    <div id="cap-6" class="clip cap" data-start="9.03" data-duration="1.43" data-track-index="1"><div id="cap-6-in" class="cap-in"><span class="">وهو</span> <span class="">صغير</span> <span class="">اتبعت</span> <span class="hot">إسكتلندا…</span></div></div>
+    <div id="cap-7" class="clip cap" data-start="10.46" data-duration="1.19" data-track-index="1"><div id="cap-7-in" class="cap-in"><span class="">يتعلم</span> <span class="hot">إنجليزي.</span></div></div>
+    <div id="cap-8" class="clip cap" data-start="11.72" data-duration="0.91" data-track-index="1"><div id="cap-8-in" class="cap-in"><span class="hot">والأغرب</span> <span class="">بقى…</span></div></div>
+    <div id="cap-9" class="clip cap" data-start="12.63" data-duration="1.91" data-track-index="1"><div id="cap-9-in" class="cap-in"><span class="">إنه</span> <span class="">بقى</span> <span class="hot">بيسافر</span></div></div>
+    <div id="cap-10" class="clip cap" data-start="14.54" data-duration="1.37" data-track-index="1"><div id="cap-10-in" class="cap-in"><span class="hot">جلاسجو</span> <span class="">مخصوص</span> <span class="">عشان</span></div></div>
+    <div id="cap-11" class="clip cap" data-start="15.91" data-duration="2.02" data-track-index="1"><div id="cap-11-in" class="cap-in"><span class="">يتفرج</span> <span class="">على</span> <span class="hot">سلتيك!</span></div></div>
+    <div id="cap-12" class="clip cap" data-start="18" data-duration="1.57" data-track-index="1"><div id="cap-12-in" class="cap-in"><span class="">ولما</span> <span class="">رجع</span> <span class="hot">إشبيلية…</span></div></div>
+    <div id="cap-13" class="clip cap" data-start="19.57" data-duration="2.06" data-track-index="1"><div id="cap-13-in" class="cap-in"><span class="">جاب</span> <span class="">قمصان</span> <span class="">سلتيك</span> <span class="hot">لبيتيس.</span></div></div>
+    <div id="cap-14" class="clip cap" data-start="21.7" data-duration="1.07" data-track-index="1"><div id="cap-14-in" class="cap-in"><span class="">أخضر</span> <span class="hot">وأبيض…</span></div></div>
+    <div id="cap-15" class="clip cap" data-start="22.77" data-duration="2.34" data-track-index="1"><div id="cap-15-in" class="cap-in"><span class="">نفس</span> <span class="">ألوان</span> <span class="">علم</span> <span class="hot">الأندلس.</span></div></div>
+    <div id="cap-16" class="clip cap" data-start="25.18" data-duration="0.55" data-track-index="1"><div id="cap-16-in" class="cap-in"><span class="">بس</span> <span class="hot">بيتيس</span></div></div>
+    <div id="cap-17" class="clip cap" data-start="25.73" data-duration="1.05" data-track-index="1"><div id="cap-17-in" class="cap-in"><span class="">خلاها</span> <span class="">خطوط</span> <span class="hot">طولية…</span></div></div>
+    <div id="cap-18" class="clip cap" data-start="26.78" data-duration="1.92" data-track-index="1"><div id="cap-18-in" class="cap-in"><span class="">مش</span> <span class="">عرضية</span> <span class="">زي</span> <span class="hot">سلتيك.</span></div></div>
+    <div id="cap-19" class="clip cap" data-start="28.77" data-duration="2.26" data-track-index="1"><div id="cap-19-in" class="cap-in"><span class="">وسنة</span> <span class="">٢٠١٧</span> <span class="hot">بيتيس</span></div></div>
+    <div id="cap-20" class="clip cap" data-start="31.03" data-duration="1.52" data-track-index="1"><div id="cap-20-in" class="cap-in"><span class="">لبس</span> <span class="">قميص</span> <span class="">بخطوط</span> <span class="hot">عرضية…</span></div></div>
+    <div id="cap-21" class="clip cap" data-start="32.55" data-duration="1.39" data-track-index="1"><div id="cap-21-in" class="cap-in"><span class="">تحية</span> <span class="hot">لسلتيك.</span></div></div>
+    <div id="cap-22" class="clip cap" data-start="34.01" data-duration="1" data-track-index="1"><div id="cap-22-in" class="cap-in"><span class="">أخضر</span> <span class="hot">بيتيس</span> <span class="">كله…</span></div></div>
+    <div id="cap-23" class="clip cap" data-start="35.01" data-duration="1.1" data-track-index="1"><div id="cap-23-in" class="cap-in"><span class="">جه</span> <span class="">من</span> <span class="hot">مدرجات</span></div></div>
+    <div id="cap-24" class="clip cap" data-start="36.11" data-duration="1.91" data-track-index="1"><div id="cap-24-in" class="cap-in"><span class="">سلتيك</span> <span class="">في</span> <span class="hot">جلاسجو.</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap-1-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 1.08);
+    tl.fromTo("#cap-2-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 2.8);
+    tl.fromTo("#cap-3-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 3.35);
+    tl.fromTo("#cap-4-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 5.59);
+    tl.fromTo("#cap-5-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 7.22);
+    tl.fromTo("#cap-6-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 9.03);
+    tl.fromTo("#cap-7-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 10.46);
+    tl.fromTo("#cap-8-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 11.72);
+    tl.fromTo("#cap-9-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 12.63);
+    tl.fromTo("#cap-10-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 14.54);
+    tl.fromTo("#cap-11-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 15.91);
+    tl.fromTo("#cap-12-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 18);
+    tl.fromTo("#cap-13-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 19.57);
+    tl.fromTo("#cap-14-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 21.7);
+    tl.fromTo("#cap-15-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 22.77);
+    tl.fromTo("#cap-16-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 25.18);
+    tl.fromTo("#cap-17-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 25.73);
+    tl.fromTo("#cap-18-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 26.78);
+    tl.fromTo("#cap-19-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 28.77);
+    tl.fromTo("#cap-20-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 31.03);
+    tl.fromTo("#cap-21-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 32.55);
+    tl.fromTo("#cap-22-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 34.01);
+    tl.fromTo("#cap-23-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 35.01);
+    tl.fromTo("#cap-24-in", {scale:0.6, opacity:0, y:30}, {scale:1, opacity:1, y:0, duration:0.16, ease:"back.out(2.4)"}, 36.11);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
