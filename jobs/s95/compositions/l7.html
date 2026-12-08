@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .layer { position: absolute; inset: 0; }
+    .vid { width: 1080px; height: 1920px; object-fit: cover; }
+    .shot img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .shot img.ff { height: 2100px; object-fit: fill; mix-blend-mode: screen; }
+    .card { position: absolute; left: 40px; top: 300px; width: 1000px; transform: rotate(-1.5deg); }
+    .card img { position: absolute; left: 0; top: 0; width: 1000px; }
+    .card #l7-card-p { box-shadow: 0 14px 40px rgba(0,0,0,.6); }
+    .badge { position: absolute; left: 110px; top: 190px; width: 720px; }
+    .board { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+    .board span { display: inline-block; font-family: "Montserrat"; font-weight: 900; line-height: 1.05; white-space: nowrap; direction: ltr; text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.5);
+      clip-path: polygon(0 6%, 3% 0, 7% 7%, 12% 1%, 18% 5%, 26% 0, 34% 6%, 43% 1%, 52% 5%, 61% 0, 70% 6%, 79% 1%, 88% 5%, 95% 0, 100% 7%, 99% 50%, 100% 94%, 96% 100%, 89% 94%, 81% 100%, 72% 95%, 63% 100%, 54% 94%, 45% 100%, 36% 95%, 27% 100%, 18% 94%, 10% 100%, 4% 95%, 0 100%, 1% 50%); }
+    .b-red { top: 190px; } .b-red span { background: #e3261c; color: #fff; font-size: 54px; padding: 18px 34px 22px; transform: rotate(-2deg); }
+    .b-yel { top: 1210px; justify-content: flex-start; padding-left: 130px; } .b-yel span { background: #ffd60a; color: #111; font-size: 84px; padding: 18px 38px 22px; transform: rotate(-2.5deg); }
+    .b-wht { top: 230px; justify-content: flex-end; padding-right: 60px; } .b-wht span { background: #f4f1ea; color: #111; font-size: 46px; padding: 14px 28px 18px; transform: rotate(2deg); text-align: right; }
+    .hon { position: absolute; left: 0; right: 0; margin: 0 auto; top: 170px; max-width: 860px; box-shadow: 0 10px 30px rgba(0,0,0,.55); }
+    .cr { position: absolute; }
+    .tag { position: absolute; left: 0; right: 0; margin: 0 auto; top: 110px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+    .beam { position: absolute; left: 440px; top: 0; width: 200px; height: 1920px; background: linear-gradient(90deg, rgba(255,214,10,0) 0%, rgba(255,214,10,.22) 30%, rgba(255,214,10,.22) 70%, rgba(255,214,10,0) 100%);
+      border-left: 4px dashed rgba(255,214,10,.8); border-right: 4px dashed rgba(255,214,10,.8); }
+    .beam-l { position: absolute; top: 520px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: "Courier New"; font-weight: 700; font-size: 34px; color: #111; background: #ffd60a; padding: 6px 14px; }
+    .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
+  </style>
+  <div id="root" data-composition-id="l7" data-width="1080" data-height="1920">
+    <div id="l7-0" class="clip layer shot" data-start="0" data-duration="2.14" data-track-index="1"><div id="l7-0-img" class="layer" style="transform-origin:540px 900px"><img src="assets/img/p04.jpg" alt="" /></div></div>
+    <div id="l7-1" class="clip layer shot" data-start="2.14" data-duration="2.72" data-track-index="2"><div id="l7-1-img" class="layer" style="transform-origin:540px 900px"><img src="assets/img/p32.jpg" alt="" /></div></div>
+    <div id="l7-vig" class="vig"></div>
+    <img class="clip tag" src="assets/img/tag_p04.png" alt="" data-start="0" data-duration="2.14" data-track-index="5" />
+    <img class="clip tag" src="assets/img/tag_p32.png" alt="" data-start="2.14" data-duration="2.72" data-track-index="5" />
+    <div id="l7-board0" class="clip board b-red" data-start="1.81" data-duration="3.05" data-track-index="6"><span id="l7-board0-t">ROOF COLLAPSE · 2002</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#l7-0-img", {scale:1.0}, {...{scale:1.1}, duration: 2.14, ease: "none"}, 0);
+    tl.fromTo("#l7-1-img", {scale:1.12}, {...{scale:1.0}, duration: 2.72, ease: "none"}, 2.14);
+    tl.fromTo("#l7-board0-t", {scale:1.15, opacity:0}, {scale:1, opacity:1, duration:0.12, ease:"power3.out"}, 1.81);
+    window.__timelines["l7"] = tl;
+  </script>
+</template>

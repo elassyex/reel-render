@@ -1,0 +1,8 @@
+L1 | The Soviet space shuttle flew once, with nobody on board.
+L2 | November 1988. Buran launched, circled Earth twice, and came back.
+L3 | Then it landed itself on a runway. No pilot. Just a computer.
+L4 | But here's the part nobody tells you. It never flew again.
+L5 | The Soviet Union collapsed. The money ran out.
+L6 | Buran sat in a hangar at Baikonur for over a decade.
+L7 | In May 2002, the roof fell on it. Eight workers died.
+L8 | One flight. A perfect landing. Crushed on the ground.
