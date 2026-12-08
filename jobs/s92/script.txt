@@ -1,0 +1,8 @@
+L1 | The first American to walk in space didn't want to come back in.
+L2 | June 1965. Ed White floated out of Gemini 4 on a gold-wrapped tether.
+L3 | He steered with a hand-held gas gun, and loved every second.
+L4 | But here's the part nobody tells you. A spare glove escaped.
+L5 | It drifted out the hatch and sailed off into orbit, alone.
+L6 | After twenty-three minutes, Mission Control ordered him back inside.
+L7 | He obeyed, and called it the saddest moment of his life.
+L8 | Twenty-three minutes outside. He'd have stayed forever.
