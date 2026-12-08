@@ -1,0 +1,1 @@
+2026-12-08 03:33 | CLOUD | user: never ElevenLabs again; no local renders at all. cloud.sh/render.sh now run History jobs (kfanim.py/mk_clips.py + render.py) on Actions, timeout 120 min. OVERRIDE 3 in BULK-DEC8.md.
