@@ -4,8 +4,15 @@
 set -e
 id="$1"; root="$(cd "$(dirname "$0")" && pwd)"; cd "$root/jobs/$id"
 mkdir -p out "$root/done"
+if [ -f render.py ]; then   # History: python/cv2 render over clips (keyframe clips rebuilt here if a script exists)
+  python3 -m pip install -q opencv-python-headless numpy 2>/dev/null || python3 -m pip install -q --break-system-packages opencv-python-headless numpy
+  for g in kfanim.py mk_clips.py; do [ -f "$g" ] && python3 "$g"; done
+  python3 render.py out/final.mp4
+else
 npx --yes hyperframes@0.9.86 render -o out/render.mp4 --quiet
-if [ -f out/mix.wav ]; then
+fi
+if [ -f render.py ]; then :
+elif [ -f out/mix.wav ]; then
   ffmpeg -v error -y -i out/render.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest out/final.mp4
 else
   cp out/render.mp4 out/final.mp4   # audio already in the render
