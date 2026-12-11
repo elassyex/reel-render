@@ -1,0 +1,8 @@
+L1 | The biggest storm in the solar system is shrinking. And nobody knows exactly why.
+L2 | Jupiter's Great Red Spot has been spinning for at least a hundred and fifty years. Maybe more than three hundred fifty.
+L3 | In the eighteen hundreds, it was wide enough to fit three Earths.
+L4 | But here's the part nobody tells you. Today, it's barely wider than one Earth.
+L5 | Its winds still blow at around four hundred miles an hour.
+L6 | And as it shrinks, it's getting taller, and rounder.
+L7 | Telescopes like Hubble and Webb check on it every year.
+L8 | It might fade away in our lifetime. The biggest storm we know, and it's shrinking.
