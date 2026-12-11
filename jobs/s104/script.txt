@@ -1,0 +1,8 @@
+L1 | NASA's new telescope just took a picture with one billion pixels. On its first try.
+L2 | It's called Roman. Its first images came out on December seventh.
+L3 | One shot of the Carina Nebula took nine hours. Older telescopes would need more than a month.
+L4 | But here's the part nobody tells you. It's named after the woman they called the mother of Hubble.
+L5 | Nancy Grace Roman fought for years to put telescopes in space, when most people said it couldn't work.
+L6 | Now her telescope sees a hundred times more sky in one shot than Hubble.
+L7 | Its biggest image so far holds more than three hundred million stars.
+L8 | And in January, it starts mapping the universe for real. One billion pixels at a time.
