@@ -1,0 +1,8 @@
+L1 | A NASA spaceship called Snoopy is still flying around the Sun. With nobody in it.
+L2 | In May nineteen sixty-nine, Apollo Ten flew the dress rehearsal for the Moon landing.
+L3 | The lunar module, Snoopy, dropped to nine miles above the Moon. Then it flew back up.
+L4 | But here's the part nobody tells you. Snoopy couldn't have landed and come home, even if they tried.
+L5 | It was too heavy to take off from the Moon. Landing would have stranded them.
+L6 | After the test, Snoopy was fired into orbit around the Sun. NASA stopped tracking it.
+L7 | In twenty nineteen, astronomers found an object that may be Snoopy, fifty years later.
+L8 | It's the only Apollo lunar module still in space. Still flying, with nobody in it.
