@@ -1,0 +1,8 @@
+L1 | The fastest thing humans ever built moves at four hundred thirty thousand miles an hour.
+L2 | It's NASA's Parker Solar Probe. And it's flying at the Sun.
+L3 | On Christmas Eve twenty twenty-four, it passed just three point eight million miles from the surface.
+L4 | But here's the part nobody tells you. The gas around it is millions of degrees, and the probe doesn't melt.
+L5 | The corona is so thin there's barely anything to heat it. A carbon shield takes the rest.
+L6 | Behind that shield, the instruments sit near room temperature.
+L7 | At that speed you could fly from New York to Tokyo in under a minute.
+L8 | And it's still out there, diving past the Sun again and again. Four hundred thirty thousand miles an hour.
