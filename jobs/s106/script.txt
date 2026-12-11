@@ -1,0 +1,8 @@
+L1 | Scientists still shoot lasers at a mirror Neil Armstrong's crew left on the Moon.
+L2 | Apollo Eleven set down a small panel of reflectors in July nineteen sixty-nine.
+L3 | Observatories on Earth fire a laser at it. The light comes back in about two and a half seconds.
+L4 | But here's the part nobody tells you. Almost none of that light ever makes it home.
+L5 | Out of a hundred thousand trillion photons sent, about one comes back. That's enough.
+L6 | Timing them showed something strange. The Moon is drifting away from us.
+L7 | About three point eight centimetres a year. Roughly as fast as your fingernails grow.
+L8 | Fifty-seven years later, that little mirror is still answering every time we shine a light.
