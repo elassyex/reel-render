@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "SF Arabic"; src: url("assets/fonts/SFArabic.ttf"); font-weight: 100 1000; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; background: #000; }
+      #series { position: absolute; right: 44px; top: 176px; z-index: 30; font-family: "SF Arabic"; font-weight: 800; font-size: 34px; color: #fff;
+        background: rgba(10,15,12,.78); border: 2px solid rgba(43,255,136,.6); padding: 4px 20px 10px; border-radius: 40px; direction: rtl; display: flex; align-items: center; gap: 12px; }
+      #series i { width: 14px; height: 14px; border-radius: 50%; background: #2BFF88; box-shadow: 0 0 12px #2BFF88; margin-top: 6px; }
+      #mark svg { width: 64px; height: 26px; margin-left: 10px; } #mark path { fill: none; stroke: #2BFF88; stroke-width: 9; stroke-linejoin: round; filter: drop-shadow(0 0 6px #2BFF88); }
+      #mark { position: absolute; left: 44px; top: 178px; z-index: 30; font-family: "Montserrat"; font-weight: 800; font-size: 38px; letter-spacing: 1px;
+        color: #fff; background: rgba(10,15,12,.78); padding: 2px 16px 4px; border-radius: 40px; display: flex; align-items: center; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33.55" data-width="1080" data-height="1920">
+      <div id="s1" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0" data-duration="2.37" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s2" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="2.37" data-duration="5.52" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s3" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="7.89" data-duration="4.21" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s4" data-composition-id="s4" data-composition-src="compositions/s4.html" data-start="12.1" data-duration="2.98" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s5" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="15.08" data-duration="4.14" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s6" data-composition-id="s6" data-composition-src="compositions/s6.html" data-start="19.22" data-duration="2.63" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s7" data-composition-id="s7" data-composition-src="compositions/s7.html" data-start="21.85" data-duration="3.84" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s8" data-composition-id="s8" data-composition-src="compositions/s8.html" data-start="25.69" data-duration="3.91" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s9" data-composition-id="s9" data-composition-src="compositions/s9.html" data-start="29.6" data-duration="3.95" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="33.55" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:20"></div>
+      <div id="series" class="clip" data-start="0" data-duration="33.55" data-track-index="4"><i></i>قصص كورة</div>
+      <div id="mark" class="clip" data-start="0" data-duration="33.55" data-track-index="3">ELASSY<svg viewBox="0 0 1080 200"><path d="M0 100 L330 100 L362 90 L392 100 L438 100 L462 18 L492 186 L518 100 L560 100 L598 84 L646 100 L1080 100" /></svg></div>
+      <audio id="vo" class="clip" src="assets/vo.wav" data-start="0.034" data-duration="33.17" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
