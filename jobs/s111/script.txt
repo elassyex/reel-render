@@ -1,0 +1,8 @@
+L1 | NASA is building a nuclear-powered spaceship. And it's headed to Mars.
+L2 | It's called Space Reactor One, Freedom. The plan is to launch in late twenty twenty-eight.
+L3 | A small fission reactor makes electricity, and that power drives electric thrusters.
+L4 | But here's the part nobody tells you. Its engine was built for a space station that got cancelled.
+L5 | The power and propulsion module was meant for Gateway, a station planned to orbit the Moon.
+L6 | Gateway was scrapped. So its engine got a new job.
+L7 | This week, NASA picked Johns Hopkins to build the radiators that keep the reactor cool.
+L8 | If it works, it'll be the first spaceship to fly to another planet on nuclear power.
