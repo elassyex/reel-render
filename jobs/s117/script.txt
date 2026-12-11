@@ -1,0 +1,8 @@
+L1 | Time runs faster on the Moon. And now NASA has to fix it.
+L2 | Clocks up there gain about fifty-six millionths of a second, every single day.
+L3 | That sounds like nothing. But for navigation, it's a disaster.
+L4 | But here's the part nobody tells you. Einstein predicted this over a hundred years ago.
+L5 | Weaker gravity makes time tick a little faster. And the Moon's gravity is a sixth of ours.
+L6 | Without a fix, a Moon GPS could put you off by about ten miles.
+L7 | So in twenty twenty-four, the White House ordered NASA to create Moon time. Deadline: the end of this year.
+L8 | With a Moon base planned by twenty thirty, the Moon is getting its own clock. Because time runs faster there.
