@@ -1,0 +1,8 @@
+L1 | Right now, Earth is getting closer to the Sun. And it's winter.
+L2 | December twenty-first is the winter solstice, the shortest day in the north.
+L3 | Then on January third, Earth reaches its closest point to the Sun all year.
+L4 | But here's the part nobody tells you. In July, we're about three million miles farther away.
+L5 | Distance isn't what makes the seasons. The tilt is.
+L6 | Earth leans twenty-three and a half degrees. In December, the north leans away from the Sun.
+L7 | So sunlight hits at a low angle, spread thin. Short days, cold nights.
+L8 | Meanwhile in Australia, it's summer. And the Sun is closer than it's been all year.
