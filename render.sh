@@ -17,9 +17,9 @@ elif [ -f out/mix.wav ]; then
 else
   cp out/render.mp4 out/final.mp4   # audio already in the render
 fi
-PL=out/pass
-ffmpeg -v error -y -i out/final.mp4 -c:v libx264 -preset slow -b:v 1250k -pass 1 -passlogfile "$PL" -an -f mp4 /dev/null
-ffmpeg -v error -y -i out/final.mp4 -c:v libx264 -preset slow -b:v 1250k -maxrate 2400k -bufsize 3000k -pass 2 -passlogfile "$PL" -c:a aac -b:a 128k -movflags +faststart "$root/done/$id-up.mp4"
+PL=out/pass; BR=$(cat bitrate 2>/dev/null || echo 1250k)   # a job may ask for more (real-footage reels: 4000k)
+ffmpeg -v error -y -i out/final.mp4 -c:v libx264 -preset slow -b:v $BR -pass 1 -passlogfile "$PL" -an -f mp4 /dev/null
+ffmpeg -v error -y -i out/final.mp4 -c:v libx264 -preset slow -b:v $BR -maxrate $(( ${BR%k} * 2 ))k -bufsize $(( ${BR%k} * 2 ))k -pass 2 -passlogfile "$PL" -c:a aac -b:a 128k -movflags +faststart "$root/done/$id-up.mp4"
 rm -f "$PL"* out/render.mp4 out/final.mp4
 # the one check: output exists, has video+audio, and is under GitHub's and the upload size limits
 n=$(ffprobe -v error -show_entries stream=codec_type -of csv=p=0 "$root/done/$id-up.mp4" | sort -u | wc -l)
