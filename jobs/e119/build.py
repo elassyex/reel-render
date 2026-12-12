@@ -86,7 +86,8 @@ def scene_html(i, sid, text):
         if os.path.exists(f"assets/clips/{n}{L}.mp4"):  # Dec 12: real footage shot (clips.py): muted video, framed by cfg cx/cy/z; the wrapper is untimed, the <video> carries the timing
             _, cx, cy, z, *rate = CFG["scenes"][sid]["shots"][k]  # optional 5th value: playback rate (0.75 = slow-mo when the moment is shorter than the shot)
             op = f"{cx * 100:.0f}% {cy * 100:.0f}%"
-            shots_html.append(f'      <div class="layer" style="transform:scale({z});transform-origin:{op}"><video id="{n}-{L}-img" class="clip shot-v" src="assets/clips/{n}{L}.mp4" muted playsinline{f' data-playback-rate="{rate[0]}"' if rate else ""} data-start="{fmt(T[k])}" data-duration="{fmt(T[k + 1] - T[k])}" data-track-index="{k + 1}" style="object-position:{op}"></video></div>')
+            pr = f' data-playback-rate="{rate[0]}"' if rate else ""
+            shots_html.append(f'      <div class="layer" style="transform:scale({z});transform-origin:{op}"><video id="{n}-{L}-img" class="clip shot-v" src="assets/clips/{n}{L}.mp4" muted playsinline{pr} data-start="{fmt(T[k])}" data-duration="{fmt(T[k + 1] - T[k])}" data-track-index="{k + 1}" style="object-position:{op}"></video></div>')
         else:
             shots_html.append(f'      <div id="{n}-{L}" class="clip layer shot" data-start="{fmt(T[k])}" data-duration="{fmt(T[k + 1] - T[k])}" data-track-index="{k + 1}"><img id="{n}-{L}-img" src="assets/img/{n}{L}.jpg" alt="" /></div>')
         if k:
