@@ -1,0 +1,92 @@
+{
+ "s1a": {
+  "id": "RXW3CWLSYeA",
+  "t": 12.0,
+  "dur": 3
+ },
+ "s1b": {
+  "id": "RXW3CWLSYeA",
+  "t": 14.0,
+  "dur": 3
+ },
+ "s2a": {
+  "id": "32WzVigKjU0",
+  "t": 8.0,
+  "dur": 3
+ },
+ "s2b": {
+  "id": "32WzVigKjU0",
+  "t": 216.0,
+  "dur": 3
+ },
+ "s3a": {
+  "id": "RXW3CWLSYeA",
+  "t": 7.0,
+  "dur": 3
+ },
+ "s3b": {
+  "id": "RXW3CWLSYeA",
+  "t": 20.0,
+  "dur": 3
+ },
+ "s4a": {
+  "id": "RXW3CWLSYeA",
+  "t": 30.0,
+  "dur": 3
+ },
+ "s4b": {
+  "id": "RXW3CWLSYeA",
+  "t": 15.0,
+  "dur": 3
+ },
+ "s5a": {
+  "id": "RXW3CWLSYeA",
+  "t": 33.0,
+  "dur": 3
+ },
+ "s5b": {
+  "id": "RXW3CWLSYeA",
+  "t": 36.0,
+  "dur": 3
+ },
+ "s6a": {
+  "id": "32WzVigKjU0",
+  "t": 424.0,
+  "dur": 3
+ },
+ "s6b": {
+  "id": "32WzVigKjU0",
+  "t": 484.0,
+  "dur": 3
+ },
+ "s7a": {
+  "id": "32WzVigKjU0",
+  "t": 168.0,
+  "dur": 3
+ },
+ "s7b": {
+  "id": "32WzVigKjU0",
+  "t": 376.0,
+  "dur": 3
+ },
+ "s8a": {
+  "id": "32WzVigKjU0",
+  "t": 480.0,
+  "dur": 3
+ },
+ "s8b": {
+  "id": "32WzVigKjU0",
+  "t": 20.0,
+  "dur": 3
+ },
+ "s9a": {
+  "id": "RXW3CWLSYeA",
+  "t": 24.0,
+  "dur": 3
+ },
+ "s9b": {
+  "id": "RXW3CWLSYeA",
+  "t": 12.0,
+  "dur": 3
+ }
+}
