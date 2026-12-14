@@ -1,0 +1,92 @@
+{
+ "s1a": {
+  "id": "2GsNyyMn8Tc",
+  "t": 7.0,
+  "dur": 3
+ },
+ "s1b": {
+  "id": "TbOI-gi5Ppg",
+  "t": 50.0,
+  "dur": 3
+ },
+ "s2a": {
+  "id": "TbOI-gi5Ppg",
+  "t": 35.0,
+  "dur": 3
+ },
+ "s2b": {
+  "id": "TbOI-gi5Ppg",
+  "t": 70.0,
+  "dur": 3
+ },
+ "s3a": {
+  "id": "TbOI-gi5Ppg",
+  "t": 100.0,
+  "dur": 3
+ },
+ "s3b": {
+  "id": "TbOI-gi5Ppg",
+  "t": 330.0,
+  "dur": 3
+ },
+ "s4a": {
+  "id": "2GsNyyMn8Tc",
+  "t": 11.0,
+  "dur": 3
+ },
+ "s4b": {
+  "id": "2GsNyyMn8Tc",
+  "t": 20.0,
+  "dur": 3
+ },
+ "s5a": {
+  "id": "TbOI-gi5Ppg",
+  "t": 290.0,
+  "dur": 3
+ },
+ "s5b": {
+  "id": "TbOI-gi5Ppg",
+  "t": 470.0,
+  "dur": 3
+ },
+ "s6a": {
+  "id": "2GsNyyMn8Tc",
+  "t": 24.0,
+  "dur": 3
+ },
+ "s6b": {
+  "id": "2GsNyyMn8Tc",
+  "t": 13.0,
+  "dur": 3
+ },
+ "s7a": {
+  "id": "TbOI-gi5Ppg",
+  "t": 370.0,
+  "dur": 3
+ },
+ "s7b": {
+  "id": "TbOI-gi5Ppg",
+  "t": 410.0,
+  "dur": 3
+ },
+ "s8a": {
+  "id": "TbOI-gi5Ppg",
+  "t": 135.0,
+  "dur": 3
+ },
+ "s8b": {
+  "id": "TbOI-gi5Ppg",
+  "t": 240.0,
+  "dur": 3
+ },
+ "s9a": {
+  "id": "TbOI-gi5Ppg",
+  "t": 520.0,
+  "dur": 3
+ },
+ "s9b": {
+  "id": "2GsNyyMn8Tc",
+  "t": 7.0,
+  "dur": 3
+ }
+}
