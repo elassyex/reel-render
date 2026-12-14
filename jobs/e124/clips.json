@@ -1,0 +1,92 @@
+{
+ "s1a": {
+  "id": "vJEr-rSmB4E",
+  "t": 94.5,
+  "dur": 3
+ },
+ "s1b": {
+  "id": "vJEr-rSmB4E",
+  "t": 89.5,
+  "dur": 3
+ },
+ "s2a": {
+  "id": "Fi-SdzOlef4",
+  "t": 40.0,
+  "dur": 3
+ },
+ "s2b": {
+  "id": "vJEr-rSmB4E",
+  "t": 25.0,
+  "dur": 3
+ },
+ "s3a": {
+  "id": "Fi-SdzOlef4",
+  "t": 25.5,
+  "dur": 3
+ },
+ "s3b": {
+  "id": "Fi-SdzOlef4",
+  "t": 28.5,
+  "dur": 3
+ },
+ "s4a": {
+  "id": "vJEr-rSmB4E",
+  "t": 93.5,
+  "dur": 3
+ },
+ "s4b": {
+  "id": "vJEr-rSmB4E",
+  "t": 99.5,
+  "dur": 3
+ },
+ "s5a": {
+  "id": "vJEr-rSmB4E",
+  "t": 97.0,
+  "dur": 3
+ },
+ "s5b": {
+  "id": "vJEr-rSmB4E",
+  "t": 114.0,
+  "dur": 3
+ },
+ "s6a": {
+  "id": "vJEr-rSmB4E",
+  "t": 197.5,
+  "dur": 3
+ },
+ "s6b": {
+  "id": "vJEr-rSmB4E",
+  "t": 220.0,
+  "dur": 3
+ },
+ "s7a": {
+  "id": "Fi-SdzOlef4",
+  "t": 34.5,
+  "dur": 3
+ },
+ "s7b": {
+  "id": "vJEr-rSmB4E",
+  "t": 182.0,
+  "dur": 3
+ },
+ "s8a": {
+  "id": "vJEr-rSmB4E",
+  "t": 231.5,
+  "dur": 3
+ },
+ "s8b": {
+  "id": "Fi-SdzOlef4",
+  "t": 47.0,
+  "dur": 3
+ },
+ "s9a": {
+  "id": "vJEr-rSmB4E",
+  "t": 92.0,
+  "dur": 3
+ },
+ "s9b": {
+  "id": "vJEr-rSmB4E",
+  "t": 94.5,
+  "dur": 3
+ }
+}
