@@ -1,0 +1,92 @@
+{
+ "s1a": {
+  "id": "dM-29hy-Qyw",
+  "t": 141.5,
+  "dur": 3
+ },
+ "s1b": {
+  "id": "dM-29hy-Qyw",
+  "t": 149.5,
+  "dur": 3
+ },
+ "s2a": {
+  "id": "tDpx9GGH79I",
+  "t": 44.0,
+  "dur": 3
+ },
+ "s2b": {
+  "id": "dM-29hy-Qyw",
+  "t": 32.0,
+  "dur": 3
+ },
+ "s3a": {
+  "id": "tDpx9GGH79I",
+  "t": 217.0,
+  "dur": 3
+ },
+ "s3b": {
+  "id": "dM-29hy-Qyw",
+  "t": 139.0,
+  "dur": 3
+ },
+ "s4a": {
+  "id": "dM-29hy-Qyw",
+  "t": 143.3,
+  "dur": 3
+ },
+ "s4b": {
+  "id": "tDpx9GGH79I",
+  "t": 224.0,
+  "dur": 3
+ },
+ "s5a": {
+  "id": "dM-29hy-Qyw",
+  "t": 147.0,
+  "dur": 3
+ },
+ "s5b": {
+  "id": "dM-29hy-Qyw",
+  "t": 150.5,
+  "dur": 3
+ },
+ "s6a": {
+  "id": "dM-29hy-Qyw",
+  "t": 153.5,
+  "dur": 3
+ },
+ "s6b": {
+  "id": "dM-29hy-Qyw",
+  "t": 157.0,
+  "dur": 3
+ },
+ "s7a": {
+  "id": "dM-29hy-Qyw",
+  "t": 163.5,
+  "dur": 3
+ },
+ "s7b": {
+  "id": "tDpx9GGH79I",
+  "t": 251.5,
+  "dur": 3
+ },
+ "s8a": {
+  "id": "tDpx9GGH79I",
+  "t": 351.0,
+  "dur": 3
+ },
+ "s8b": {
+  "id": "tDpx9GGH79I",
+  "t": 367.0,
+  "dur": 3
+ },
+ "s9a": {
+  "id": "dM-29hy-Qyw",
+  "t": 38.0,
+  "dur": 3
+ },
+ "s9b": {
+  "id": "dM-29hy-Qyw",
+  "t": 141.5,
+  "dur": 3
+ }
+}
