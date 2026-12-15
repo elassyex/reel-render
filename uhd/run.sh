@@ -11,6 +11,10 @@ fi
 python3 -m pip install -q --break-system-packages numpy pillow 2>/dev/null || python3 -m pip install -q numpy pillow
 time python3 "$here/prep.py"
 df -h . | tail -1
+if [ -f frames-only ]; then  # look test: one png per shot, no render
+  for f in assets/clips/*.mp4; do ffmpeg -v error -y -i "$f" -frames:v 1 "out/$(basename "$f" .mp4).png"; done
+  tar cf out/frames.tar -C out $(cd out && ls *.png); gh release upload "uhd-$id" out/frames.tar --clobber; echo "OK $id"; exit 0
+fi
 FPS=$(cat fps)
 time $HF -o out/r.mp4 --quiet --resolution portrait-4k --fps "$FPS" --crf 12 --workers 3 --protocol-timeout 900000 --browser-timeout 300
 rm -rf assets/clips

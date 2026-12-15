@@ -40,7 +40,7 @@ def run(n, c, d):
     if how == "uhd":
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(c.get("in", 0)), "-i", src, "-t", str(d), "-vf", f"{crop},format=yuv444p10le,cas=0.45,scale=2160:3840:flags=lanczos,unsharp=5:5:0.35:3:3:0,{GRADE},format=yuv420p,noise=alls=2:allf=t", "-an", *ENC, dst], check=True)
     else:
-        if ch > 1080: pre, iw, ih = f"{crop},scale=540:960:flags=area", 540, 960      # uploader-upscaled 4K: back to its true size first
+        if ch > 1080: ih = c.get("ai_h", 960); iw = ih * 9 // 16 // 4 * 4; pre = f"{crop},scale={iw}:{ih}:flags=area"      # uploader-upscaled 4K: back to its true size first (ai_h: 960, less for very soft files)
         else: pre, iw, ih = crop, cw, ch
         net, ov, np = upscaler(ih, iw)
         rd = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(c.get("in", 0)), "-i", src, "-t", str(d), "-vf", f"{pre},hqdn3d=1:1:3:3", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
