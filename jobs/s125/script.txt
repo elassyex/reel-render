@@ -1,0 +1,8 @@
+L1 | On Christmas Day, nineteen ninety-nine, seven astronauts gave us back the Hubble telescope.
+L2 | Six weeks earlier, it had gone blind. Its gyroscopes kept dying, so it couldn't point at anything.
+L3 | NASA rushed a space shuttle up to fix it, six days before Christmas.
+L4 | And get this. They had to be home before New Year's, because of the Y two K bug.
+L5 | So, three spacewalks. Over eight hours each. The last one was on Christmas Eve.
+L6 | Six new gyros, one new computer. And on Christmas Day, they let it go.
+L7 | Then they put on Santa hats and had dinner. The French astronaut brought the good food.
+L8 | Twenty-seven years later, Hubble's still up there taking pictures. Not bad for a Christmas present.
