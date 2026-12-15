@@ -5,7 +5,7 @@ import json, os, subprocess, sys, time
 C = json.load(open("clips.json")); U = json.load(open("shots.json")); os.makedirs("tmp", exist_ok=True)
 MIXAI = .6
 # grade: local contrast, slightly deeper blacks / cleaner whites, a touch of vibrance
-GRADE = "unsharp=23:23:0.22:3:3:0,curves=all='0/0 0.07/0.055 0.5/0.515 0.9/0.925 1/1',vibrance=intensity=0.10"
+GRADE = "format=gbrp10le,unsharp=13:13:0.3:3:3:0,curves=all='0/0 0.06/0.048 0.25/0.262 0.5/0.54 0.9/0.93 1/1',vibrance=intensity=0.03"  # 10-bit, so skies and blurred stands do not band
 ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "11", "-pix_fmt", "yuv420p", "-g", "25", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
 _net = None
 
@@ -38,13 +38,13 @@ def run(n, c, d):
     src, dst = f"assets/clips/{n}.mp4", f"tmp/{n}.mp4"; crop = f"crop={cw}:{ch}:{x}:{y}"; t0 = time.time()
     how = "ai" if ch < 1200 or c.get("src") == "up4k" else "uhd"
     if how == "uhd":
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(c.get("in", 0)), "-i", src, "-t", str(d), "-vf", f"{crop},cas=0.45,scale=2160:3840:flags=lanczos,unsharp=5:5:0.35:3:3:0,{GRADE},noise=alls=2:allf=t", "-an", *ENC, dst], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(c.get("in", 0)), "-i", src, "-t", str(d), "-vf", f"{crop},format=yuv444p10le,cas=0.45,scale=2160:3840:flags=lanczos,unsharp=5:5:0.35:3:3:0,{GRADE},format=yuv420p,noise=alls=2:allf=t", "-an", *ENC, dst], check=True)
     else:
         if ch > 1080: pre, iw, ih = f"{crop},scale=540:960:flags=area", 540, 960      # uploader-upscaled 4K: back to its true size first
         else: pre, iw, ih = crop, cw, ch
         net, ov, np = upscaler(ih, iw)
         rd = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(c.get("in", 0)), "-i", src, "-t", str(d), "-vf", f"{pre},hqdn3d=1:1:3:3", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
-        wr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{iw*4}x{ih*4}", "-r", str(c["fps"]), "-i", "-", "-vf", f"scale=2160:3840:flags=lanczos:out_color_matrix=bt709,{GRADE},noise=alls=4:allf=t", *ENC, dst], stdin=subprocess.PIPE)
+        wr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{iw*4}x{ih*4}", "-r", str(c["fps"]), "-i", "-", "-vf", f"scale=2160:3840:flags=lanczos:out_color_matrix=bt709,{GRADE},format=yuv420p,noise=alls=4:allf=t", *ENC, dst], stdin=subprocess.PIPE)
         from PIL import Image
         q = ov.AsyncInferQueue(net); done = {}; nxt = [0]
         def cb(req, i):
