@@ -44,6 +44,7 @@ def run(n, c, d):
         if ch > 1080: ih = c.get("ai_h", 960); iw = ih * 9 // 16 // 4 * 4; pre = f"{crop},scale={iw}:{ih}:flags=area"      # uploader-upscaled 4K: back to its true size first (ai_h: 960, less for very soft files)
         else: pre, iw, ih = crop, cw, ch
         net, ov, np = upscaler(ih, iw)
+        if c["fps"] > 30: c = {**c, "fps": c["fps"] / 2}; pre += f",fps={c['fps']}"      # half the frames: slow runners need ~6 s per frame
         rd = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(c.get("in", 0)), "-i", src, "-t", str(d), "-vf", f"{pre},hqdn3d=1:1:3:3", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
         wr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{iw*4}x{ih*4}", "-r", str(c["fps"]), "-i", "-", "-vf", f"scale=2160:3840:flags=lanczos:out_color_matrix=bt709,{GRADE},format=yuv420p,noise=alls=4:allf=t", *ENC, dst], stdin=subprocess.PIPE)
         from PIL import Image
