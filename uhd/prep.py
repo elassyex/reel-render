@@ -36,6 +36,7 @@ def run(n, c, d):
     z = c.get("z", 1); ch = int(c["h"] / z) // 2 * 2; cw = int(ch * 9 / 16) // 2 * 2
     x = int(min(max(c.get("cx", .5) * c["w"] - cw / 2, 0), c["w"] - cw)); y = int(min(max(c.get("cy", .5) * c["h"] - ch / 2, 0), c["h"] - ch))
     src, dst = f"assets/clips/{n}.mp4", f"tmp/{n}.mp4"; crop = f"crop={cw}:{ch}:{x}:{y}"; t0 = time.time()
+    if c.get("slow"): crop += f",setpts={c['slow']}*PTS,fps={c['fps']}"      # slow > 1: end before a fade in the source
     how = "ai" if ch < 1200 or c.get("src") == "up4k" else "uhd"
     if how == "uhd":
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(c.get("in", 0)), "-i", src, "-t", str(d), "-vf", f"{crop},format=yuv444p10le,cas=0.45,scale=2160:3840:flags=lanczos,unsharp=5:5:0.35:3:3:0,{GRADE},format=yuv420p,noise=alls=2:allf=t", "-an", *ENC, dst], check=True)
