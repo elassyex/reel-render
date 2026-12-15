@@ -38,12 +38,12 @@ def run(n, c, d):
     src, dst = f"assets/clips/{n}.mp4", f"tmp/{n}.mp4"; crop = f"crop={cw}:{ch}:{x}:{y}"; t0 = time.time()
     how = "ai" if ch < 1200 or c.get("src") == "up4k" else "uhd"
     if how == "uhd":
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-t", str(d), "-vf", f"{crop},cas=0.45,scale=2160:3840:flags=lanczos,unsharp=5:5:0.35:3:3:0,{GRADE},noise=alls=2:allf=t", "-an", *ENC, dst], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(c.get("in", 0)), "-i", src, "-t", str(d), "-vf", f"{crop},cas=0.45,scale=2160:3840:flags=lanczos,unsharp=5:5:0.35:3:3:0,{GRADE},noise=alls=2:allf=t", "-an", *ENC, dst], check=True)
     else:
         if ch > 1080: pre, iw, ih = f"{crop},scale=540:960:flags=area", 540, 960      # uploader-upscaled 4K: back to its true size first
         else: pre, iw, ih = crop, cw, ch
         net, ov, np = upscaler(ih, iw)
-        rd = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-t", str(d), "-vf", f"{pre},hqdn3d=1:1:3:3", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+        rd = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(c.get("in", 0)), "-i", src, "-t", str(d), "-vf", f"{pre},hqdn3d=1:1:3:3", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
         wr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{iw*4}x{ih*4}", "-r", str(c["fps"]), "-i", "-", "-vf", f"scale=2160:3840:flags=lanczos:out_color_matrix=bt709,{GRADE},noise=alls=4:allf=t", *ENC, dst], stdin=subprocess.PIPE)
         from PIL import Image
         q = ov.AsyncInferQueue(net); done = {}; nxt = [0]
