@@ -1,0 +1,33 @@
+# Separate 4K path (real-footage football reels). Never touches jobs/, done/ or render.yml.
+# Input project = src.tar on the draft release uhd-<id>; results go back to the same draft release.
+name: uhd
+run-name: uhd ${{ inputs.id }}
+on:
+  workflow_dispatch:
+    inputs:
+      id: { required: true }
+concurrency:
+  group: uhd-${{ inputs.id }}
+permissions:
+  contents: write
+jobs:
+  uhd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ID: ${{ inputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: uhd
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
+      - run: |
+          case "$ID" in *[!a-z0-9]*|"") exit 1;; esac
+          set -o pipefail
+          bash uhd/run.sh "$ID" 2>&1 | tee log.txt
+      - if: always()
+        run: gh release upload "uhd-$ID" log.txt --clobber

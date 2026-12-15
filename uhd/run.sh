@@ -1,0 +1,29 @@
+#!/bin/bash
+# draft release uhd-<id>/src.tar -> yt.mp4 (2160x3840 master) + small.mp4 (1080x1920 HEVC < 10 MB for TikTok/Facebook) [+ old.mp4 = the former recipe, if src has old/]
+set -euo pipefail
+id="$1"; here="$(cd "$(dirname "$0")" && pwd)"; mkdir -p work; cd work
+gh release download "uhd-$id" -p src.tar --clobber; tar xf src.tar; cd "$id"; mkdir -p out
+HF="npx --yes hyperframes@0.9.86 render"
+if [ -d old ]; then
+  (cd old && $HF -o ../out/r0.mp4 --quiet && ffmpeg -v error -y -i ../out/r0.mp4 -i ../out/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -b:v "$(cat bitrate)" -maxrate 4200k -bufsize 4200k -c:a aac -shortest ../out/old.mp4)
+  gh release upload "uhd-$id" out/old.mp4 --clobber
+fi
+python3 -m pip install -q --break-system-packages numpy pillow 2>/dev/null || python3 -m pip install -q numpy pillow
+time python3 "$here/prep.py"
+df -h . | tail -1
+FPS=$(cat fps)
+time $HF -o out/r.mp4 --quiet --resolution portrait-4k --fps "$FPS" --crf 12 --workers 3 --protocol-timeout 900000 --browser-timeout 300
+rm -rf assets/clips
+ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames,color_space -of csv out/r.mp4
+TAGS="-color_primaries bt709 -color_trc bt709 -colorspace bt709"
+time ffmpeg -v error -y -i out/r.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v libx264 -preset medium -profile:v high -pix_fmt yuv420p -crf 17 -maxrate 60M -bufsize 120M $TAGS -c:a aac -b:a 256k -ar 48000 -shortest -movflags +faststart out/yt.mp4
+gh release upload "uhd-$id" out/yt.mp4 --clobber
+D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/yt.mp4)
+BR=$(python3 -c "print(int(9.4e6*8/$D/1000-128))")
+VF="scale=1080:1920:flags=lanczos,fps=$FPS/2"
+ffmpeg -v error -y -i out/r.mp4 -vf "$VF" -c:v libx265 -preset slow -b:v ${BR}k -x265-params "pass=1:log-level=error:stats=out/p" -an -f null /dev/null
+ffmpeg -v error -y -i out/r.mp4 -i out/mix.wav -map 0:v -map 1:a -vf "$VF" -c:v libx265 -preset slow -b:v ${BR}k -x265-params "pass=2:log-level=error:stats=out/p:vbv-maxrate=$((BR*3)):vbv-bufsize=$((BR*4))" -tag:v hvc1 -pix_fmt yuv420p $TAGS -c:a aac -b:a 128k -ar 48000 -shortest -movflags +faststart out/small.mp4
+[ "$(stat -c %s out/small.mp4)" -lt 10200000 ] || { echo "FAIL small too big"; exit 1; }
+for f in yt small; do ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,bit_rate:format=duration,size -of csv out/$f.mp4; done
+gh release upload "uhd-$id" out/small.mp4 --clobber
+echo "OK $id"
