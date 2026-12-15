@@ -1,11 +1,12 @@
 # Separate 4K path (real-footage football reels). Never touches jobs/, done/ or render.yml.
 # Input project = src.tar on the draft release uhd-<id>; results go back to the same draft release.
 name: uhd
-run-name: uhd ${{ inputs.id }}
+run-name: uhd ${{ inputs.id }} ${{ inputs.slim && 'slim' || '' }}
 on:
   workflow_dispatch:
     inputs:
       id: { required: true }
+      slim: { default: '' }   # any text: only make slim.mp4 from the finished yt.mp4
 concurrency:
   group: uhd-${{ inputs.id }}
 permissions:
@@ -17,6 +18,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       ID: ${{ inputs.id }}
+      SLIM: ${{ inputs.slim }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,6 +30,7 @@ jobs:
       - run: |
           case "$ID" in *[!a-z0-9]*|"") exit 1;; esac
           set -o pipefail
+          if [ -n "$SLIM" ]; then bash uhd/slim.sh "$ID"; exit; fi
           bash uhd/run.sh "$ID" 2>&1 | tee log.txt
-      - if: always()
+      - if: always() && inputs.slim == ''
         run: gh release upload "uhd-$ID" log.txt --clobber

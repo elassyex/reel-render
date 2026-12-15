@@ -3,6 +3,8 @@
 set -euo pipefail
 id="$1"; here="$(cd "$(dirname "$0")" && pwd)"; mkdir -p work; cd work
 gh release download "uhd-$id" -p src.tar --clobber; tar xf src.tar; cd "$id"; mkdir -p out
+gh release download "uhd-$id" -p clips.json -O clips.json --clobber 2>/dev/null || true   # uhd.sh patch: new crops or cut points without sending the clips again
+[ -s clips.json ] || tar xf ../src.tar -C .. "$id/clips.json"
 HF="npx --yes hyperframes@0.9.86 render"
 if [ -d old ]; then
   (cd old && $HF -o ../out/r0.mp4 --quiet && ffmpeg -v error -y -i ../out/r0.mp4 -i ../out/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -b:v "$(cat bitrate)" -maxrate 4200k -bufsize 4200k -c:a aac -shortest ../out/old.mp4)
@@ -30,4 +32,5 @@ ffmpeg -v error -y -i out/r.mp4 -i out/mix.wav -map 0:v -map 1:a -vf "$VF" -c:v 
 [ "$(stat -c %s out/small.mp4)" -lt 10200000 ] || { echo "FAIL small too big"; exit 1; }
 for f in yt small; do ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,bit_rate:format=duration,size -of csv out/$f.mp4; done
 gh release upload "uhd-$id" out/small.mp4 --clobber
+bash "$here/slim.sh" "$id"
 echo "OK $id"
