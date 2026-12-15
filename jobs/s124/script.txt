@@ -1,0 +1,8 @@
+L1 | It snows on Mars. And the snowflakes are tiny cubes.
+L2 | Winter at the Martian poles can hit minus one hundred ninety Fahrenheit.
+L3 | That's so cold, the air itself freezes. It's mostly carbon dioxide, so what falls is dry ice.
+L4 | So why cubes? Well, water freezes into six sides. Dry ice locks together in fours.
+L5 | And they're small. Each one's thinner than a human hair.
+L6 | Nobody's ever taken a picture of it falling. It only snows at the poles, under clouds, at night.
+L7 | A NASA orbiter had to spot it through the clouds, by reading the heat.
+L8 | Enough lands that you could snowshoe across it. So yeah, you can have a white Christmas on Mars. Made of cubes.
