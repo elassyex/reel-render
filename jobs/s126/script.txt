@@ -1,0 +1,8 @@
+L1 | The farthest thing we've ever visited is a giant snowman.
+L2 | Meet Arrokoth. It's twenty-two miles long, and it's older than Earth's oceans.
+L3 | NASA's New Horizons probe flew past it on New Year's Day, twenty nineteen. Four billion miles out.
+L4 | But how do you end up with a snowman in space? Honestly, very gently.
+L5 | It used to be two separate lumps of ice and rock. They drifted together slower than you'd ride a bike.
+L6 | And they just... stuck. For over four billion years.
+L7 | When the team looked closer, the snowman turned out to be a bit squashed. Happens to all of them.
+L8 | New Horizons is still going, almost six billion miles away. And that snowman's still the farthest thing we've visited.
