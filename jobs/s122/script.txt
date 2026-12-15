@@ -1,0 +1,8 @@
+L1 | NASA aimed a giant radar at an asteroid. And the asteroid wasn't there.
+L2 | August, twenty twenty-five. A rock about twelve hundred feet wide is flying past Earth.
+L3 | We'd been tracking it since nineteen ninety-eight. So how do you lose something that big?
+L4 | Turns out, it was lying to us. It was never an asteroid.
+L5 | It's a comet in disguise. Tiny puffs of gas were leaking out and nudging it off course.
+L6 | In almost thirty years, nobody had seen a tail. So they pointed bigger telescopes at it... and there it was.
+L7 | Relax, it's not going to hit us. Its orbit's still safe.
+L8 | But there are probably more fakes up there. So who knows what happens next time NASA aims a radar at one.
