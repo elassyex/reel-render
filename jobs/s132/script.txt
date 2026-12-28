@@ -1,0 +1,8 @@
+L1 | The first meteor shower of twenty twenty-seven is named after a constellation that no longer exists.
+L2 | It's called the Quadrantids. It peaks overnight, from January third into the fourth.
+L3 | In a really dark sky, that's up to a hundred meteors an hour.
+L4 | The catch is, the good part only lasts about six hours.
+L5 | Blink, and you've missed this one.
+L6 | A French astronomer drew that constellation in seventeen ninety-five. In nineteen twenty-two, it got left off the official list.
+L7 | And the shooting stars come from an asteroid that's probably a dead comet.
+L8 | There's barely any Moon this time. So wrap up, and look north before dawn.
