@@ -1,0 +1,8 @@
+L1 | Two astronauts just saved a space station repair with a pair of pliers.
+L2 | On December twenty-first, a cooling pump died, and half the station's cooling went with it.
+L3 | They had a spare. So on Christmas Eve, two astronauts went out to swap it.
+L4 | And one clamp wouldn't open. After six hours, they had to leave it.
+L5 | So engineers on the ground spent Christmas working out a plan B.
+L6 | On the twenty-seventh, Anil Menon went back with vise grips and took the handle off.
+L7 | He used an Allen key instead. It opened, and frozen ammonia came out like snow.
+L8 | Now the new pump's in place. Seven hundred eighty pounds, and it came down to the pliers.
