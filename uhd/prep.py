@@ -66,7 +66,7 @@ def run(n, c, d):
 
 
 if any(int(c["h"] / c.get("z", 1)) < 1200 or c.get("src") == "up4k" for c in C.values() if not c.get("like")):
-    subprocess.run(f"{sys.executable} -m pip install -q --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu && {sys.executable} -m pip install -q --break-system-packages openvino", shell=True, check=True)
+    subprocess.run(f"{sys.executable} -m pip install -q --break-system-packages torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu && {sys.executable} -m pip install -q --break-system-packages openvino==2026.5.1", shell=True, check=True)
 like = {k: c["like"] for k, c in C.items() if c.get("like")}
 for k, c in C.items():
     if k in like: continue
