@@ -1,0 +1,8 @@
+L1 | Voyager 1 went quiet for twenty-four days. The clue to fixing it was in notes from nineteen eighty-one.
+L2 | In November, the data stopped. All that came back was a plain radio tone.
+L3 | So it was alive. It just wasn't saying anything.
+L4 | And you can't exactly restart it. It's sixteen billion miles away.
+L5 | One command takes a whole day to get there. Then it's another day to hear back.
+L6 | So the team dug out the old paperwork. Something similar had happened back then.
+L7 | They reset one computer, and on December eighth, Voyager started talking.
+L8 | Now the science is back too. It's forty-nine years old, and it still picks up.
