@@ -1,0 +1,8 @@
+L1 | The first spacecraft to reach the Moon was supposed to hit it. It missed.
+L2 | January second, nineteen fifty-nine. The Soviets launch Luna 1, straight at the Moon.
+L3 | On board are little metal Soviet badges, meant to smash into the surface.
+L4 | But the signal to shut off the engine goes out late.
+L5 | So it's going slightly too fast. It sails past the Moon, almost four thousand miles wide.
+L6 | A day later the battery dies. Nobody's heard from it since.
+L7 | But it had just become the first thing people ever put in orbit around the Sun. They called it an artificial planet.
+L8 | It's still out there. One lap every four hundred fifty days, badges and all.
