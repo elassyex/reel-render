@@ -1,0 +1,8 @@
+L1 | A whole rocket went to space, and came back to the same tower that launched it.
+L2 | December twenty-first. Starship lifts off from Texas on its sixteenth flight.
+L3 | Six and a half minutes later, the booster's back. The tower catches it with two giant arms.
+L4 | And that's only the bottom half.
+L5 | The top half dropped off twenty-four satellites and kept circling the Earth.
+L6 | Almost a day later, it came home. And the same tower caught that one too.
+L7 | No orbital rocket had ever done that. Some part always got thrown away.
+L8 | Elon Musk says both halves will fly again. For now, there's a whole rocket back in Texas.
