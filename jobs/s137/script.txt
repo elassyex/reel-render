@@ -1,0 +1,8 @@
+L1 | NASA's about to launch Boeing's Starliner again. This time, nobody's allowed on board.
+L2 | Last time was June twenty twenty-four. Two astronauts went up for about a week.
+L3 | On the way in, five thrusters quit. So NASA wouldn't let them ride it home.
+L4 | They finally came back nine months later. On a SpaceX capsule.
+L5 | In February, NASA called it a Type A mishap. Same category as Challenger and Columbia.
+L6 | Nobody was hurt, luckily.
+L7 | So the next one carries cargo. The target's January nineteenth.
+L8 | If it works, people could be back on it in twenty twenty-eight. Until then, the seats stay empty.
