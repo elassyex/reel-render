@@ -127,7 +127,9 @@ class Dog(Ch):
                     a=2*pi*i/n; r=.13+.17*q**.8; fold=1+.05*q*math.sin(9*a)+.02*q*math.sin(17*a+1); v.append(V((r*fold*math.cos(a)*1.05,r*fold*math.sin(a)*(1.25 if math.sin(a)<0 else .95),.10-.215*q**1.3+(.03 if False else 0)))); uv.append((i/n,q))
             for j in range(rg):
                 for i in range(n): f.append((j*n+i,(j+1)*n+i,(j+1)*n+(i+1)%n,j*n+(i+1)%n))
-            sk=obj(name+'skirt',v,f,bot,uv); s.rig.skin(sk,lambda c:{'pelv':1}); so=sk.modifiers.new('so','SOLIDIFY'); so.thickness=.006; fur(sk,2600,.006,furmat(name+'bf',bottom,bottom),kids=5,rad=.00016,clump=0,rough=.005)
+            sk=obj(name+'skirt',v,f,bot,uv); s.skirt=sk; sk.shape_key_add(name='Basis'); k_=sk.shape_key_add(name='slim')
+            for i_,p_ in enumerate(v): k_.data[i_].co=V((p_.x*.62,p_.y*.78,p_.z))
+            s.rig.skin(sk,lambda c:{'pelv':1}); so=sk.modifiers.new('so','SOLIDIFY'); so.thickness=.006; fur(sk,2600,.006,furmat(name+'bf',bottom,bottom),kids=5,rad=.00016,clump=0,rough=.005)
         else:
             s.leg={}
             for sd,sg in (('R',-1),('L',1)): l=Limb(s,'leg'+sd,.27,.27,interp([(0,.085),(.5,.066),(1,.062)]),bot,ends=(1,0)); fur(l.o,1200,.006,furmat(name+'bf',bottom,bottom),kids=5,rad=.00016,clump=0,rough=.005); s.leg[sd]=l; sh=ell(name+'shoe'+sd,(0,.05,0),(.05,.10,.045),mat('shoe','3b2417',.45,.1)); s.rig.skin(sh,lambda c,n='foot'+sd:{n:1})
@@ -152,6 +154,7 @@ class Dog(Ch):
         H=s.H; r=H.to_3x3(); p=H@V((sg*.098,.018,.142)); a1=.75+a*.9; d1=r@V((sg*math.sin(a1),.05,-math.cos(a1)+.35)); m=p+d1.normalized()*.10; dn=V((0,0,-1)); d2=(r@V((sg*.12,-.02,-1))).lerp(dn,.5)+r@V((sg*max(0,a)*.6,0,0)); l.set(p,m,m+d2.normalized()*.12,r@V((sg,-.25,.2)))
     def pose(s,q):
         s.tor.data.shape_keys.key_blocks['belly'].value=q.get('belly',0)
+        if not s.stand: s.skirt.data.shape_keys.key_blocks['slim'].value=q.get('slim',0)
         s.hz=.60 if s.stand else .12+q.get('rise',0); super().pose(q)
     def legs(s,q):
         if not s.stand: return

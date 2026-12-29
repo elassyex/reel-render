@@ -47,5 +47,11 @@ if __name__=='__main__':
     p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {w}x{h} -r {FPS} -i - -i h82/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 256k -shortest -movflags +faststart master.mp4'.split(),stdin=subprocess.PIPE)
     for i,f in enumerate(src): p.stdin.write(dress(Image.open(f).convert('RGB'),i).tobytes())
     p.stdin.close(); assert p.wait()==0
+    c=Image.open(at[min(at,key=lambda i:abs(i-1104))]).convert('RGB').resize((1080,1920),Image.LANCZOS); a=dict(anchor='mm',direction='rtl',language='ar')     # cover: the tear
+    for y,sz,tx,col in ((250,104,'الشمبانزي اللي عملت',(255,250,240)),(385,150,'إشارة «عياط»',(255,205,64))):
+        f=ImageFont.truetype(H+'/font.ttf',sz,layout_engine=ImageFont.Layout.RAQM); f.set_variation_by_axes([800]); sh=Image.new('RGBA',c.size); ImageDraw.Draw(sh).text((540,y+6),tx,font=f,fill=(18,8,2,220),stroke_width=14,stroke_fill=(18,8,2,220),**a); c.paste(sh.filter(ImageFilter.GaussianBlur(9)),(0,0),sh.filter(ImageFilter.GaussianBlur(9))); ImageDraw.Draw(c).text((540,y),tx,font=f,fill=col,stroke_width=5,stroke_fill=(40,20,8),**a)
+    f=ImageFont.truetype(H+'/font.ttf',44,layout_engine=ImageFont.Layout.RAQM); f.set_variation_by_axes([700]); d=ImageDraw.Draw(c); d.rounded_rectangle((300,1560,780,1636),38,fill=(255,205,64)); d.text((540,1600),'التاريخ والكلاب • الحلقة ٧٩',font=f,fill=(30,16,6),**a)
+    c.save('cover.jpg',quality=93)
+    if w>=1080: subprocess.check_call('ffmpeg -v error -y -i master.mp4 -vf scale=1440:2560:flags=lanczos -c:v libx264 -preset medium -crf 17 -maxrate 14M -bufsize 28M -pix_fmt yuv420p -c:a copy -movflags +faststart yt.mp4'.split())
     subprocess.check_call('ffmpeg -v error -y -i master.mp4 -vf scale=1080:-2 -c:v libx264 -preset slow -b:v 1050k -maxrate 2200k -bufsize 4M -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart web.mp4'.split())
     print(subprocess.run('ffmpeg -hide_banner -i master.mp4 -vf blackdetect=d=.05:pix_th=.08,freezedetect=n=-62dB:d=.4 -af ebur128=peak=true -f null -',shell=True,capture_output=True,text=True).stderr[-2600:]); print(os.path.getsize('master.mp4'),os.path.getsize('web.mp4'))

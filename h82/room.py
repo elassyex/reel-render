@@ -73,7 +73,9 @@ def light(name,kind,loc,aim,power,col,size=1.,size_y=None,ang=None):
     setl(name,loc,aim,power,col); 
     if ang: d.angle=ang
     return o
+SKIP=False
 def setl(name,loc=None,aim=None,power=None,col=None):
+    if SKIP: return
     o=L[name]
     if loc is not None: o.location=loc
     if aim is not None: o.rotation_euler=(V(aim)-V(o.location)).to_track_quat('-Z','Y').to_euler()
@@ -90,6 +92,7 @@ RIGS={
  'grey':dict(sun=(.8,'dfe6f0',(-4,-.6,3)),key=(44,'dfe6ef'),fill=(18,'c3cfe0'),rim=(20,'e8eef8'),w=(.34,'b8c6da'),hall=16,exp=0),
  'lamp':dict(sun=(0,'ffffff',(-4,0,3)),key=(40,'ffc27a'),fill=(9,'7f93c8'),rim=(22,'ffb878'),w=(.10,'5b6fa8'),hall=8,exp=0)}
 def rig(a,b=None,u=0):
+    if SKIP: return
     A=RIGS[a];B=RIGS[b or a]; l=lambda x,y:x+(y-x)*u; c=lambda p,q:tuple(l(x,y) for x,y in zip(srgb(p),srgb(q)))[:3]
     S=V(A['sun'][2]).lerp(V(B['sun'][2]),u); setl('sun',S,(0,.1,.35),l(A['sun'][0],B['sun'][0]),c(A['sun'][1],B['sun'][1]))
     for n in ('key','fill','rim'): setl(n,power=l(A[n][0],B[n][0]),col=c(A[n][1],B[n][1]))

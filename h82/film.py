@@ -21,14 +21,26 @@ def dead(u,y=-.27,z=.17,x=0):
     a=lambda sg,up:hnd((x+sg*.085-s*.8,y,z+.02*math.sin(pi*k)),(sg*.42,-.80,.30),(0,-.25 if up else .25,-1 if up else 1),'flat')
     l0,r0,l1,r1=a(1,True),a(-1,False),a(1,False),a(-1,True); return dict(L=dict(a=l0,b_=l1,k=k,arc=(0,0,.03)),R=dict(a=r0,b_=r1,k=k,arc=(0,0,.05)))
 def rel(root,yaw,p): return tuple(T(*root)@R(yaw,'Z')@V(p))
+SK=[False,None]      # SK[0]: same pose as the frame before, only the camera moves
 def only(*c):
+    if SK[0]: return
     for x in (W,K,Ro,B): x.show(x in c)
     if W.thr: W.thr.hide_render=W not in c
-def W_(t,**q): q.setdefault('breath',breath(t)); q['head']=tuple(a+jit(t,i,.006) for i,a in enumerate(q.get('head',(0,0,0)))); W.pose(q)
-def K_(t,**q): q.setdefault('breath',breath(t,2.7,.02,.3)); q['head']=tuple(a+jit(t,i+9,.006) for i,a in enumerate(q.get('head',(0,0,0)))); K.pose(q)
-def R_(t,**q): q.setdefault('breath',breath(t,3.4,.018,.6)); q['head']=tuple(a+jit(t,i+17,.006) for i,a in enumerate(q.get('head',(0,0,0)))); Ro.pose(q)
-def door(a): O('doorp').rotation_euler=(0,0,a)
-def tyre(x=-1.08,y=1.0,z=.92,sw=0): O('tyre').location=(x+sw,y,z); O('rope').location=(x+sw*.5,y,z+1.38); O('rope').rotation_euler=(0,-sw/2.2,0)
+def W_(t,**q):
+    if SK[0]: return
+    q.setdefault('breath',breath(t)); q['head']=tuple(a+jit(t,i,.006) for i,a in enumerate(q.get('head',(0,0,0)))); W.pose(q)
+def K_(t,**q):
+    if SK[0]: return
+    q.setdefault('breath',breath(t,2.7,.02,.3)); q['head']=tuple(a+jit(t,i+9,.006) for i,a in enumerate(q.get('head',(0,0,0)))); K.pose(q)
+def R_(t,**q):
+    if SK[0]: return
+    q.setdefault('breath',breath(t,3.4,.018,.6)); q['head']=tuple(a+jit(t,i+17,.006) for i,a in enumerate(q.get('head',(0,0,0)))); Ro.pose(q)
+def door(a):
+    if SK[0]: return
+    O('doorp').rotation_euler=(0,0,a)
+def tyre(x=-1.08,y=1.0,z=.92,sw=0):
+    if SK[0]: return
+    O('tyre').location=(x+sw,y,z); O('rope').location=(x+sw*.5,y,z+1.38); O('rope').rotation_euler=(0,-sw/2.2,0)
 WH=(0,-.15,0)     # Washoe's home spot
 # ---------- shots: t = time on twos (acting), c = time on ones (camera)
 def s1(t,c):
@@ -77,6 +89,7 @@ def s3(t,c):
         R=kh(t,(12.3,LAP['R']),(12.75,LAP['R']),(13.05,hnd((J[0]+.09,J[1]-.03,J[2]),(-1,.1,.0),(0,-.6,.8),'open','w'),'b')) if t<13.05 else hnd((J[0]+.09,J[1]-.03,J[2]),(-1,.1,.0),(0,-.6,.8),'grab','w'),L=kh(t,(12.3,LAP['L']),(13.1,LAP['L']),(13.3,hnd((.20,-.32,.32),(.3,-1,.3),(.6,0,.8),'point'),'b')))
     cam((.10+.16*ez((c-12.9)/.9),-2.80,.86),(-.02+.24*ez((c-12.9)/.9),.05,.67),50,(x*.5,-.1,.7),3.2)
 def baby(t,sick=0,wy=0,root=WH,d=0):
+    if SK[0]: return
     M=T(*root)@R(wy,'Z')@T(.10+d,-.285,.275+d*.5)@R(.18,'X')@R(-.80,'Y')@R(.12,'Z'); r=ez((t-15.0)/.5)*(1-sick)
     B.pose(dict(M=M,breath=.03*math.sin(t*4)*(1-.5*sick),head=(.10+.15*r,-.10*r+.22*sick,.12-.3*sick),sad=sick,L=kh(sick,(0,hnd((.115,-.085,.20+.02*math.sin(t*5)*r),(.35,-.3,1),(.3,1,.3),'open')),(1,hnd((.075,-.08,.03),(0,-1,-.6),(0,-.2,1),'relax'))),R=hnd((-.04,-.10,.09),(.5,-.8,.3),(0,.3,1),'relax')))
 def s4(t,c):
@@ -110,15 +123,15 @@ def s6(t,c):
     if t<25.35: ask(t,c); return
     only(W); room.rig('cold'); tyre(-.35,.75,1.02,.05*math.sin(t*2.2)); W_(t,root=(-1.33,1.12,0),yaw=.55,lean=.20,head=(-.1,.50,.0),sad=1,ears=(-.25,-.25),breath=breath(t,2.2,.03),**LAP)
     u=ez((c-25.35)/1.7); cam((1.05+.06*u,-2.55-.10*u,1.62),(-.72,.80,.55),46,(-1.3,1.0,.6),4)
-KB=(.33,.05,0); WB=(-.30,-.08,0)
+KB=(.33,.05,0); WB=(-.27,-.08,0)
 def s7(t,c):
     only(W,K); room.rig('summer'); tyre()
-    bl=hnd((.06,-.27,.265),(-.75,-.6,-.35),(0,-.45,1),'flat'); pat=.012*math.sin(max(0,t-28.4)*9)*ez((29.6-t)/.4) if t<29.6 else 0
+    bl=hnd((.05,-.19,.285),(-.30,-.80,-.50),(0,-.5,.85),'relax'); pat=.012*math.sin(max(0,t-28.4)*9)*ez((29.6-t)/.4) if t<29.6 else 0
     look_=ez((t-29.35)/.45,'b') if t<31 else 1; H,d=rock(t,31.35,32.6,a=.045,per=.62); lf=ez((t-31.0)/.35,'b')
     W_(t,root=WB,yaw=.62,lean=.03+.17*look_*(1-.5*lf),head=(.12+.10*look_-.0*lf,-.02+.34*look_-.44*lf,.05+.26*lf*ez((t-31.7)/.3,'b')),ears=(.1+.3*lf,)*2,
         L=dict(a=LAP['L'],b_=H['L'],k=lf,arc=(0,-.05,0)),R=dict(a=LAP['R'],b_=H['R'],k=lf,arc=(0,-.05,0)))
-    K_(t,root=KB,yaw=-.92,belly=1,lean=-.09,head=(kv(t,(27,.35),(28.0,.1),(29.6,-.05),(32.8,-.12)),kv(t,(27,-.05),(28.1,.34),(29.4,.30),(30.0,.12),(32.8,.10)),kv(t,(30,0),(32.0,-.16,'b'))),ears=(kv(t,(27,.1),(29.6,.1),(32.0,.4,'b')),)*2,L=dict(bl,p=(.06,-.27,.265+pat)),R=hnd((-.12,-.22,.085),(.45,-1,-.1),(-.7,-.1,-.6),'relax'))
-    if c<30.95: u=ez((c-27.04)/3.9); cam((.06,-2.26+.22*u,.82),(.03,-.05,.50),50,(0,-.25,.6),2.8)
+    K_(t,root=KB,yaw=-.92,belly=1,lean=-.09,head=(kv(t,(27,.35),(28.0,.1),(29.6,-.05),(32.8,-.12)),kv(t,(27,-.05),(28.1,.34),(29.4,.30),(30.0,.12),(32.8,.10)),kv(t,(30,0),(32.0,-.16,'b'))),ears=(kv(t,(27,.1),(29.6,.1),(32.0,.4,'b')),)*2,L=dict(bl,p=(.05,-.19,.285+pat)),R=hnd((-.12,-.22,.085),(.45,-1,-.1),(-.7,-.1,-.6),'relax'))
+    if c<30.95: u=ez((c-27.04)/3.9); cam((.06,-2.38+.20*u,.82),(.02,-.05,.51),50,(0,-.25,.6),2.8)
     else: u=ez((c-30.95)/1.8); cam((.36,-1.66+.06*u,.88),(-.17,-.12,.515),52,(-.2,-.3,.62),2.2)
 def s8(t,c):
     if t<34.62:           # days go by
@@ -144,20 +157,20 @@ def tearhand(u,lift=0):
 CW=dict(root=WH,yaw=.10)
 def tearu(t): return ez((t-44.75)/1.35)
 def s10(t,c):
-    only(W); room.rig('grey','gold',.12); u=tearu(t); W.thread(u if t>44.75 else 0)
+    only(W); room.rig('grey','gold',.12); u=tearu(t); SK[0] or W.thread(u if t>44.75 else 0)
     hR=kh(t,(40.6,LAP['R']),(43.75,LAP['R']),(44.5,tearhand(0,.035),'s',(-.06,-.05,0)),(44.72,tearhand(0),'o')) if t<44.72 else tearhand(u) if t<46.2 else kh(t,(46.2,tearhand(1)),(46.6,tearhand(1,.03)))
     W_(t,lean=kv(t,(40.6,.0),(41.6,.08),(42.6,.03)),head=(kv(t,(40.6,-.30),(41.3,-.16),(42.3,-.12),(42.95,.0)),kv(t,(40.6,-.02),(41.5,.52),(42.4,.52),(43.05,-.06),(46.7,-.03)),kv(t,(40.6,0),(43.2,.0),(44.6,.05),(46.6,.03))),sad=kv(t,(40.6,.1),(42.0,.6),(43.2,1)),cross=0,ears=(kv(t,(40.6,0),(41.6,-.2)),)*2,breath=breath(t,3.6,.03),L=LAP['L'],R=hR,**CW)
     u=ez((c-41.6)/4.6); cam((-.03,-1.76+.64*u,.76-.05*u),(-.01,-.18,.545+.055*u),52+8*u,(-.03,-.33,.65),2.2)
 def s11(t,c):
     if t<48.15:
-        only(W); room.rig('grey','gold',.12); W.thread(1)
+        only(W); room.rig('grey','gold',.12); SK[0] or W.thread(1)
         W_(t,lean=.03,head=(0,kv(t,(46.6,-.03),(47.2,.06),(48.2,.03)),kv(t,(46.6,.03),(47.4,-.04))),sad=1,ears=(-.2,-.2),breath=breath(t,3.6,.03),L=LAP['L'],R=kh(t,(46.6,tearhand(1,.03)),(47.5,hnd((-.06,-.30,.20),(.4,-.6,.6),(-.5,-.3,.8))),(48.2,hnd((-.06,-.30,.19),(.4,-.6,.6),(-.5,-.3,.8)))),**CW)
         cam((-.03,-1.12,.71),(-.01,-.18,.60),60,(-.03,-.33,.65),2.2); return
     only(K); room.rig('grey','gold',.12); sob=.012*math.sin((t-48.9)*15)*ez((t-48.9)/.2)
     K_(t,root=KT,yaw=.05,lean=kv(t,(48.1,.02),(49.2,.16)),shrug=.01+sob,head=(kv(t,(48.1,.0),(49.4,-.08)),kv(t,(48.1,-.06),(48.6,-.02),(49.3,.40)),kv(t,(48.1,0),(49.0,.10))),sad=1,ears=(kv(t,(48.1,.1),(48.7,-.35),(49.6,-.6)),)*2,L=kh(t,(48.1,kLAP['L']),(48.5,kLAP['L']),(49.1,hnd((.0,-.185,.25),(-1,-.12,.2),(0,-1,.15),'relax'))),R=kh(t,(48.1,kLAP['R']),(48.6,kLAP['R']),(49.2,dict(MY,p=(.03,-.20,.23)))))
     cam((.02,-1.30+.06*(c-48.15)/1.9,.82),(.09,.12,.555),52,(.1,-.0,.66),2.2)
 def s12(t,c):
-    only(W,K); W.thread(1); room.rig('grey','gold',.3)
+    only(W,K); SK[0] or W.thread(1); room.rig('grey','gold',.3)
     catch=51.92; g=ez((t-catch)/.12); r=kv(t,(50.0,0),(50.9,.22,'a'),(51.9,.24)); y=kv(t,(50.5,.10),(51.9,.34),(52.12,.27,'b')); x=kv(t,(50.5,.22),(51.9,.34),(52.12,.29,'b'))
     hp=(x-.13,y-.16+.0,.44)     # Kat's trailing hand, world
     K_(t,root=(x,y,r),yaw=kv(t,(50.0,-.7),(50.7,-.4),(51.5,1.5),(52.1,1.4),(52.8,-.35)),lean=kv(t,(50,.1),(50.6,.22),(51.2,.04),(51.95,.04),(52.12,-.08,'b'),(52.8,.10)),head=(kv(t,(50,-.1),(51.2,.35),(52.1,.3),(52.55,-.35,'b')),kv(t,(50,.3),(51.3,.15),(52.6,.24)),0),sad=1,ears=(kv(t,(50,-.3),(51.9,-.2),(52.2,.5,'b'),(52.9,.0)),)*2,L=hnd((.17,-.06,.06),(0,-.3,-1),(1,0,0)),R=hnd((hp[0],hp[1]+.03,hp[2]+.055),(-.25,-.55,-1),(-.6,.5,.0),'relax','w'))
@@ -166,7 +179,7 @@ def s12(t,c):
     if c<51.62: cam((.02,-2.20+.1*(c-50.07)/1.5,.90),(.04,0,.66),50,(0,-.1,.7),2.8)
     else: u=ez((c-51.62)/1.68); cam((.02-.02*u,-1.15-.55*u,.58+.24*u),(hp[0]-.02+(.05-hp[0])*u,.0,hp[2]-.02+.17*u),74-23*u,(hp[0],hp[1],hp[2]) if u<.45 else (0,-.1,.68),2.4)
 def s13(t,c):
-    ent=57.02; hug=ez((t-ent)/.75); only(W,K) if t>=ent-.05 else only(W); W.thread(1); room.rig('grey','gold',.35+.65*ez((t-56.8)/1.6))
+    ent=57.02; hug=ez((t-ent)/.75); only(W,K) if t>=ent-.05 else only(W); SK[0] or W.thread(1); room.rig('grey','gold',.35+.65*ez((t-56.8)/1.6))
     ci=(t-54.2)*2*pi/.62; pl=hnd((.02+.035*math.cos(ci),-.255,.235+.032*math.sin(ci)),(1,-.10,.15),(0,-1,.2),'flat'); pz=kv(t,(55.25,.33),(55.45,.34),(56.05,.14))
     pe=lambda s:hnd((s*.075,-.33,pz),(-s*.05,-1,.35),(s,0,.05),'flat')
     HU=dict(L=hnd((-.095,-.225,.285),(-.62,-.0,.78),(-.2,-1,.25),'flat'),R=hnd((.095,-.262,.275),(.62,-.0,.78),(.2,-1,.25),'flat'))
@@ -175,12 +188,13 @@ def s13(t,c):
     L=kh(t,(53.3,LAP['L']),(55.0,LAP['L']),(55.28,pe(1),'b')) if t<55.28 else pe(1) if t<56.2 else kh(t,(56.2,pe(1)),(56.62,HU['L'],'b',(0,-.05,.04)),(57.12,HU['L']),(57.4,dict(aL,p=(-.05,-.40,.30))),(57.85,aL),(59.5,aL))
     Rr=kh(t,(53.3,LAP['R']),(53.85,LAP['R']),(54.2,pl,'s')) if t<54.2 else pl if t<54.95 else kh(t,(54.95,pl),(55.28,pe(-1),'b')) if t<55.28 else pe(-1) if t<56.2 else kh(t,(56.2,pe(-1)),(56.66,HU['R'],'b',(0,-.05,.04)),(57.2,HU['R']),(57.45,dict(aR,p=(.075,-.42,.28))),(57.95,aR),(59.5,aR))
     n=hug; sway=.018*math.sin((t-57.9)*2.4)*ez((t-57.8)/.5)
-    W_(t,root=(-.0-.07*n,-.15,0),yaw=.05+.10*n,side=-.02+.12*n+sway,lean=.03+.05*n,head=(kv(t,(53.3,.0),(57.0,.0),(57.6,.10)),kv(t,(53.3,-.12),(54.3,-.05),(55.4,-.16),(56.6,-.02),(57.0,-.08),(57.8,.10)),kv(t,(53.3,0),(54.3,.10),(55.4,-.04),(56.7,.20,'b'),(57.0,.2),(57.8,.24))),shrug=kv(t,(56.2,0),(56.65,.025,'b'),(57.6,.0)),sad=1-.9*ez((t-57.6)/.8),ears=(kv(t,(53.3,-.1),(56.7,.2),(57.7,-.15)),)*2,L=L,R=Rr)
+    W_(t,footL=(.15-.05*n,-.30,.022),root=(-.0-.07*n,-.15,0),yaw=.05+.10*n,side=-.02+.12*n+sway,lean=.03+.05*n,head=(kv(t,(53.3,.0),(57.0,.0),(57.6,.10)),kv(t,(53.3,-.12),(54.3,-.05),(55.4,-.16),(56.6,-.02),(57.0,-.08),(57.8,.10)),kv(t,(53.3,0),(54.3,.10),(55.4,-.04),(56.7,.20,'b'),(57.0,.2),(57.8,.24))),shrug=kv(t,(56.2,0),(56.65,.025,'b'),(57.6,.0)),sad=1-.9*ez((t-57.6)/.8),ears=(kv(t,(53.3,-.1),(56.7,.2),(57.7,-.15)),)*2,L=L,R=Rr)
     if t>=ent-.05:
-        K_(t,root=(.95-.67*ez((t-ent)/.6,'o'),-.12,.03),yaw=-1.0+.30*n,lean=.10+.06*n,side=-.10*n+sway,head=(.05+.25*n,.05+.12*n,-.24*n),sad=1-.4*n,ears=(-.3,-.3),R=kh(t,(ent,hnd((.45,-.30,.55),(-1,-.1,.1),(0,-.3,1),'open','w')),(57.6,hnd((-.045,-.385,.475),(-1,.12,.30),(0,-1,.2),'relax','w'),'b'),(59.5,hnd((-.045,-.385,.475),(-1,.12,.30),(0,-1,.2),'relax','w'))),L=kh(t,(ent,hnd((.45,.10,.6),(-1,.1,.1),(0,.3,1),'open','w')),(57.6,hnd((-.02,.06,.50),(-1,-.2,.0),(0,1,.3),'flat','w'),'b'),(59.5,hnd((-.02,.06,.50),(-1,-.2,.0),(0,1,.3),'flat','w'))))
+        K_(t,slim=1,root=(.95-.65*ez((t-ent)/.6,'o'),-.17,.03),yaw=-1.0+.30*n,lean=.10+.06*n,side=-.17*n+sway,head=(.05+.25*n,.05+.12*n,-.24*n),sad=1-.4*n,ears=(-.3,-.3),R=kh(t,(ent,hnd((.45,-.30,.55),(-1,-.1,.1),(0,-.3,1),'open','w')),(57.6,hnd((-.03,-.40,.475),(-1,.10,.25),(0,-1,.2),'relax','w',(.10,-1,.15)),'b'),(59.5,hnd((-.03,-.40,.475),(-1,.10,.25),(0,-1,.2),'relax','w',(.10,-1,.15)))),L=kh(t,(ent,hnd((.45,.10,.6),(-1,.1,.1),(0,.3,1),'open','w')),(57.6,hnd((-.02,.06,.50),(-1,-.2,.0),(0,1,.3),'flat','w'),'b'),(59.5,hnd((-.02,.06,.50),(-1,-.2,.0),(0,1,.3),'flat','w'))))
     u=ez((c-56.9)/2.4); cam((-.08+.03*u,-1.90+.02*u,.76),(.0+.10*u,0,.495),50,(0,-.33,.66) if u<.3 else (.05,-.3,.66),2.2)
 SH=[(0,s1),(3.89,s2),(6.95,s3),(14.78,s4),(17.9,s5),(22.27,s6),(27.04,s7),(32.78,s8),(36.64,s9),(40.63,s10),(46.68,s11),(50.07,s12),(53.3,s13)]
 CUTS=[0,3.89,6.95,10.92,12.3,14.78,16.92,17.9,20.0,22.27,23.8,25.35,27.04,30.95,32.78,34.62,36.64,40.63,46.68,48.15,50.07,51.62,53.3,59.42]
 def frame_at(f):
     t=f/24+1e-4; a=max(x for x in CUTS if x<=t); tp=max(a+.001,twos(t))       # never pose with the previous shot's time
-    door(0); tyre(); W.thread(0); fn=[s for x,s in SH if x<=t][-1]; fn(tp,t)
+    SK[0]=(tp==SK[1]); SK[1]=tp; room.SKIP=SK[0]
+    door(0); tyre(); SK[0] or W.thread(0); fn=[s for x,s in SH if x<=t][-1]; fn(tp,t)

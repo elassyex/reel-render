@@ -30,7 +30,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
       - run: |
           set -o pipefail
-          ~/bl/blender -b --factory-startup --python-exit-code 3 -P h82/render.py -- ${{ matrix.i }} $(jq .chunks h82/job.json) 2>&1 | grep -v "^Fra:\|^Saved\|^ Time\|^$" | tail -80
+          ~/bl/blender -b --factory-startup --python-exit-code 3 -P h82/render.py -- ${{ matrix.i }} $(jq .chunks h82/job.json) 2>&1 | grep -v "^Fra:\|^Saved\|^ Time\|^$" | tail -300
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "r${{ matrix.i }}", path: out, retention-days: 5 }
@@ -46,7 +46,7 @@ jobs:
       - run: pip install -q pillow numpy && python3 h82/post.py all stills && if [ "$(jq -r '.final // 0' h82/job.json)" = 1 ]; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; python3 h82/post.py all final; fi
       - uses: actions/upload-artifact@v4
         if: hashFiles('master.mp4') != ''
-        with: { name: film, path: "*.mp4", retention-days: 14 }
+        with: { name: film, path: "*.mp4\ncover.jpg", retention-days: 14 }
       - run: python3 h82/sheet.py $(jq -r '.sheet // "480 4 8"' h82/job.json)
       - uses: actions/upload-artifact@v4
         with: { name: sheet, path: "sheet*.jpg", retention-days: 5 }
