@@ -17,6 +17,7 @@ def torso(ch,h,prof,m,rings=36,n=44,nrep=1,belly=None,split=.45):
     ch.rig.skin(o,lambda c:(lambda k:{'pelv':1-k,'chest':k})(smooth((c.z/h-split+.22)/.44))); return o
 def prof3(pts):
     a=interp([(p[0],p[1]) for p in pts]);b=interp([(p[0],p[2]) for p in pts]);c=interp([(p[0],p[3]) for p in pts]); return lambda s:(a(s),b(s),c(s))
+MISS=[]
 class Ch:
     def base(s,name,hz,hc,hn,sh,l1,l2): s.name=name;s.rig=Rig(name+'rig');s.hz=hz;s.hc=hc;s.hn=hn;s.sh=sh;s.l1=l1;s.l2=l2;s.head=bpy.data.objects.new(name+'head',None);bpy.context.scene.collection.objects.link(s.head);s.masks=[];s.hs=1
     def objs(s): return [o for o in bpy.data.objects if o.name.startswith(s.name)]
@@ -40,7 +41,7 @@ class Ch:
         for sd in 'LR':
             sg=-1 if sd=='R' else 1; a=s.Dc@V((sg*s.sh[0],s.sh[1],s.sh[2]+g('shrug',0))); h=q[sd]; k=h['k'] if 'k' in h else None
             p,f,b,ps,pole=s.hand(sd,h) if k is None else s.lerp(sd,h)
-            mid,p2=ik(a,p,s.l1,s.l2,a+pole); n=(mid-a).cross(p2-mid); n=n if n.length>1e-6 else b; s.arm[sd].set(a,mid,p2,n,b if s.name=='Ro' else n); M=frame(p2,f,b); s.hands[sd].set(M,ps); s.HM=getattr(s,'HM',{}); s.HM[sd]=(M,ps)
+            mid,p2=ik(a,p,s.l1,s.l2,a+pole); MISS.append((s.name+sd,round((p2-p).length,3))) if (p2-p).length>.03 else 0; n=(mid-a).cross(p2-mid); n=n if n.length>1e-6 else b; s.arm[sd].set(a,mid,p2,n,b if s.name=='Ro' else n); M=frame(p2,f,b); s.hands[sd].set(M,ps); s.HM=getattr(s,'HM',{}); s.HM[sd]=(M,ps)
         s.legs(q)
         for i,(o,sg) in enumerate(s.ears): s.ear(o,sg,g('ears',(0,0))[i])
         for m in s.masks: m.data.shape_keys.key_blocks['sad'].value=max(0,g('sad',0)); m.data.shape_keys.key_blocks['cross'].value=max(0,g('cross',0))
@@ -105,7 +106,7 @@ class Dog(Ch):
         s.base(name,.12,.20,.455,(.128,.0,.352),.205,.205); k=1.; s.stand=not seated
         F=furmat(name+'fur',fur1,fur2); E=furmat(name+'earf',ear2[0],ear2[1]); B=mat(name+'base',fur1,bump=.5); EB=mat(name+'eb',ear2[0]); Mk=MATS['mask'] if 'mask' in MATS else mat('mask',MASK,.9,.8,bump=.6,bscale=420,col2='245831',cscale=30)
         top_m=mat(name+'top',top,.95,.7,knit=(15,17)); arm_m=mat(name+'topa',top,.95,.7,knit=(5,17)); bot=mat(name+'bot',bottom,.95,.7,bump=.5,bscale=300); fz=furmat(name+'tf',top,top)
-        t=torso(s,.44,prof3([(0,.135,.11,0),(.25,.142,.115,0),(.55,.14,.112,0),(.8,.132,.1,0),(.93,.085,.075,0),(1,.062,.06,0)]),top_m,belly=(.15,.135)); s.tor=t
+        t=torso(s,.44,prof3([(0,.135,.11,0),(.25,.142,.115,0),(.55,.14,.112,0),(.8,.132,.1,0),(.93,.085,.075,0),(1,.062,.06,0)]),top_m,belly=(.155,.175)); s.tor=t
         fur(t,1500,.007,fz,kids=5,rad=.00016,clump=0,rough=.006)
         cu=torso_ring(s,.43,.066,.02,mat(name+'cuff',top,.95,.7,knit=(12,2)))
         s.arm={};s.hands={}
