@@ -29,7 +29,26 @@ if [ -f frames-only ]; then  # look test: one png per shot, no render
   tar cf out/frames.tar -C out $(cd out && ls *.png); gh release upload "uhd-$id" out/frames.tar --clobber; echo "OK $id"; exit 0
 fi
 FPS=$(cat fps)
-time $HF -o out/r.mp4 --quiet --resolution portrait-4k --fps "$FPS" --crf 12 --workers 3 --protocol-timeout 900000 --browser-timeout 300
+R="$HF --quiet --resolution portrait-4k --fps $FPS --crf 12 --workers 3 --protocol-timeout 900000 --browser-timeout 300"
+if [ -s fix ]; then  # repair: "first_frame end_frame" per line, in order; only those frames are rendered (clips.json lists only their clips) and spliced into the finished yt.mp4
+  gh release download "uhd-$id" -p yt.mp4 -O out/old.mp4 --clobber
+  python3 - "$R" "$FPS" <<'PY'
+import subprocess, sys
+R, fps = sys.argv[1].split(), int(sys.argv[2]); inp = ["-i", "out/old.mp4"]; f = []; p = 0; n = 0
+frames = lambda v: int(subprocess.check_output(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", v]).decode().strip().strip(","))
+rows = [tuple(map(int, l.split())) for l in open("fix") if l.strip()]
+for i, (a, b) in enumerate(rows, 1):
+    assert p <= a < b, rows
+    subprocess.run([*R, "-o", f"out/fix{i}.mp4", "--start", f"{a / fps:g}", "--end", f"{b / fps:g}"], check=True)
+    assert frames(f"out/fix{i}.mp4") == b - a, (i, frames(f"out/fix{i}.mp4"), b - a)
+    inp += ["-i", f"out/fix{i}.mp4"]
+    if a > p: f.append(f"[0:v]trim=start_frame={p}:end_frame={a},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[v{n}]"); n += 1
+    f.append(f"[{i}:v]setpts=PTS-STARTPTS,format=yuv420p,setsar=1[v{n}]"); n += 1; p = b
+f.append(f"[0:v]trim=start_frame={p},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[v{n}]"); n += 1
+subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-filter_complex", ";".join(f) + ";" + "".join(f"[v{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=0,fps={fps}[v]", "-map", "[v]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "out/r.mp4"], check=True)
+assert frames("out/r.mp4") == frames("out/old.mp4"), (frames("out/r.mp4"), frames("out/old.mp4"))
+PY
+else time $R -o out/r.mp4; fi
 rm -rf assets/clips
 ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames,color_space -of csv out/r.mp4
 TAGS="-color_primaries bt709 -color_trc bt709 -colorspace bt709"
