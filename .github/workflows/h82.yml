@@ -1,0 +1,48 @@
+# History reel h82: own Blender Cycles film (CPU). Input h82/, output = artifacts.
+name: h82
+on:
+  push:
+    paths: ["h82/**", ".github/workflows/h82.yml"]
+concurrency: { group: h82, cancel-in-progress: true }
+permissions: { contents: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { c: "${{ steps.p.outputs.c }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: h82 }
+      - id: p
+        run: echo "c=$(jq -c '[range(.chunks)]' h82/job.json)" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy: { fail-fast: false, max-parallel: 18, matrix: { i: "${{ fromJson(needs.plan.outputs.c) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: h82 }
+      - id: c
+        uses: actions/cache@v4
+        with: { path: ~/bl, key: blender-4.5.3 }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: mkdir -p ~/bl && curl -fsSL https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz | tar xJ -C ~/bl --strip-components 1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
+      - run: |
+          set -o pipefail
+          ~/bl/blender -b --factory-startup --python-exit-code 3 -P h82/render.py -- ${{ matrix.i }} $(jq .chunks h82/job.json) 2>&1 | grep -v "^Fra:\|^Saved\|^ Time\|^$" | tail -80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "r${{ matrix.i }}", path: out, retention-days: 5 }
+  sheet:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: h82 }
+      - uses: actions/download-artifact@v4
+        with: { path: all, pattern: "r*" }
+      - run: pip install -q pillow && python3 h82/sheet.py $(jq -r '.sheet // "480 4 8"' h82/job.json)
+      - uses: actions/upload-artifact@v4
+        with: { name: sheet, path: "sheet*.jpg", retention-days: 5 }
