@@ -163,7 +163,7 @@ class Hand:
             s.f.append((V((x*k,P*.95,0)),l*k)); s._fing(f'{name}f{i}',l*k,r*k,m)
         s.th=(V((-side*.032*k,.022*k,-.004*k)),.052*k); s._fing(name+'ft',s.th[1],.0125*k,m)
         if fuzz:
-            for o in s.obs: fur(o,900 if 'palm' in o.name else 350,.006*k,fuzz,kids=5,rad=.00025,clump=0,rough=.004)
+            for o in s.obs: fur(o,900 if 'palm' in o.name else 350,.0038*k,fuzz,kids=5,rad=.00025,clump=0,rough=.004)
     def _fing(s,n,l,r,m):
         v,f,uv=tubev(l+r,lambda q:r*(1.06-.16*q),12,14); v=[p+V((0,-r*.5,0)) for p in v]; o=obj(s.ch.name+n,v,f,m,uv)
         def w(c): k=smooth((c.y-l*.5+.008)/.016); return {n+'a':1-k,n+'b':k}

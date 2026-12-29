@@ -18,7 +18,7 @@ def torso(ch,h,prof,m,rings=36,n=44,nrep=1,belly=None,split=.45):
 def prof3(pts):
     a=interp([(p[0],p[1]) for p in pts]);b=interp([(p[0],p[2]) for p in pts]);c=interp([(p[0],p[3]) for p in pts]); return lambda s:(a(s),b(s),c(s))
 class Ch:
-    def base(s,name,hz,hc,hn,sh,l1,l2): s.name=name;s.rig=Rig(name+'rig');s.hz=hz;s.hc=hc;s.hn=hn;s.sh=sh;s.l1=l1;s.l2=l2;s.head=bpy.data.objects.new(name+'head',None);bpy.context.scene.collection.objects.link(s.head);s.masks=[];s.extra=[]
+    def base(s,name,hz,hc,hn,sh,l1,l2): s.name=name;s.rig=Rig(name+'rig');s.hz=hz;s.hc=hc;s.hn=hn;s.sh=sh;s.l1=l1;s.l2=l2;s.head=bpy.data.objects.new(name+'head',None);bpy.context.scene.collection.objects.link(s.head);s.masks=[];s.hs=1
     def objs(s): return [o for o in bpy.data.objects if o.name.startswith(s.name)]
     def show(s,on):
         for o in s.objs():
@@ -36,7 +36,7 @@ class Ch:
         g=q.get; s.M0=q['M'] if 'M' in q else T(*g('root',(0,0,0)))@R(g('yaw',0),'Z'); Dp=s.M0@T(0,0,s.hz)@R(g('hip',0),'X'); br=g('breath',0)
         Dc=Dp@T(0,0,s.hc)@R(g('twist',0),'Z')@R(g('lean',0),'X')@R(g('side',0),'Y'); s.Dc=Dc@T(0,0,-s.hc)
         s.rig.set('pelv',Dp); s.rig.set('chest',Dc@Matrix.Diagonal((1+br*.5,1+br,1+br*.3,1))@T(0,0,-s.hc))
-        hy,hp,hr=g('head',(0,0,0)); n=s.Dc@V((0,g('nod',0)-.01,s.hn)); s.H=T(*n)@s.M0.to_3x3().to_4x4()@R(g('twist',0)*.5,'Z')@R(hy,'Z')@R(hp,'X')@R(hr,'Y'); s.head.matrix_world=s.H
+        hy,hp,hr=g('head',(0,0,0)); n=s.Dc@V((0,g('nod',0)-.01,s.hn)); s.H=T(*n)@s.M0.to_3x3().to_4x4()@R(g('twist',0)*.5,'Z')@R(hy,'Z')@R(hp,'X')@R(hr,'Y'); s.head.matrix_world=s.H@Matrix.Diagonal((s.hs,)*3+(1,))
         for sd in 'LR':
             sg=-1 if sd=='R' else 1; a=s.Dc@V((sg*s.sh[0],s.sh[1],s.sh[2]+g('shrug',0))); h=q[sd]; k=h['k'] if 'k' in h else None
             p,f,b,ps,pole=s.hand(sd,h) if k is None else s.lerp(sd,h)
@@ -46,7 +46,7 @@ class Ch:
         for m in s.masks: m.data.shape_keys.key_blocks['sad'].value=max(0,g('sad',0)); m.data.shape_keys.key_blocks['cross'].value=max(0,g('cross',0))
     def lerp(s,sd,h):
         a=s.hand(sd,h['a']);b=s.hand(sd,h['b_']);u=h['k']; arc=V(h.get('arc',(0,0,0)))*math.sin(pi*u)
-        q=lambda i:(a[i].lerp(b[i],u)) ; f=frame((0,0,0),a[1],a[2]).to_quaternion().slerp(frame((0,0,0),b[1],b[2]).to_quaternion(),u).to_matrix()
+        q=lambda i:(a[i].lerp(b[i],u)) ; f=frame((0,0,0),a[1],a[2]).to_quaternion().slerp(frame((0,0,0),b[1],b[2]).to_quaternion(),min(1,max(0,u))).to_matrix()
         return q(0)+s.M0.to_3x3()@arc,f.col[1],f.col[2],mixpose(a[3],b[3],u),q(4)
     def legs(s,q): pass
     def ear(s,o,sg,a): pass
@@ -112,11 +112,11 @@ class Dog(Ch):
         for sd,sg in (('R',-1),('L',1)):
             l=Limb(s,'arm'+sd,s.l1,s.l2,interp([(0,.055),(.3,.051),(.6,.044),(.9,.042),(.93,.047),(1,.045)]),arm_m); s.arm[sd]=l; fur(l.o,500,.007,fz,kids=5,rad=.00016,clump=0,rough=.006)
             s.hands[sd]=Hand(s,'hand'+sd,-sg,B,1.0,None)
-            for o in s.hands[sd].obs: fur(o,1500 if 'palm' in o.name else 420,.010,F,kids=6,rad=.0004,clump=.1,rough=.004,comb=(0,.004,0))
+            for o in s.hands[sd].obs: fur(o,1500 if 'palm' in o.name else 420,.0065,F,kids=6,rad=.0004,clump=.1,rough=.004,comb=(0,.004,0))
         if watch:
-            w=blob(name+'watch',[((0,.0,.034),(.021,.021,.008))],mat('wface','f3ead2',.25,0,coat=1),vox=.003,smooth_it=3); s.rig.skin(w,lambda c:{'armL2':1}); st=ring('%sstrap'%name,.047,.012,mat('strap','6b3a1f',.5,.1)); s.rig.skin(st,lambda c:{'armL2':1})
+            w=blob(name+'watch',[((0,.0,.034),(.021,.021,.008))],mat('wface','f3ead2',.25,0,coat=1),vox=.003,smooth_it=3); s.rig.skin(w,lambda c:{'armL2':1}); st=ring('%sstrap'%name,.0445,.011,mat('strap','6b3a1f',.5,.1)); s.rig.skin(st,lambda c:{'armL2':1})
             for o in (w,st):
-                for v in o.data.vertices: v.co=v.co+V((0,.385,.012 if o is w else 0))
+                for v in o.data.vertices: v.co=v.co+V((0,.352,.012 if o is w else 0))
         # skirt / trousers
         if seated:
             v=[];f=[];uv=[];n=72;rg=14

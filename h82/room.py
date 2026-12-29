@@ -33,7 +33,7 @@ def build():
     for y in (-.55,.1,.75): box('wf',(-1.76,y,1.4),(.09,.05,1.34),wh,.006)
     for z in (.75,1.4,2.05): box('wf',(-1.76,.1,z),(.09,1.34,.05),wh,.006)
     box('sill',(-1.68,.1,.735),(.2,1.45,.035),wh,.008)
-    for x in (.53,1.37): box('df',(x,1.53,1.0),(.07,.08,2.04),wh,.006)
+    for x in (.53,1.37): box('df',(x,1.53,1.03),(.07,.081,2.075),wh,.006)
     box('df',(.95,1.53,2.03),(.91,.08,.07),wh,.006); piv=bpy.data.objects.new('doorp',None); bpy.context.scene.collection.objects.link(piv); piv.location=(1.33,1.56,0)
     d=box('doorl',(-.39,0,1.0),(.77,.04,1.98),ds,.006,parent=piv); ell('knob',(-.70,-.05,1.0),(.03,.03,.03),mat('brass','c79a3f',.25,0,spec=.8),parent=piv)
     for z in (.5,1.45): box('dp',(-.39,-.025,z),(.52,.02,.72),ds,.012,parent=piv)
@@ -45,6 +45,7 @@ def build():
         for i,p in enumerate(sp.points): a=i*1.9+k; p.co=(-.35+(.04*k-.04)+math.cos(a)*(.05+.1*r.random()),1.523-.001*k,1.36+(.07-.06*k)+math.sin(a*1.1)*(.05+.13*r.random()),1)
         sp.use_endpoint_u=True; cu.bevel_depth=.006; o=bpy.data.objects.new('scr',cu); bpy.context.scene.collection.objects.link(o); cu.materials.append(mat('cr'+c,c,.8,0,bump=.6))
     # blanket nest, stool, tyre, ball, book
+    sk=box('sky',(-2.9,.1,1.4),(.02,5,4),mat('skym','000000',1,0,spec=0,emit=('cfe0f5',1)),0); sk.visible_shadow=False; sk.visible_diffuse=False
     bl=mat('blank','a8321f',.95,.15,knit=(16,16)); n=60; v=[];f=[];uv=[]; r=random.Random(3); ph=[r.random()*6 for _ in range(12)]
     for j in range(n+1):
         for i in range(n+1):
@@ -85,11 +86,11 @@ def lights():
 RIGS={
  'gold':dict(sun=(6,'ffc983',(-4,-1.0,2.9)),key=(52,'ffd9a6'),fill=(20,'cfdcf5'),rim=(34,'ffe6c0'),w=(.35,'c9d6e8'),hall=22,exp=0),
  'summer':dict(sun=(7,'fff0cf',(-4,-1.4,3.8)),key=(60,'fff1da'),fill=(26,'d8e6ff'),rim=(30,'fff6e4'),w=(.55,'cfe2f5'),hall=30,exp=0),
- 'cold':dict(sun=(1.6,'a9c4ff',(-4,.2,2.2)),key=(24,'a8c2f0'),fill=(8,'8aa5d8'),rim=(20,'bcd0ff'),w=(.16,'7f9cd0'),hall=34,exp=0),
+ 'cold':dict(sun=(1.6,'a9c4ff',(-4,.2,2.2)),key=(62,'b4cbf5'),fill=(24,'9fb8e6'),rim=(48,'c6d7ff'),w=(.30,'9db6e2'),sky=2.2,hall=34,exp=0),
  'grey':dict(sun=(.8,'dfe6f0',(-4,-.6,3)),key=(44,'dfe6ef'),fill=(18,'c3cfe0'),rim=(20,'e8eef8'),w=(.34,'b8c6da'),hall=16,exp=0),
  'lamp':dict(sun=(0,'ffffff',(-4,0,3)),key=(40,'ffc27a'),fill=(9,'7f93c8'),rim=(22,'ffb878'),w=(.10,'5b6fa8'),hall=8,exp=0)}
 def rig(a,b=None,u=0):
     A=RIGS[a];B=RIGS[b or a]; l=lambda x,y:x+(y-x)*u; c=lambda p,q:tuple(l(x,y) for x,y in zip(srgb(p),srgb(q)))[:3]
     S=V(A['sun'][2]).lerp(V(B['sun'][2]),u); setl('sun',S,(0,.1,.35),l(A['sun'][0],B['sun'][0]),c(A['sun'][1],B['sun'][1]))
     for n in ('key','fill','rim'): setl(n,power=l(A[n][0],B[n][0]),col=c(A[n][1],B[n][1]))
-    setl('hallL',power=l(A['hall'],B['hall'])); n=bpy.context.scene.world.node_tree.nodes['Background']; n.inputs[0].default_value=c(A['w'][1],B['w'][1])+(1,); n.inputs[1].default_value=l(A['w'][0],B['w'][0])
+    setl('hallL',power=l(A['hall'],B['hall'])); e=MATS['skym'].node_tree.nodes['Principled BSDF'].inputs; e['Emission Color'].default_value=c(A['w'][1],B['w'][1])+(1,); e['Emission Strength'].default_value=l(A.get('sky',1.6),B.get('sky',1.6)); n=bpy.context.scene.world.node_tree.nodes['Background']; n.inputs[0].default_value=c(A['w'][1],B['w'][1])+(1,); n.inputs[1].default_value=l(A['w'][0],B['w'][0])

@@ -35,15 +35,18 @@ def dress(im,f,grain=True):
             if k!=1: c=c.resize((int(c.width*k),int(c.height*k)),Image.BICUBIC)
             im.paste(c,((w-c.width)//2,int(h*CAPY(t))-c.height//2),c)
     return im
-def CAPY(t): return .765
+def CAPY(t): return .785
 if __name__=='__main__':
     src=sys.argv[1]; fs=sorted(glob.glob(src+'/**/f*.jpg',recursive=True)); ids=[int(os.path.basename(f)[1:-4]) for f in fs]; n=round(json.load(open(H+'/bounds.json'))[-1]*FPS)
     if sys.argv[2]=='stills':
         os.makedirs('dressed',exist_ok=True)
-        for f,i in zip(fs,ids): dress(Image.open(f).convert('RGB'),i).save(f'dressed/f{i:05d}.jpg',quality=92)
+        k=max(1,-(-len(fs)//60))
+        for f,i in list(zip(fs,ids))[::k]: dress(Image.open(f).convert('RGB'),i).save(f'dressed/f{i:05d}.jpg',quality=92)
         sys.exit()
-    miss=sorted(set(range(n))-set(ids)); assert not miss,('missing',len(miss),miss[:20]); w,h=Image.open(fs[0]).size
+    print(len(fs),'frames'); miss=sorted(set(range(n))-set(ids)); assert not miss,('missing',len(miss),miss[:20]); w,h=Image.open(fs[0]).size
     p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {w}x{h} -r {FPS} -i - -i h82/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 256k -shortest -movflags +faststart master.mp4'.split(),stdin=subprocess.PIPE)
     for f,i in zip(fs,ids):
         if i<n: p.stdin.write(dress(Image.open(f).convert('RGB'),i).tobytes())
     p.stdin.close(); assert p.wait()==0
+    subprocess.check_call('ffmpeg -v error -y -i master.mp4 -vf scale=1080:-2 -c:v libx264 -preset slow -b:v 1050k -maxrate 2200k -bufsize 4M -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart web.mp4'.split())
+    print(subprocess.run('ffmpeg -hide_banner -i master.mp4 -vf blackdetect=d=.05:pix_th=.08,freezedetect=n=-62dB:d=.4 -af ebur128=peak=true -f null -',shell=True,capture_output=True,text=True).stderr[-2600:]); print(os.path.getsize('master.mp4'),os.path.getsize('web.mp4'))

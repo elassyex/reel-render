@@ -43,6 +43,10 @@ jobs:
         with: { sparse-checkout: h82 }
       - uses: actions/download-artifact@v4
         with: { path: all, pattern: "r*" }
-      - run: pip install -q pillow && python3 h82/sheet.py $(jq -r '.sheet // "480 4 8"' h82/job.json)
+      - run: pip install -q pillow numpy && python3 h82/post.py all stills && if [ "$(jq -r '.final // 0' h82/job.json)" = 1 ]; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; python3 h82/post.py all final; fi
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('master.mp4') != ''
+        with: { name: film, path: "*.mp4", retention-days: 14 }
+      - run: python3 h82/sheet.py $(jq -r '.sheet // "480 4 8"' h82/job.json)
       - uses: actions/upload-artifact@v4
         with: { name: sheet, path: "sheet*.jpg", retention-days: 5 }
