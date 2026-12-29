@@ -10,6 +10,17 @@ if [ -d old ]; then
   (cd old && $HF -o ../out/r0.mp4 --quiet && ffmpeg -v error -y -i ../out/r0.mp4 -i ../out/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -b:v "$(cat bitrate)" -maxrate 4200k -bufsize 4200k -c:a aac -shortest ../out/old.mp4)
   gh release upload "uhd-$id" out/old.mp4 --clobber
 fi
+if [ -s frames-only ]; then  # quick layout look: plain crops, stills at the seconds listed in frames-only, no upscale, no render
+  python3 - <<'PY'
+import json, subprocess, os
+for k, c in json.load(open("clips.json")).items():
+    z = c.get("z", 1); ch = int(c["h"] / z) // 2 * 2; cw = int(ch * 9 / 16) // 2 * 2
+    x = int(min(max(c.get("cx", .5) * c["w"] - cw / 2, 0), c["w"] - cw)); y = int(min(max(c.get("cy", .5) * c["h"] - ch / 2, 0), c["h"] - ch)); f = f"assets/clips/{k}.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(c.get("in", 0)), "-i", f, "-vf", f"crop={cw}:{ch}:{x}:{y},scale=1080:1920", "-an", "-preset", "veryfast", "-g", "12", "t.mp4"], check=True); os.replace("t.mp4", f)
+PY
+  npx --yes hyperframes@0.9.86 snapshot --no-end -o snapshots --at "$(cat frames-only)"
+  ffmpeg -v error -y -pattern_type glob -i "snapshots/*.png" -vf "scale=360:-2,tile=7x4" -frames:v 1 -q:v 3 out/look.jpg; ls snapshots; gh release upload "uhd-$id" out/look.jpg --clobber; echo "OK $id"; exit 0
+fi
 python3 -m pip install -q --break-system-packages numpy pillow 2>/dev/null || python3 -m pip install -q numpy pillow
 time python3 "$here/prep.py"
 df -h . | tail -1
@@ -26,7 +37,8 @@ time ffmpeg -v error -y -i out/r.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v libx2
 gh release upload "uhd-$id" out/yt.mp4 --clobber
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/yt.mp4)
 BR=$(python3 -c "print(int(9.4e6*8/$D/1000-128))")
-VF="scale=1080:1920:flags=lanczos,fps=$FPS/2"
+SF=$FPS; [ "$FPS" -gt 30 ] && SF="$FPS/2"
+VF="scale=1080:1920:flags=lanczos,fps=$SF"
 ffmpeg -v error -y -i out/r.mp4 -vf "$VF" -c:v libx265 -preset slow -b:v ${BR}k -x265-params "pass=1:log-level=error:stats=out/p" -an -f null /dev/null
 ffmpeg -v error -y -i out/r.mp4 -i out/mix.wav -map 0:v -map 1:a -vf "$VF" -c:v libx265 -preset slow -b:v ${BR}k -x265-params "pass=2:log-level=error:stats=out/p:vbv-maxrate=$((BR*3)):vbv-bufsize=$((BR*4))" -tag:v hvc1 -pix_fmt yuv420p $TAGS -c:a aac -b:a 128k -ar 48000 -shortest -movflags +faststart out/small.mp4
 [ "$(stat -c %s out/small.mp4)" -lt 10200000 ] || { echo "FAIL small too big"; exit 1; }
