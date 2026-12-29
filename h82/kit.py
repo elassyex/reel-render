@@ -36,7 +36,7 @@ def knit_image():
         for s,cx in ((1,.27),(-1,.73)):       # one V stitch = two slanted ovals
             u=(x-cx); v=(y+dy-.5); a=s*.42; uu=u*math.cos(a)-v*math.sin(a); vv=u*math.sin(a)+v*math.cos(a)
             h=np.maximum(h,np.clip(1-(uu/.21)**2-(vv/.66)**2,0,1)**.5)
-    im=bpy.data.images.new('knit',n,n,float_buffer=True); px=np.ones((n,n,4),np.float32); px[...,:3]=h[...,None]; im.pixels.foreach_set(px.ravel()); im.colorspace_settings.name='Non-Color'; im.pack(); return im
+    im=bpy.data.images.new('knit',n,n,float_buffer=True); im.colorspace_settings.name='Non-Color'; px=np.ones((n,n,4),np.float32); px[...,:3]=h[...,None]; im.pixels.foreach_set(px.ravel()); im.update(); im.pack(); return im
 def furmat(name,root,tip,rough=.55):
     if name in MATS: return MATS[name]
     m=bpy.data.materials.new(name); m.use_nodes=True; nt=m.node_tree; b=nt.nodes['Principled BSDF']; N=nt.nodes.new; L=nt.links.new

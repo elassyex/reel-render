@@ -29,17 +29,18 @@ class Ch:
     def hand(s,side,h):
         """h: p, sp, f(ingers dir), b(ack dir), pose, pole(optional, root space offset from shoulder)"""
         sg=-1 if side=='R' else 1; S=s.space(h.get('sp','c')); p=S@V(h['p']); r3=S.to_3x3().normalized()
+        if h.get('tip'): ps=HANDS[h['pose']] if isinstance(h['pose'],str) else h['pose']; p=p-s.hands[side].tip(frame((0,0,0),r3@V(h['f']),r3@V(h['b'])),ps)      # p is where the fingertip lands
         return p,(r3@V(h['f'])).normalized(),(r3@V(h['b'])).normalized(),(HANDS[h['pose']] if isinstance(h['pose'],str) else h['pose']),s.M0.to_3x3()@V(h.get('pole',(sg*.5,.25,-.45)))
     def pose(s,q):
         """q: root(x,y,z) yaw lean side twist breath head(yaw,pitch,roll) nod(neck offset) L R ears sad cross belly"""
-        g=q.get; s.M0=T(*g('root',(0,0,0)))@R(g('yaw',0),'Z'); Dp=s.M0@T(0,0,s.hz)@R(g('hip',0),'X'); br=g('breath',0)
+        g=q.get; s.M0=q['M'] if 'M' in q else T(*g('root',(0,0,0)))@R(g('yaw',0),'Z'); Dp=s.M0@T(0,0,s.hz)@R(g('hip',0),'X'); br=g('breath',0)
         Dc=Dp@T(0,0,s.hc)@R(g('twist',0),'Z')@R(g('lean',0),'X')@R(g('side',0),'Y'); s.Dc=Dc@T(0,0,-s.hc)
         s.rig.set('pelv',Dp); s.rig.set('chest',Dc@Matrix.Diagonal((1+br*.5,1+br,1+br*.3,1))@T(0,0,-s.hc))
         hy,hp,hr=g('head',(0,0,0)); n=s.Dc@V((0,g('nod',0)-.01,s.hn)); s.H=T(*n)@s.M0.to_3x3().to_4x4()@R(g('twist',0)*.5,'Z')@R(hy,'Z')@R(hp,'X')@R(hr,'Y'); s.head.matrix_world=s.H
         for sd in 'LR':
             sg=-1 if sd=='R' else 1; a=s.Dc@V((sg*s.sh[0],s.sh[1],s.sh[2]+g('shrug',0))); h=q[sd]; k=h['k'] if 'k' in h else None
             p,f,b,ps,pole=s.hand(sd,h) if k is None else s.lerp(sd,h)
-            mid,p2=ik(a,p,s.l1,s.l2,a+pole); s.arm[sd].set(a,mid,p2,b,b); M=frame(p2,f,b); s.hands[sd].set(M,ps); s.HM=getattr(s,'HM',{}); s.HM[sd]=(M,ps)
+            mid,p2=ik(a,p,s.l1,s.l2,a+pole); n=(mid-a).cross(p2-mid); n=n if n.length>1e-6 else b; s.arm[sd].set(a,mid,p2,n,b if s.name=='Ro' else n); M=frame(p2,f,b); s.hands[sd].set(M,ps); s.HM=getattr(s,'HM',{}); s.HM[sd]=(M,ps)
         s.legs(q)
         for i,(o,sg) in enumerate(s.ears): s.ear(o,sg,g('ears',(0,0))[i])
         for m in s.masks: m.data.shape_keys.key_blocks['sad'].value=max(0,g('sad',0)); m.data.shape_keys.key_blocks['cross'].value=max(0,g('cross',0))
@@ -58,7 +59,7 @@ class Chimp(Ch):
         fur(t,int(7000*hair),.045*k,F,kids=13,rad=.0006,comb=(0,0,-.012*k),clump=.45,rough=.01*k)
         s.arm={};s.hands={}
         for sd,sg in (('R',-1),('L',1)):
-            l=Limb(s,'arm'+sd,s.l1,s.l2,interp([(0,.066*k),(.2,.062*k),(.5,.05*k),(.72,.053*k),(1,.034*k)]),B,ends=(1,0)); s.arm[sd]=l
+            l=Limb(s,'arm'+sd,s.l1,s.l2,interp([(0,.066*k),(.2,.062*k),(.5,.05*k),(.72,.053*k),(1,.034*k)]),B); s.arm[sd]=l
             fur(l.o,int(3000*hair),.04*k,F,kids=13,rad=.0006,comb=(0,.014*k,0),clump=.45,rough=.01*k,seed=3+sg)
             s.hands[sd]=Hand(s,'hand'+sd,-sg,S,1.12*k,SF)
         s.leg={}
@@ -79,6 +80,21 @@ class Chimp(Ch):
             e=blob(name+f'ear{sg}',[((0,0,0),(.05*k,.011*k,.058*k)),((sg*.008*k,-.008*k,0),(.052*k,.009*k,.06*k))],S,vox=.005*k,smooth_it=5,parent=h); inn=ell(name+f'eari{sg}',(-sg*.004*k,-.017*k,-.002*k),(.03*k,.006*k,.037*k),mat('wear','8f5a40',.9,.5,bump=.4),nu=20,nv=12); inn.parent=e; fur(e,500,.005*k,SF,kids=4,rad=.00025,clump=0,rough=.003); s.ears.append((e,sg))
         s.masks=[band(name+'mask',[sc,fc],z0,hw,hw*.75,Mk,h,off=.0045*k,tilt=.008*k,sad=.016*k)]
         s.rig.finish()
+        bv=BVHTree.FromPolygons([v.co.copy() for v in fc.data.vertices],[tuple(p.vertices) for p in fc.data.polygons]); s.tear=[]
+        for i in range(25):
+            u=i/24; x=-(.047+.010*u)*k; z=(.041-.082*u)*k; h_=bv.ray_cast(V((x,-.5,z)),V((0,1,0))); s.tear.append((h_[0] if h_[0] else V((x,-.10*k,z)))+V((0,-.0065*k,0)))
+        s.thr=None
+    def tpt(s,u): u=min(1,max(0,u))*24; i=min(23,int(u)); return s.tear[i].lerp(s.tear[i+1],u-i)
+    def thread(s,u):
+        if s.thr: bpy.data.objects.remove(s.thr); s.thr=None
+        if u<=0: return
+        P=[s.tpt(u*i/16) for i in range(17)]; v=[];f=[]
+        for j,p in enumerate(P):
+            r=.0034*(1-.25*math.sin(j*1.9)**2)*(1.5 if j>13 else 1)
+            for i in range(8): a=2*pi*i/8; v.append(p+V((r*math.cos(a),-r*math.sin(a),0)))
+        for j in range(16):
+            for i in range(8): f.append((j*8+i,j*8+(i+1)%8,(j+1)*8+(i+1)%8,(j+1)*8+i))
+        s.thr=obj(s.name+'thread',v,f,mat('silk','2f8fe0',.28,.6,spec=.6,emit=('2f8fe0',.12)),parent=s.head)
     def ear(s,o,sg,a): k=s.k; o.matrix_local=T(sg*.112*k,.012*k,.075*k)@R(sg*(-.55+a),'Z')@R(sg*.15,'Y')
     def legs(s,q):
         k=s.k
@@ -86,15 +102,15 @@ class Chimp(Ch):
             fx=q.get('foot'+sd,(sg*.15*k,-.30*k,.022*k)); a=s.M0@V((sg*.085*k,-.02*k,.095*k)); b=s.M0@V((fx[0],fx[1]+.02*k,fx[2]+.022*k)); mid,b=ik(a,b,.23*k,.22*k,a+s.M0.to_3x3()@V((sg*.35,-.2,.6))); s.leg[sd].set(a,mid,b,s.M0.to_3x3()@V((0,-1,.3))); d=s.M0.to_3x3()@V((sg*.35,-1,.18)); s.rig.set('foot'+sd,frame(b+V((0,0,-.012*k)),d,(0,0,1)))
 class Dog(Ch):
     def __init__(s,name,fur1,fur2,ear2,top,bottom,beard=False,seated=True,watch=False):
-        s.base(name,.12,.20,.455,(.135,.0,.37),.205,.205); k=1.; s.stand=not seated
+        s.base(name,.12,.20,.455,(.128,.0,.352),.205,.205); k=1.; s.stand=not seated
         F=furmat(name+'fur',fur1,fur2); E=furmat(name+'earf',ear2[0],ear2[1]); B=mat(name+'base',fur1,bump=.5); EB=mat(name+'eb',ear2[0]); Mk=MATS['mask'] if 'mask' in MATS else mat('mask',MASK,.9,.8,bump=.6,bscale=420,col2='245831',cscale=30)
         top_m=mat(name+'top',top,.95,.7,knit=(15,17)); arm_m=mat(name+'topa',top,.95,.7,knit=(5,17)); bot=mat(name+'bot',bottom,.95,.7,bump=.5,bscale=300); fz=furmat(name+'tf',top,top)
         t=torso(s,.44,prof3([(0,.135,.11,0),(.25,.142,.115,0),(.55,.14,.112,0),(.8,.132,.1,0),(.93,.085,.075,0),(1,.062,.06,0)]),top_m,belly=(.15,.135)); s.tor=t
-        fur(t,2600,.008,fz,kids=5,rad=.00016,clump=0,rough=.006)
+        fur(t,1500,.007,fz,kids=5,rad=.00016,clump=0,rough=.006)
         cu=torso_ring(s,.43,.066,.02,mat(name+'cuff',top,.95,.7,knit=(12,2)))
         s.arm={};s.hands={}
         for sd,sg in (('R',-1),('L',1)):
-            l=Limb(s,'arm'+sd,s.l1,s.l2,interp([(0,.055),(.3,.051),(.6,.044),(.9,.042),(.93,.047),(1,.045)]),arm_m,ends=(1,0)); s.arm[sd]=l; fur(l.o,900,.008,fz,kids=5,rad=.00016,clump=0,rough=.006)
+            l=Limb(s,'arm'+sd,s.l1,s.l2,interp([(0,.055),(.3,.051),(.6,.044),(.9,.042),(.93,.047),(1,.045)]),arm_m); s.arm[sd]=l; fur(l.o,500,.007,fz,kids=5,rad=.00016,clump=0,rough=.006)
             s.hands[sd]=Hand(s,'hand'+sd,-sg,B,1.0,None)
             for o in s.hands[sd].obs: fur(o,1500 if 'palm' in o.name else 420,.010,F,kids=6,rad=.0004,clump=.1,rough=.004,comb=(0,.004,0))
         if watch:
