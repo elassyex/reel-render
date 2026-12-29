@@ -105,7 +105,7 @@ def fur(o,count,length,m,kids=12,rad=.00055,seed=1,dens=None,lenvg=None,clump=.3
     ps=o.modifiers.new('fur','PARTICLE_SYSTEM').particle_system; s=ps.settings; s.type='HAIR'; ps.seed=seed
     s.count=count; s.hair_length=length; s.hair_step=segs; s.use_advanced_hair=True; s.emit_from='FACE'; s.distribution='RAND'; s.use_modifier_stack=False
     s.child_type='INTERPOLATED'; s.child_percent=1; s.rendered_child_count=kids; s.clump_factor=clump; s.clump_shape=.2; s.roughness_1=rough; s.roughness_1_size=.4; s.roughness_2=rough*1.2; s.roughness_2_size=1; s.roughness_endpoint=rough*.8
-    s.length_random=rnd; s.child_length=1; s.normal_factor=length; s.brownian_factor=length*.35; s.object_align_factor=comb
+    s.length_random=rnd; s.child_length=1; s.normal_factor=length/4; s.brownian_factor=length*.08; s.object_align_factor=tuple(c/4 for c in comb)   # hair_length IS normal_factor*4 in Blender
     if kink: s.kink='CURL'; s.kink_amplitude=kink[0]; s.kink_frequency=kink[1]
     s.root_radius=rad*2000; s.tip_radius=rad*600; s.radius_scale=.001; s.render_step=segs; s.display_step=2
     if m.name not in [x.name for x in o.data.materials]: o.data.materials.append(m)
@@ -221,4 +221,4 @@ def setup(w,h,spp):
     c.max_bounces=5; c.diffuse_bounces=3; c.glossy_bounces=2; c.transmission_bounces=2; c.transparent_max_bounces=4; c.sample_clamp_indirect=4; c.caustics_reflective=c.caustics_refractive=False; c.use_light_tree=True
     sc.cycles_curves.shape='RIBBONS'; sc.cycles_curves.subdivisions=2
     sc.render.resolution_x=w; sc.render.resolution_y=h; sc.render.use_persistent_data=True; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=95; sc.render.threads_mode='AUTO'
-    sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.render.use_motion_blur=False
+    sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.render.use_motion_blur=False; sc.view_settings.exposure=.45

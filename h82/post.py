@@ -1,0 +1,49 @@
+"""frames + captions + light film grain -> video. Yellow = words said with hands, white = the narrator."""
+import json,sys,os,glob,subprocess,random; import numpy as np
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
+H=os.path.dirname(os.path.abspath(__file__)); W=json.load(open(H+'/words.json')); FPS=24
+# line: list of (n words, yellow?)
+C=[[(3,0),(3,0),(2,0)],[(2,0),(2,0),(2,0)],[(2,0),(3,0),(1,0),(1,1),(3,0),(1,0),(1,1),(3,0),(1,0),(3,1)],[(4,0),(4,0)],[(3,0),(2,0),(3,0),(1,1)],[(1,0),(2,1),(2,0),(4,0)],[(3,0),(2,0),(3,0),(3,0),(1,0),(1,1)],[(3,0),(2,0),(1,0),(3,0)],[(3,0),(3,1)],[(2,0),(2,0),(3,0),(2,0)],[(2,0),(3,0),(3,0)],[(4,0),(4,0)],[(1,0),(2,1),(3,1),(1,1)]]
+def chunks():
+    o=[]
+    for l,c in zip(W,C):
+        i=0
+        for n,y in c: ws=l[i:i+n]; o.append([ws[0][1],ws[-1][2],' '.join(w[0] for w in ws),y]); i+=n
+        assert i==len(l),(i,len(l),l)
+    for a,b in zip(o,o[1:]): a[1]=min(b[0],a[1]+.55)      # hold a little into the pause, never into the silent beat
+    o[-1][1]+=.9; return o
+CH=chunks(); _c={}
+def cap(txt,y,w):
+    k=(txt,y,w)
+    if k in _c: return _c[k]
+    s=w/1080; sz=int((124 if y else 98)*s); f=ImageFont.truetype(H+'/font.ttf',sz,layout_engine=ImageFont.Layout.RAQM)
+    try: f.set_variation_by_axes([800])
+    except Exception: pass
+    txt=txt.replace('…','').rstrip('،.')
+    while f.getlength(txt,direction='rtl',language='ar')>.86*w: sz=int(sz*.94); f=ImageFont.truetype(H+'/font.ttf',sz,layout_engine=ImageFont.Layout.RAQM); f.set_variation_by_axes([800])
+    im=Image.new('RGBA',(w,int(300*s))); d=ImageDraw.Draw(im); p=(w/2,150*s); a=dict(font=f,anchor='mm',direction='rtl',language='ar')
+    sh=Image.new('RGBA',im.size); ImageDraw.Draw(sh).text((p[0],p[1]+5*s),txt,fill=(18,8,2,235),stroke_width=int(13*s),stroke_fill=(18,8,2,235),**a); sh=sh.filter(ImageFilter.GaussianBlur(7*s)); im=Image.alpha_composite(im,sh)
+    ImageDraw.Draw(im).text(p,txt,fill=(255,205,64,255) if y else (255,250,240,255),stroke_width=int(4*s),stroke_fill=(40,20,8,255),**a); _c[k]=im; return im
+G=[np.random.default_rng(i).normal(0,1,(960,540)).astype(np.float32) for i in range(7)]
+def dress(im,f,grain=True):
+    t=f/FPS; w,h=im.size
+    if grain:
+        g=np.asarray(Image.fromarray(G[(f*3)%7]).resize((w,h),Image.BILINEAR)); a=np.asarray(im).astype(np.float32); L=a.mean(2,keepdims=True)/255; a+=g[...,None]*(4.2*(1-.6*L)); im=Image.fromarray(np.clip(a,0,255).astype(np.uint8))
+    for a,b,x,y in CH:
+        if a-.04<=t<b:
+            c=cap(x,y,w); u=min(1,(t-a+.08)/.12); k=.86+.14*u+(.05*np.sin(np.pi*u) if y else 0)
+            if k!=1: c=c.resize((int(c.width*k),int(c.height*k)),Image.BICUBIC)
+            im.paste(c,((w-c.width)//2,int(h*CAPY(t))-c.height//2),c)
+    return im
+def CAPY(t): return .765
+if __name__=='__main__':
+    src=sys.argv[1]; fs=sorted(glob.glob(src+'/**/f*.jpg',recursive=True)); ids=[int(os.path.basename(f)[1:-4]) for f in fs]; n=round(json.load(open(H+'/bounds.json'))[-1]*FPS)
+    if sys.argv[2]=='stills':
+        os.makedirs('dressed',exist_ok=True)
+        for f,i in zip(fs,ids): dress(Image.open(f).convert('RGB'),i).save(f'dressed/f{i:05d}.jpg',quality=92)
+        sys.exit()
+    miss=sorted(set(range(n))-set(ids)); assert not miss,('missing',len(miss),miss[:20]); w,h=Image.open(fs[0]).size
+    p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {w}x{h} -r {FPS} -i - -i h82/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 256k -shortest -movflags +faststart master.mp4'.split(),stdin=subprocess.PIPE)
+    for f,i in zip(fs,ids):
+        if i<n: p.stdin.write(dress(Image.open(f).convert('RGB'),i).tobytes())
+    p.stdin.close(); assert p.wait()==0

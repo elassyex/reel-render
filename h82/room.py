@@ -14,15 +14,15 @@ def wood(name,a,b,axis=1):
     hs=N('ShaderNodeHueSaturation'); mr=N('ShaderNodeMapRange'); mr.inputs[3].default_value=.78; mr.inputs[4].default_value=1.15; L(oi.outputs['Random'],mr.inputs[0]); L(mr.outputs[0],hs.inputs['Value']); L(r.outputs[0],hs.inputs['Color']); L(hs.outputs[0],bs.inputs['Base Color']); bp=N('ShaderNodeBump'); bp.inputs['Strength'].default_value=.25; bp.inputs['Distance'].default_value=.003; L(n.outputs['Fac'],bp.inputs['Height']); L(bp.outputs[0],bs.inputs['Normal']); return m
 def build():
     fl=wood('floorw','7a4a28','b27a48'); wl=mat('wall','e3cfa8',.95,.2,bump=.35,bscale=60,col2='d9c093',cscale=2.5); lo=wood('wains','5f8a8b','6f9c9a',2); wh=wood('trim','efe6d2','f7f0e0',2); ds=wood('door','a5653a','c08250',2)
-    rng=random.Random(4)
+    rng=random.Random(4); box('under',(0,-.2,-.07),(6,7,.05),mat('under','1a0f08',.9),0)
     for i in range(-18,19):
         for j in (0,1): box(f'fl{i}_{j}',(i*.14,-1.6+j*2.9+(.6 if i%2 else 0),-.02),(.136,2.88,.04),fl,.004)
     # back wall y=1.55 (door opening x .55..1.35), left wall x=-1.75 (window y -.55..0.75, z .75..2.05)
     def wallb(a,b,c,d,z0,z1,ax):
         if ax=='b': box('w',((a+b)/2,1.6,(z0+z1)/2),(b-a,.1,z1-z0),wl,0)
         else: box('w',(-1.8,(a+b)/2,(z0+z1)/2),(.1,b-a,z1-z0),wl,0)
-    wallb(-1.85,.55,0,0,0,3.2,'b'); wallb(1.35,3,0,0,0,3.2,'b'); wallb(.55,1.35,0,0,2.0,3.2,'b')
-    wallb(-3.4,-.55,0,0,0,3.2,'l'); wallb(.75,1.65,0,0,0,3.2,'l'); wallb(-.55,.75,0,0,0,.75,'l'); wallb(-.55,.75,0,0,2.05,3.2,'l')
+    wallb(-1.85,.55,0,0,0,4.6,'b'); wallb(1.35,3,0,0,0,4.6,'b'); wallb(.55,1.35,0,0,2.0,4.6,'b')
+    wallb(-3.4,-.55,0,0,0,4.6,'l'); wallb(.75,1.65,0,0,0,4.6,'l'); wallb(-.55,.75,0,0,0,.75,'l'); wallb(-.55,.75,0,0,2.05,4.6,'l')
     for i in range(24):
         x=-1.68+i*.1
         if x<.5: box(f'wb{i}',(x,1.535,.36),(.094,.03,.72),lo,.006)
@@ -45,7 +45,7 @@ def build():
         for i,p in enumerate(sp.points): a=i*1.9+k; p.co=(-.35+(.04*k-.04)+math.cos(a)*(.05+.1*r.random()),1.523-.001*k,1.36+(.07-.06*k)+math.sin(a*1.1)*(.05+.13*r.random()),1)
         sp.use_endpoint_u=True; cu.bevel_depth=.006; o=bpy.data.objects.new('scr',cu); bpy.context.scene.collection.objects.link(o); cu.materials.append(mat('cr'+c,c,.8,0,bump=.6))
     # blanket nest, stool, tyre, ball, book
-    bl=mat('blank','b5452f',.95,.8,knit=(16,16)); n=60; v=[];f=[];uv=[]; r=random.Random(3); ph=[r.random()*6 for _ in range(12)]
+    bl=mat('blank','a8321f',.95,.15,knit=(16,16)); n=60; v=[];f=[];uv=[]; r=random.Random(3); ph=[r.random()*6 for _ in range(12)]
     for j in range(n+1):
         for i in range(n+1):
             x=(i/n-.5)*1.25;y=(j/n-.5)*.95; e=max(abs(i/n-.5),abs(j/n-.5))*2
@@ -83,11 +83,11 @@ def lights():
     w=bpy.data.worlds.new('w'); bpy.context.scene.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=srgb('bcd2ea'); w.node_tree.nodes['Background'].inputs[1].default_value=.35
 # (sun power,col,from) (key) (fill) (rim) (world str,col) exposure
 RIGS={
- 'gold':dict(sun=(6,'ffc983',(-4,-1.0,2.9)),key=(26,'ffd9a6'),fill=(9,'cfdcf5'),rim=(34,'ffe6c0'),w=(.35,'c9d6e8'),hall=22,exp=0),
- 'summer':dict(sun=(7,'fff0cf',(-4,-1.4,3.8)),key=(32,'fff1da'),fill=(13,'d8e6ff'),rim=(30,'fff6e4'),w=(.55,'cfe2f5'),hall=30,exp=0),
- 'cold':dict(sun=(1.6,'a9c4ff',(-4,.2,2.2)),key=(11,'a8c2f0'),fill=(3,'8aa5d8'),rim=(20,'bcd0ff'),w=(.16,'7f9cd0'),hall=34,exp=0),
- 'grey':dict(sun=(.8,'dfe6f0',(-4,-.6,3)),key=(24,'dfe6ef'),fill=(8,'c3cfe0'),rim=(20,'e8eef8'),w=(.34,'b8c6da'),hall=16,exp=0),
- 'lamp':dict(sun=(0,'ffffff',(-4,0,3)),key=(20,'ffc27a'),fill=(4,'7f93c8'),rim=(22,'ffb878'),w=(.10,'5b6fa8'),hall=8,exp=0)}
+ 'gold':dict(sun=(6,'ffc983',(-4,-1.0,2.9)),key=(52,'ffd9a6'),fill=(20,'cfdcf5'),rim=(34,'ffe6c0'),w=(.35,'c9d6e8'),hall=22,exp=0),
+ 'summer':dict(sun=(7,'fff0cf',(-4,-1.4,3.8)),key=(60,'fff1da'),fill=(26,'d8e6ff'),rim=(30,'fff6e4'),w=(.55,'cfe2f5'),hall=30,exp=0),
+ 'cold':dict(sun=(1.6,'a9c4ff',(-4,.2,2.2)),key=(24,'a8c2f0'),fill=(8,'8aa5d8'),rim=(20,'bcd0ff'),w=(.16,'7f9cd0'),hall=34,exp=0),
+ 'grey':dict(sun=(.8,'dfe6f0',(-4,-.6,3)),key=(44,'dfe6ef'),fill=(18,'c3cfe0'),rim=(20,'e8eef8'),w=(.34,'b8c6da'),hall=16,exp=0),
+ 'lamp':dict(sun=(0,'ffffff',(-4,0,3)),key=(40,'ffc27a'),fill=(9,'7f93c8'),rim=(22,'ffb878'),w=(.10,'5b6fa8'),hall=8,exp=0)}
 def rig(a,b=None,u=0):
     A=RIGS[a];B=RIGS[b or a]; l=lambda x,y:x+(y-x)*u; c=lambda p,q:tuple(l(x,y) for x,y in zip(srgb(p),srgb(q)))[:3]
     S=V(A['sun'][2]).lerp(V(B['sun'][2]),u); setl('sun',S,(0,.1,.35),l(A['sun'][0],B['sun'][0]),c(A['sun'][1],B['sun'][1]))

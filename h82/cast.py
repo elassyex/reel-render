@@ -53,24 +53,24 @@ MASK='2c6a3a'
 class Chimp(Ch):
     def __init__(s,name='W',k=1.,hair=1.):
         s.base(name,.10*k,.18*k,.47*k,(.155*k,.0,.385*k),.245*k,.245*k); s.k=k
-        F=furmat('wfur','140c09','5a3b2a'); B=mat('wbase','1d120d',bump=.5); S=mat('wskin','b98058',.9,.6,bump=.55,bscale=260,col2='a56c49',cscale=18); SF=furmat('wfuzz','b07a55','d7a57c'); Mk=mat('mask',MASK,.9,.8,bump=.6,bscale=420,col2='245831',cscale=30); K=mat('nost','2a1712',.6,.2)
+        F=furmat('wfur','1c110c','7a4f36'); B=mat('wbase','1d120d',bump=.5); S=mat('wskin','b98058',.9,.6,bump=.55,bscale=260,col2='a56c49',cscale=18); SF=furmat('wfuzz','b07a55','d7a57c'); Mk=mat('mask',MASK,.9,.8,bump=.6,bscale=420,col2='245831',cscale=30); K=mat('nost','2a1712',.6,.2)
         t=torso(s,.47*k,prof3([(0,.13*k,.12*k,0),(.18,.185*k,.165*k,-.01*k),(.45,.18*k,.16*k,-.012*k),(.75,.165*k,.125*k,0),(.93,.115*k,.095*k,0),(1,.08*k,.075*k,-.005*k)]),B)
-        fur(t,int(5200*hair),.034*k,F,kids=13,rad=.0006,comb=(0,0,-.012*k),clump=.45,rough=.01*k)
+        fur(t,int(7000*hair),.045*k,F,kids=13,rad=.0006,comb=(0,0,-.012*k),clump=.45,rough=.01*k)
         s.arm={};s.hands={}
         for sd,sg in (('R',-1),('L',1)):
             l=Limb(s,'arm'+sd,s.l1,s.l2,interp([(0,.066*k),(.2,.062*k),(.5,.05*k),(.72,.053*k),(1,.034*k)]),B,ends=(1,0)); s.arm[sd]=l
-            fur(l.o,int(2300*hair),.034*k,F,kids=13,rad=.0006,comb=(0,.014*k,0),clump=.45,rough=.01*k,seed=3+sg)
+            fur(l.o,int(3000*hair),.04*k,F,kids=13,rad=.0006,comb=(0,.014*k,0),clump=.45,rough=.01*k,seed=3+sg)
             s.hands[sd]=Hand(s,'hand'+sd,-sg,S,1.12*k,SF)
         s.leg={}
         for sd,sg in (('R',-1),('L',1)):
-            l=Limb(s,'leg'+sd,.23*k,.22*k,interp([(0,.085*k),(.4,.07*k),(.6,.058*k),(1,.036*k)]),B,ends=(1,0)); fur(l.o,int(1900*hair),.03*k,F,kids=12,rad=.0006,comb=(0,.012*k,0),clump=.45,rough=.01*k,seed=9+sg)
+            l=Limb(s,'leg'+sd,.23*k,.22*k,interp([(0,.085*k),(.4,.07*k),(.6,.058*k),(1,.036*k)]),B,ends=(1,0)); fur(l.o,int(2400*hair),.038*k,F,kids=12,rad=.0006,comb=(0,.012*k,0),clump=.45,rough=.01*k,seed=9+sg)
             ft=blob(name+'foot'+sd,[((0,.055*k,0),(.034*k,.065*k,.02*k))]+[(((i-1.5)*.017*k,.125*k,0),(.0095*k,.026*k,.011*k)) for i in range(4)]+[((-sg*.038*k,.06*k,0),(.013*k,.034*k,.013*k),R(sg*.5,'Z').to_3x3())],S,vox=.005*k,smooth_it=5); s.rig.skin(ft,lambda c,n='foot'+sd:{n:1}); fur(ft,900,.005*k,SF,kids=4,rad=.00025,clump=0,rough=.003); s.leg[sd]=l
         # head
         h=s.head; sc=blob(name+'scalp',[((0,.022*k,.075*k),(.112*k,.118*k,.112*k)),((0,.03*k,.02*k),(.098*k,.095*k,.09*k))],B,vox=.009*k,parent=h)
         fc=blob(name+'face',[((0,-.068*k,.085*k),(.088*k,.05*k,.042*k)),((0,-.062*k,.045*k),(.082*k,.062*k,.055*k)),((0,-.108*k,.0*k),(.068*k,.062*k,.05*k)),((0,-.075*k,-.03*k),(.066*k,.062*k,.042*k)),((.045*k,-.06*k,.02*k),(.045*k,.045*k,.05*k)),((-.045*k,-.06*k,.02*k),(.045*k,.045*k,.05*k)),((0,-.128*k,.032*k),(.03*k,.034*k,.024*k))],S,vox=.0055*k,smooth_it=10,parent=h)
         z0=.066*k; hw=.027*k
         dz=lambda c:0 if (abs(c.z-z0)<hw*1.1 or (c.y<-.055*k and c.z<.125*k)) else 1
-        vg(sc,'d',dz); fur(sc,int(3600*hair),.03*k,F,kids=13,rad=.0006,comb=(0,.012*k,.0),clump=.4,rough=.009*k,dens='d',seed=5)
+        vg(sc,'d',dz); fur(sc,int(4200*hair),.05*k,F,kids=13,rad=.0006,comb=(0,.012*k,.0),clump=.4,rough=.009*k,dens='d',seed=5)
         vg(fc,'d',lambda c:0 if abs(c.z-z0)<hw else 1); fur(fc,2600,.005*k,SF,kids=5,rad=.00025,clump=0,rough=.003,dens='d')
         for sg in (-1,1): ell(name+f'nos{sg}',(sg*.0125*k,-.163*k,.03*k),(.0075*k,.006*k,.0055*k),K,parent=h,nu=16,nv=10)
         nb=ell(name+'nose',(0,-.148*k,.038*k),(.029*k,.018*k,.017*k),mat('wnose','6b4230',.55,.3,bump=.3),parent=h,nu=24,nv=14)
