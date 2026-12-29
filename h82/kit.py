@@ -221,4 +221,4 @@ def setup(w,h,spp):
     c.max_bounces=5; c.diffuse_bounces=3; c.glossy_bounces=2; c.transmission_bounces=2; c.transparent_max_bounces=4; c.sample_clamp_indirect=4; c.caustics_reflective=c.caustics_refractive=False; c.use_light_tree=True
     sc.cycles_curves.shape='RIBBONS'; sc.cycles_curves.subdivisions=2
     sc.render.resolution_x=w; sc.render.resolution_y=h; sc.render.use_persistent_data=True; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=95; sc.render.threads_mode='AUTO'
-    sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.render.use_motion_blur=False; sc.view_settings.exposure=.45
+    sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.render.use_motion_blur=False; sc.view_settings.exposure=.55

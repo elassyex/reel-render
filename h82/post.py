@@ -29,8 +29,8 @@ def dress(im,f,grain=True):
     t=f/FPS; w,h=im.size
     if grain:
         g=np.asarray(Image.fromarray(G[(f*3)%7]).resize((w,h),Image.BILINEAR)); a=np.asarray(im).astype(np.float32); L=a.mean(2,keepdims=True)/255; a+=g[...,None]*(4.2*(1-.6*L)); im=Image.fromarray(np.clip(a,0,255).astype(np.uint8))
-    for a,b,x,y in CH:
-        if a-.04<=t<b:
+    for a,b,x,y in [c for c in CH if c[0]-.04<=t<c[1]][-1:]:      # never two at once
+        if 1:
             c=cap(x,y,w); u=min(1,(t-a+.08)/.12); k=.86+.14*u+(.05*np.sin(np.pi*u) if y else 0)
             if k!=1: c=c.resize((int(c.width*k),int(c.height*k)),Image.BICUBIC)
             im.paste(c,((w-c.width)//2,int(h*CAPY(t))-c.height//2),c)
@@ -54,4 +54,4 @@ if __name__=='__main__':
     c.save('cover.jpg',quality=93)
     if w>=1080: subprocess.check_call('ffmpeg -v error -y -i master.mp4 -vf scale=1440:2560:flags=lanczos -c:v libx264 -preset medium -crf 17 -maxrate 14M -bufsize 28M -pix_fmt yuv420p -c:a copy -movflags +faststart yt.mp4'.split())
     subprocess.check_call('ffmpeg -v error -y -i master.mp4 -vf scale=1080:-2 -c:v libx264 -preset slow -b:v 1050k -maxrate 2200k -bufsize 4M -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart web.mp4'.split())
-    print(subprocess.run('ffmpeg -hide_banner -i master.mp4 -vf blackdetect=d=.05:pix_th=.08,freezedetect=n=-62dB:d=.4 -af ebur128=peak=true -f null -',shell=True,capture_output=True,text=True).stderr[-2600:]); print(os.path.getsize('master.mp4'),os.path.getsize('web.mp4'))
+    print(subprocess.run('ffmpeg -hide_banner -i master.mp4 -vf blackdetect=d=0.05:pix_th=0.08,freezedetect=n=-62dB:d=0.4 -af ebur128=peak=true -f null -',shell=True,capture_output=True,text=True).stderr[-2600:]); print(os.path.getsize('master.mp4'),os.path.getsize('web.mp4'))
