@@ -28,16 +28,20 @@ if sys.argv[1]=="--still":
         c=next(c for c in P["caps"] if c[1]<=T<c[2]); im=Image.open(o).convert("RGB"); q=Image.open("caps/"+c[0]); im.paste(q,(0,a.get("cap",P["cy"])),q); im.save(o,quality=88)
     sys.exit()
 from concurrent.futures import ThreadPoolExecutor
-with ThreadPoolExecutor(3) as ex: list(ex.map(lambda x:shot(x[0],x[1],f"tmp/s{x[0]:02}.mp4"),enumerate(P["shots"])))
+if sys.argv[1]!='--capcheck':
+  with ThreadPoolExecutor(3) as ex: list(ex.map(lambda x:shot(x[0],x[1],f"tmp/s{x[0]:02}.mp4"),enumerate(P["shots"])))
 open("tmp/l.txt","w").write("".join(f"file 's{i:02}.mp4'\n" for i in range(len(P["shots"]))))
 # captions: split at shot changes so each shot can place its own; ffmpeg concat of PNG stills
 def ypos(t): return next(a.get("cap",P["cy"]) for a in reversed(P["shots"]) if a["t"]<=t+.02)
-ys=sorted({a.get("cap",P["cy"]) for a in P["shots"]}); ev=sorted({0,P["total"]}|{c[1] for c in P["caps"] if c[1]<P["total"]}|{a["t"] for a in P["shots"]}); ev=[round(e*30) for e in ev]; ev=sorted(set(ev))
+ys=sorted({a.get("cap",P["cy"]) for a in P["shots"]}); NF=round(P["total"]*30)
 ins=[];fc="";last="0:v"
-for j,y in enumerate(ys):
-    with open(f"tmp/c{j}.txt","w") as f:
-        for a,b in zip(ev,ev[1:]):
-            m=(a+.5)/30; c=next((c[0] for c in P["caps"] if c[1]<=m<c[2]),"blank.png"); f.write(f"file '../caps/{c if ypos(m)==y else 'blank.png'}'\nduration {(b-a)/30:.6f}\n")
-        f.write("file '../caps/blank.png'\n")
-    ins+=["-f","concat","-safe","0","-i",f"tmp/c{j}.txt"]; fc+=f"[{j+1}:v]format=rgba,fps=30[c{j}];[{last}][c{j}]overlay=0:{y}:eof_action=repeat[o{j}];"; last=f"o{j}"
+for j,y in enumerate(ys):  # one symlink per frame: the concat demuxer dropped captions
+    os.makedirs(f"tmp/c{j}",exist_ok=True)
+    for n in range(NF):
+        m=(n+.5)/30; c=next((c[0] for c in P["caps"] if c[1]<=m<c[2]),"blank.png"); l=f"tmp/c{j}/{n:05}.png"
+        if os.path.lexists(l): os.remove(l)
+        os.symlink(f"../../caps/{c if ypos(m)==y else 'blank.png'}",l)
+    ins+=["-framerate","30","-i",f"tmp/c{j}/%05d.png"]; fc+=f"[{j+1}:v]format=rgba[c{j}];[{last}][c{j}]overlay=0:{y}:eof_action=repeat[o{j}];"; last=f"o{j}"
+if sys.argv[1]=="--capcheck":  # captions alone on black, 1 frame per 0.5 s
+    subprocess.run(["ffmpeg","-v","error","-y","-f","lavfi","-i",f"color=black:s=1080x1920:r=30:d={P['total']}"]+ins+["-filter_complex",fc+f"[{last}]fps=2,crop=1080:1100:0:500,scale=150:-2,tile=16x6","-frames:v","1",sys.argv[2]],check=True); sys.exit()
 subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-i","tmp/l.txt"]+ins+["-i","out/mix.wav","-filter_complex",fc.rstrip(";"),"-map",f"[{last}]","-map",f"{len(ys)+1}:a","-t",str(P["total"]),"-r","30","-c:v","libx264","-preset","medium","-crf","15","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k",sys.argv[1]],check=True)
